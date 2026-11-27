@@ -1,0 +1,959 @@
+{
+  "count": 106,
+  "sessions": [
+    {
+      "model": "gpt41_direct_azure",
+      "molecule": "Arginine",
+      "config": "deep_research_gpt6",
+      "run": 1,
+      "session": "20261018_172758",
+      "records": 7,
+      "path": "logs/io/Arginine_gpt41_direct_azure_deep_research_gpt6_run1_20261018_172758.jsonl"
+    },
+    {
+      "model": "gpt41_direct_azure",
+      "molecule": "Arginine",
+      "config": "no_research",
+      "run": 1,
+      "session": "20261018_173419",
+      "records": 6,
+      "path": "logs/io/Arginine_gpt41_direct_azure_no_research_run1_20261018_173419.jsonl"
+    },
+    {
+      "model": "gpt41_direct_azure",
+      "molecule": "Arginine",
+      "config": "perfect_rag",
+      "run": 1,
+      "session": "20261018_173942",
+      "records": 7,
+      "path": "logs/io/Arginine_gpt41_direct_azure_perfect_rag_run1_20261018_173942.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "Arginine",
+      "config": "deep_research_claudeopus5.5",
+      "run": 1,
+      "session": "20261018_172733",
+      "records": 7,
+      "path": "logs/io/Arginine_gpt5.4_xhigh_azure_deep_research_claudeopus5.5_run1_20261018_172733.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "Arginine",
+      "config": "deep_research_gpt6",
+      "run": 1,
+      "session": "20261018_175955",
+      "records": 7,
+      "path": "logs/io/Arginine_gpt5.4_xhigh_azure_deep_research_gpt6_run1_20261018_175955.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "Arginine",
+      "config": "no_research",
+      "run": 1,
+      "session": "20261018_183239",
+      "records": 7,
+      "path": "logs/io/Arginine_gpt5.4_xhigh_azure_no_research_run1_20261018_183239.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "Arginine",
+      "config": "perfect_rag",
+      "run": 1,
+      "session": "20261018_191823",
+      "records": 7,
+      "path": "logs/io/Arginine_gpt5.4_xhigh_azure_perfect_rag_run1_20261018_191823.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "Arginine",
+      "config": "deep_research_claudeopus5.5",
+      "run": 1,
+      "session": "20261018_172738",
+      "records": 7,
+      "path": "logs/io/Arginine_gpt6_xhigh_azure_deep_research_claudeopus5.5_run1_20261018_172738.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "Arginine",
+      "config": "deep_research_gpt6",
+      "run": 1,
+      "session": "20261018_181729",
+      "records": 7,
+      "path": "logs/io/Arginine_gpt6_xhigh_azure_deep_research_gpt6_run1_20261018_181729.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "Arginine",
+      "config": "no_research",
+      "run": 1,
+      "session": "20261018_185222",
+      "records": 6,
+      "path": "logs/io/Arginine_gpt6_xhigh_azure_no_research_run1_20261018_185222.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "Arginine",
+      "config": "perfect_rag",
+      "run": 1,
+      "session": "20261018_193343",
+      "records": 7,
+      "path": "logs/io/Arginine_gpt6_xhigh_azure_perfect_rag_run1_20261018_193343.jsonl"
+    },
+    {
+      "model": "gpt41_direct_azure",
+      "molecule": "Glutamate",
+      "config": "deep_research_claudeopus5.5",
+      "run": 1,
+      "session": "20261018_174809",
+      "records": 7,
+      "path": "logs/io/Glutamate_gpt41_direct_azure_deep_research_claudeopus5.5_run1_20261018_174809.jsonl"
+    },
+    {
+      "model": "gpt41_direct_azure",
+      "molecule": "Glutamate",
+      "config": "deep_research_gpt6",
+      "run": 1,
+      "session": "20261018_175419",
+      "records": 7,
+      "path": "logs/io/Glutamate_gpt41_direct_azure_deep_research_gpt6_run1_20261018_175419.jsonl"
+    },
+    {
+      "model": "gpt41_direct_azure",
+      "molecule": "Glutamate",
+      "config": "no_research",
+      "run": 1,
+      "session": "20261018_180025",
+      "records": 6,
+      "path": "logs/io/Glutamate_gpt41_direct_azure_no_research_run1_20261018_180025.jsonl"
+    },
+    {
+      "model": "gpt41_direct_azure",
+      "molecule": "Glutamate",
+      "config": "perfect_rag",
+      "run": 1,
+      "session": "20261018_180530",
+      "records": 5,
+      "path": "logs/io/Glutamate_gpt41_direct_azure_perfect_rag_run1_20261018_180530.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "Glutamate",
+      "config": "deep_research_claudeopus5.5",
+      "run": 1,
+      "session": "20261018_195158",
+      "records": 7,
+      "path": "logs/io/Glutamate_gpt5.4_xhigh_azure_deep_research_claudeopus5.5_run1_20261018_195158.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "Glutamate",
+      "config": "deep_research_gpt6",
+      "run": 1,
+      "session": "20261018_203050",
+      "records": 7,
+      "path": "logs/io/Glutamate_gpt5.4_xhigh_azure_deep_research_gpt6_run1_20261018_203050.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "Glutamate",
+      "config": "no_research",
+      "run": 1,
+      "session": "20261018_211144",
+      "records": 6,
+      "path": "logs/io/Glutamate_gpt5.4_xhigh_azure_no_research_run1_20261018_211144.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "Glutamate",
+      "config": "perfect_rag",
+      "run": 1,
+      "session": "20261018_222234",
+      "records": 5,
+      "path": "logs/io/Glutamate_gpt5.4_xhigh_azure_perfect_rag_run1_20261018_222234.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "Glutamate",
+      "config": "deep_research_claudeopus5.5",
+      "run": 1,
+      "session": "20261018_200930",
+      "records": 7,
+      "path": "logs/io/Glutamate_gpt6_xhigh_azure_deep_research_claudeopus5.5_run1_20261018_200930.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "Glutamate",
+      "config": "deep_research_gpt6",
+      "run": 1,
+      "session": "20261018_204726",
+      "records": 7,
+      "path": "logs/io/Glutamate_gpt6_xhigh_azure_deep_research_gpt6_run1_20261018_204726.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "Glutamate",
+      "config": "no_research",
+      "run": 1,
+      "session": "20261018_213802",
+      "records": 6,
+      "path": "logs/io/Glutamate_gpt6_xhigh_azure_no_research_run1_20261018_213802.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "Glutamate",
+      "config": "perfect_rag",
+      "run": 1,
+      "session": "20261018_221621",
+      "records": 7,
+      "path": "logs/io/Glutamate_gpt6_xhigh_azure_perfect_rag_run1_20261018_221621.jsonl"
+    },
+    {
+      "model": "gpt41_direct_azure",
+      "molecule": "Glycine",
+      "config": "deep_research_claudeopus5.5",
+      "run": 1,
+      "session": "20261018_181137",
+      "records": 7,
+      "path": "logs/io/Glycine_gpt41_direct_azure_deep_research_claudeopus5.5_run1_20261018_181137.jsonl"
+    },
+    {
+      "model": "gpt41_direct_azure",
+      "molecule": "Glycine",
+      "config": "deep_research_gpt6",
+      "run": 1,
+      "session": "20261018_181742",
+      "records": 7,
+      "path": "logs/io/Glycine_gpt41_direct_azure_deep_research_gpt6_run1_20261018_181742.jsonl"
+    },
+    {
+      "model": "gpt41_direct_azure",
+      "molecule": "Glycine",
+      "config": "no_research",
+      "run": 1,
+      "session": "20261018_182328",
+      "records": 4,
+      "path": "logs/io/Glycine_gpt41_direct_azure_no_research_run1_20261018_182328.jsonl"
+    },
+    {
+      "model": "gpt41_direct_azure",
+      "molecule": "Glycine",
+      "config": "perfect_rag",
+      "run": 1,
+      "session": "20261018_182704",
+      "records": 3,
+      "path": "logs/io/Glycine_gpt41_direct_azure_perfect_rag_run1_20261018_182704.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "Glycine",
+      "config": "deep_research_claudeopus5.5",
+      "run": 1,
+      "session": "20261018_225311",
+      "records": 7,
+      "path": "logs/io/Glycine_gpt5.4_xhigh_azure_deep_research_claudeopus5.5_run1_20261018_225311.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "Glycine",
+      "config": "deep_research_gpt6",
+      "run": 1,
+      "session": "20261018_233926",
+      "records": 7,
+      "path": "logs/io/Glycine_gpt5.4_xhigh_azure_deep_research_gpt6_run1_20261018_233926.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "Glycine",
+      "config": "no_research",
+      "run": 1,
+      "session": "20261019_003434",
+      "records": 6,
+      "path": "logs/io/Glycine_gpt5.4_xhigh_azure_no_research_run1_20261019_003434.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "Glycine",
+      "config": "perfect_rag",
+      "run": 1,
+      "session": "20261019_011455",
+      "records": 7,
+      "path": "logs/io/Glycine_gpt5.4_xhigh_azure_perfect_rag_run1_20261019_011455.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "Glycine",
+      "config": "deep_research_claudeopus5.5",
+      "run": 1,
+      "session": "20261018_224938",
+      "records": 7,
+      "path": "logs/io/Glycine_gpt6_xhigh_azure_deep_research_claudeopus5.5_run1_20261018_224938.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "Glycine",
+      "config": "deep_research_gpt6",
+      "run": 1,
+      "session": "20261018_234027",
+      "records": 7,
+      "path": "logs/io/Glycine_gpt6_xhigh_azure_deep_research_gpt6_run1_20261018_234027.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "Glycine",
+      "config": "no_research",
+      "run": 1,
+      "session": "20261019_001742",
+      "records": 6,
+      "path": "logs/io/Glycine_gpt6_xhigh_azure_no_research_run1_20261019_001742.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "Glycine",
+      "config": "perfect_rag",
+      "run": 1,
+      "session": "20261019_005611",
+      "records": 7,
+      "path": "logs/io/Glycine_gpt6_xhigh_azure_perfect_rag_run1_20261019_005611.jsonl"
+    },
+    {
+      "model": "gpt41_direct_azure",
+      "molecule": "Histidine",
+      "config": "deep_research_claudeopus5.5",
+      "run": 1,
+      "session": "20261018_183133",
+      "records": 5,
+      "path": "logs/io/Histidine_gpt41_direct_azure_deep_research_claudeopus5.5_run1_20261018_183133.jsonl"
+    },
+    {
+      "model": "gpt41_direct_azure",
+      "molecule": "Histidine",
+      "config": "deep_research_gpt6",
+      "run": 1,
+      "session": "20261018_183535",
+      "records": 7,
+      "path": "logs/io/Histidine_gpt41_direct_azure_deep_research_gpt6_run1_20261018_183535.jsonl"
+    },
+    {
+      "model": "gpt41_direct_azure",
+      "molecule": "Histidine",
+      "config": "no_research",
+      "run": 1,
+      "session": "20261018_184124",
+      "records": 6,
+      "path": "logs/io/Histidine_gpt41_direct_azure_no_research_run1_20261018_184124.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "Histidine",
+      "config": "deep_research_claudeopus5.5",
+      "run": 1,
+      "session": "20261019_020016",
+      "records": 7,
+      "path": "logs/io/Histidine_gpt5.4_xhigh_azure_deep_research_claudeopus5.5_run1_20261019_020016.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "Histidine",
+      "config": "deep_research_gpt6",
+      "run": 1,
+      "session": "20261019_025749",
+      "records": 7,
+      "path": "logs/io/Histidine_gpt5.4_xhigh_azure_deep_research_gpt6_run1_20261019_025749.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "Histidine",
+      "config": "no_research",
+      "run": 1,
+      "session": "20261019_034147",
+      "records": 6,
+      "path": "logs/io/Histidine_gpt5.4_xhigh_azure_no_research_run1_20261019_034147.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "Histidine",
+      "config": "deep_research_claudeopus5.5",
+      "run": 1,
+      "session": "20261019_013429",
+      "records": 7,
+      "path": "logs/io/Histidine_gpt6_xhigh_azure_deep_research_claudeopus5.5_run1_20261019_013429.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "Histidine",
+      "config": "deep_research_gpt6",
+      "run": 1,
+      "session": "20261019_020246",
+      "records": 7,
+      "path": "logs/io/Histidine_gpt6_xhigh_azure_deep_research_gpt6_run1_20261019_020246.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "Histidine",
+      "config": "no_research",
+      "run": 1,
+      "session": "20261019_023054",
+      "records": 6,
+      "path": "logs/io/Histidine_gpt6_xhigh_azure_no_research_run1_20261019_023054.jsonl"
+    },
+    {
+      "model": "gpt41_direct_azure",
+      "molecule": "L-Alanine",
+      "config": "deep_research_claudeopus5.5",
+      "run": 1,
+      "session": "20261018_184937",
+      "records": 5,
+      "path": "logs/io/L-Alanine_gpt41_direct_azure_deep_research_claudeopus5.5_run1_20261018_184937.jsonl"
+    },
+    {
+      "model": "gpt41_direct_azure",
+      "molecule": "L-Alanine",
+      "config": "deep_research_gpt6",
+      "run": 1,
+      "session": "20261018_185344",
+      "records": 9,
+      "path": "logs/io/L-Alanine_gpt41_direct_azure_deep_research_gpt6_run1_20261018_185344.jsonl"
+    },
+    {
+      "model": "gpt41_direct_azure",
+      "molecule": "L-Alanine",
+      "config": "no_research",
+      "run": 1,
+      "session": "20261018_190440",
+      "records": 6,
+      "path": "logs/io/L-Alanine_gpt41_direct_azure_no_research_run1_20261018_190440.jsonl"
+    },
+    {
+      "model": "gpt41_direct_azure",
+      "molecule": "L-Alanine",
+      "config": "perfect_rag",
+      "run": 1,
+      "session": "20261018_190956",
+      "records": 7,
+      "path": "logs/io/L-Alanine_gpt41_direct_azure_perfect_rag_run1_20261018_190956.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "L-Alanine",
+      "config": "deep_research_claudeopus5.5",
+      "run": 1,
+      "session": "20261019_050419",
+      "records": 8,
+      "path": "logs/io/L-Alanine_gpt5.4_xhigh_azure_deep_research_claudeopus5.5_run1_20261019_050419.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "L-Alanine",
+      "config": "deep_research_gpt6",
+      "run": 1,
+      "session": "20261019_072504",
+      "records": 7,
+      "path": "logs/io/L-Alanine_gpt5.4_xhigh_azure_deep_research_gpt6_run1_20261019_072504.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "L-Alanine",
+      "config": "no_research",
+      "run": 1,
+      "session": "20261019_081418",
+      "records": 6,
+      "path": "logs/io/L-Alanine_gpt5.4_xhigh_azure_no_research_run1_20261019_081418.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "L-Alanine",
+      "config": "perfect_rag",
+      "run": 1,
+      "session": "20261019_085824",
+      "records": 7,
+      "path": "logs/io/L-Alanine_gpt5.4_xhigh_azure_perfect_rag_run1_20261019_085824.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "L-Alanine",
+      "config": "deep_research_claudeopus5.5",
+      "run": 1,
+      "session": "20261019_031146",
+      "records": 7,
+      "path": "logs/io/L-Alanine_gpt6_xhigh_azure_deep_research_claudeopus5.5_run1_20261019_031146.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "L-Alanine",
+      "config": "deep_research_gpt6",
+      "run": 1,
+      "session": "20261019_035049",
+      "records": 7,
+      "path": "logs/io/L-Alanine_gpt6_xhigh_azure_deep_research_gpt6_run1_20261019_035049.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "L-Alanine",
+      "config": "no_research",
+      "run": 1,
+      "session": "20261019_042644",
+      "records": 6,
+      "path": "logs/io/L-Alanine_gpt6_xhigh_azure_no_research_run1_20261019_042644.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "L-Alanine",
+      "config": "perfect_rag",
+      "run": 1,
+      "session": "20261019_050631",
+      "records": 7,
+      "path": "logs/io/L-Alanine_gpt6_xhigh_azure_perfect_rag_run1_20261019_050631.jsonl"
+    },
+    {
+      "model": "gpt41_direct_azure",
+      "molecule": "L-Proline",
+      "config": "deep_research_claudeopus5.5",
+      "run": 1,
+      "session": "20261018_191718",
+      "records": 8,
+      "path": "logs/io/L-Proline_gpt41_direct_azure_deep_research_claudeopus5.5_run1_20261018_191718.jsonl"
+    },
+    {
+      "model": "gpt41_direct_azure",
+      "molecule": "L-Proline",
+      "config": "deep_research_gpt6",
+      "run": 1,
+      "session": "20261018_192653",
+      "records": 7,
+      "path": "logs/io/L-Proline_gpt41_direct_azure_deep_research_gpt6_run1_20261018_192653.jsonl"
+    },
+    {
+      "model": "gpt41_direct_azure",
+      "molecule": "L-Proline",
+      "config": "no_research",
+      "run": 1,
+      "session": "20261018_193257",
+      "records": 6,
+      "path": "logs/io/L-Proline_gpt41_direct_azure_no_research_run1_20261018_193257.jsonl"
+    },
+    {
+      "model": "gpt41_direct_azure",
+      "molecule": "L-Proline",
+      "config": "perfect_rag",
+      "run": 1,
+      "session": "20261018_193806",
+      "records": 7,
+      "path": "logs/io/L-Proline_gpt41_direct_azure_perfect_rag_run1_20261018_193806.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "L-Proline",
+      "config": "deep_research_claudeopus5.5",
+      "run": 1,
+      "session": "20261019_094049",
+      "records": 7,
+      "path": "logs/io/L-Proline_gpt5.4_xhigh_azure_deep_research_claudeopus5.5_run1_20261019_094049.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "L-Proline",
+      "config": "deep_research_gpt6",
+      "run": 1,
+      "session": "20261019_103424",
+      "records": 8,
+      "path": "logs/io/L-Proline_gpt5.4_xhigh_azure_deep_research_gpt6_run1_20261019_103424.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "L-Proline",
+      "config": "no_research",
+      "run": 1,
+      "session": "20261019_120639",
+      "records": 0,
+      "path": "logs/io/L-Proline_gpt5.4_xhigh_azure_no_research_run1_20261019_120639.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "L-Proline",
+      "config": "no_research",
+      "run": 1,
+      "session": "20261019_134334",
+      "records": 6,
+      "path": "logs/io/L-Proline_gpt5.4_xhigh_azure_no_research_run1_20261019_134334.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "L-Proline",
+      "config": "perfect_rag",
+      "run": 1,
+      "session": "20261019_142711",
+      "records": 8,
+      "path": "logs/io/L-Proline_gpt5.4_xhigh_azure_perfect_rag_run1_20261019_142711.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "L-Proline",
+      "config": "deep_research_claudeopus5.5",
+      "run": 1,
+      "session": "20261019_054311",
+      "records": 7,
+      "path": "logs/io/L-Proline_gpt6_xhigh_azure_deep_research_claudeopus5.5_run1_20261019_054311.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "L-Proline",
+      "config": "deep_research_gpt6",
+      "run": 1,
+      "session": "20261019_061949",
+      "records": 7,
+      "path": "logs/io/L-Proline_gpt6_xhigh_azure_deep_research_gpt6_run1_20261019_061949.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "L-Proline",
+      "config": "no_research",
+      "run": 1,
+      "session": "20261019_065934",
+      "records": 6,
+      "path": "logs/io/L-Proline_gpt6_xhigh_azure_no_research_run1_20261019_065934.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "L-Proline",
+      "config": "perfect_rag",
+      "run": 1,
+      "session": "20261019_073658",
+      "records": 7,
+      "path": "logs/io/L-Proline_gpt6_xhigh_azure_perfect_rag_run1_20261019_073658.jsonl"
+    },
+    {
+      "model": "gpt41_direct_azure",
+      "molecule": "Serine",
+      "config": "deep_research_claudeopus5.5",
+      "run": 1,
+      "session": "20261018_194549",
+      "records": 7,
+      "path": "logs/io/Serine_gpt41_direct_azure_deep_research_claudeopus5.5_run1_20261018_194549.jsonl"
+    },
+    {
+      "model": "gpt41_direct_azure",
+      "molecule": "Serine",
+      "config": "deep_research_gpt6",
+      "run": 1,
+      "session": "20261018_195137",
+      "records": 3,
+      "path": "logs/io/Serine_gpt41_direct_azure_deep_research_gpt6_run1_20261018_195137.jsonl"
+    },
+    {
+      "model": "gpt41_direct_azure",
+      "molecule": "Serine",
+      "config": "no_research",
+      "run": 1,
+      "session": "20261018_195346",
+      "records": 6,
+      "path": "logs/io/Serine_gpt41_direct_azure_no_research_run1_20261018_195346.jsonl"
+    },
+    {
+      "model": "gpt41_direct_azure",
+      "molecule": "Serine",
+      "config": "perfect_rag",
+      "run": 1,
+      "session": "20261018_195853",
+      "records": 7,
+      "path": "logs/io/Serine_gpt41_direct_azure_perfect_rag_run1_20261018_195853.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "Serine",
+      "config": "deep_research_claudeopus5.5",
+      "run": 1,
+      "session": "20261019_154445",
+      "records": 7,
+      "path": "logs/io/Serine_gpt5.4_xhigh_azure_deep_research_claudeopus5.5_run1_20261019_154445.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "Serine",
+      "config": "deep_research_gpt6",
+      "run": 1,
+      "session": "20261019_162510",
+      "records": 7,
+      "path": "logs/io/Serine_gpt5.4_xhigh_azure_deep_research_gpt6_run1_20261019_162510.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "Serine",
+      "config": "no_research",
+      "run": 1,
+      "session": "20261019_170548",
+      "records": 6,
+      "path": "logs/io/Serine_gpt5.4_xhigh_azure_no_research_run1_20261019_170548.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "Serine",
+      "config": "perfect_rag",
+      "run": 1,
+      "session": "20261019_174540",
+      "records": 7,
+      "path": "logs/io/Serine_gpt5.4_xhigh_azure_perfect_rag_run1_20261019_174540.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "Serine",
+      "config": "deep_research_claudeopus5.5",
+      "run": 1,
+      "session": "20261019_081440",
+      "records": 8,
+      "path": "logs/io/Serine_gpt6_xhigh_azure_deep_research_claudeopus5.5_run1_20261019_081440.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "Serine",
+      "config": "deep_research_gpt6",
+      "run": 1,
+      "session": "20261019_092914",
+      "records": 7,
+      "path": "logs/io/Serine_gpt6_xhigh_azure_deep_research_gpt6_run1_20261019_092914.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "Serine",
+      "config": "no_research",
+      "run": 1,
+      "session": "20261019_100657",
+      "records": 6,
+      "path": "logs/io/Serine_gpt6_xhigh_azure_no_research_run1_20261019_100657.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "Serine",
+      "config": "perfect_rag",
+      "run": 1,
+      "session": "20261019_104341",
+      "records": 7,
+      "path": "logs/io/Serine_gpt6_xhigh_azure_perfect_rag_run1_20261019_104341.jsonl"
+    },
+    {
+      "model": "gpt41_direct_azure",
+      "molecule": "Threonine",
+      "config": "deep_research_claudeopus5.5",
+      "run": 1,
+      "session": "20261018_200651",
+      "records": 7,
+      "path": "logs/io/Threonine_gpt41_direct_azure_deep_research_claudeopus5.5_run1_20261018_200651.jsonl"
+    },
+    {
+      "model": "gpt41_direct_azure",
+      "molecule": "Threonine",
+      "config": "deep_research_gpt6",
+      "run": 1,
+      "session": "20261018_201243",
+      "records": 8,
+      "path": "logs/io/Threonine_gpt41_direct_azure_deep_research_gpt6_run1_20261018_201243.jsonl"
+    },
+    {
+      "model": "gpt41_direct_azure",
+      "molecule": "Threonine",
+      "config": "no_research",
+      "run": 1,
+      "session": "20261018_202031",
+      "records": 6,
+      "path": "logs/io/Threonine_gpt41_direct_azure_no_research_run1_20261018_202031.jsonl"
+    },
+    {
+      "model": "gpt41_direct_azure",
+      "molecule": "Threonine",
+      "config": "perfect_rag",
+      "run": 1,
+      "session": "20261018_202539",
+      "records": 7,
+      "path": "logs/io/Threonine_gpt41_direct_azure_perfect_rag_run1_20261018_202539.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "Threonine",
+      "config": "deep_research_claudeopus5.5",
+      "run": 1,
+      "session": "20261019_182855",
+      "records": 7,
+      "path": "logs/io/Threonine_gpt5.4_xhigh_azure_deep_research_claudeopus5.5_run1_20261019_182855.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "Threonine",
+      "config": "deep_research_gpt6",
+      "run": 1,
+      "session": "20261019_191356",
+      "records": 7,
+      "path": "logs/io/Threonine_gpt5.4_xhigh_azure_deep_research_gpt6_run1_20261019_191356.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "Threonine",
+      "config": "no_research",
+      "run": 1,
+      "session": "20261019_195421",
+      "records": 6,
+      "path": "logs/io/Threonine_gpt5.4_xhigh_azure_no_research_run1_20261019_195421.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "Threonine",
+      "config": "perfect_rag",
+      "run": 1,
+      "session": "20261019_203638",
+      "records": 7,
+      "path": "logs/io/Threonine_gpt5.4_xhigh_azure_perfect_rag_run1_20261019_203638.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "Threonine",
+      "config": "deep_research_claudeopus5.5",
+      "run": 1,
+      "session": "20261019_111940",
+      "records": 7,
+      "path": "logs/io/Threonine_gpt6_xhigh_azure_deep_research_claudeopus5.5_run1_20261019_111940.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "Threonine",
+      "config": "deep_research_gpt6",
+      "run": 1,
+      "session": "20261019_120024",
+      "records": 6,
+      "path": "logs/io/Threonine_gpt6_xhigh_azure_deep_research_gpt6_run1_20261019_120024.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "Threonine",
+      "config": "deep_research_gpt6",
+      "run": 1,
+      "session": "20261019_135212",
+      "records": 7,
+      "path": "logs/io/Threonine_gpt6_xhigh_azure_deep_research_gpt6_run1_20261019_135212.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "Threonine",
+      "config": "no_research",
+      "run": 1,
+      "session": "20261019_142426",
+      "records": 6,
+      "path": "logs/io/Threonine_gpt6_xhigh_azure_no_research_run1_20261019_142426.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "Threonine",
+      "config": "perfect_rag",
+      "run": 1,
+      "session": "20261019_150248",
+      "records": 7,
+      "path": "logs/io/Threonine_gpt6_xhigh_azure_perfect_rag_run1_20261019_150248.jsonl"
+    },
+    {
+      "model": "gpt41_direct_azure",
+      "molecule": "Valine",
+      "config": "deep_research_claudeopus5.5",
+      "run": 1,
+      "session": "20261018_203327",
+      "records": 7,
+      "path": "logs/io/Valine_gpt41_direct_azure_deep_research_claudeopus5.5_run1_20261018_203327.jsonl"
+    },
+    {
+      "model": "gpt41_direct_azure",
+      "molecule": "Valine",
+      "config": "deep_research_gpt6",
+      "run": 1,
+      "session": "20261018_203927",
+      "records": 7,
+      "path": "logs/io/Valine_gpt41_direct_azure_deep_research_gpt6_run1_20261018_203927.jsonl"
+    },
+    {
+      "model": "gpt41_direct_azure",
+      "molecule": "Valine",
+      "config": "no_research",
+      "run": 1,
+      "session": "20261018_204523",
+      "records": 4,
+      "path": "logs/io/Valine_gpt41_direct_azure_no_research_run1_20261018_204523.jsonl"
+    },
+    {
+      "model": "gpt41_direct_azure",
+      "molecule": "Valine",
+      "config": "perfect_rag",
+      "run": 1,
+      "session": "20261018_204909",
+      "records": 7,
+      "path": "logs/io/Valine_gpt41_direct_azure_perfect_rag_run1_20261018_204909.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "Valine",
+      "config": "deep_research_claudeopus5.5",
+      "run": 1,
+      "session": "20261019_211448",
+      "records": 8,
+      "path": "logs/io/Valine_gpt5.4_xhigh_azure_deep_research_claudeopus5.5_run1_20261019_211448.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "Valine",
+      "config": "deep_research_gpt6",
+      "run": 1,
+      "session": "20261019_221041",
+      "records": 7,
+      "path": "logs/io/Valine_gpt5.4_xhigh_azure_deep_research_gpt6_run1_20261019_221041.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "Valine",
+      "config": "no_research",
+      "run": 1,
+      "session": "20261019_225351",
+      "records": 6,
+      "path": "logs/io/Valine_gpt5.4_xhigh_azure_no_research_run1_20261019_225351.jsonl"
+    },
+    {
+      "model": "gpt5.4_xhigh_azure",
+      "molecule": "Valine",
+      "config": "perfect_rag",
+      "run": 1,
+      "session": "20261019_232900",
+      "records": 5,
+      "path": "logs/io/Valine_gpt5.4_xhigh_azure_perfect_rag_run1_20261019_232900.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "Valine",
+      "config": "deep_research_claudeopus5.5",
+      "run": 1,
+      "session": "20261019_153942",
+      "records": 7,
+      "path": "logs/io/Valine_gpt6_xhigh_azure_deep_research_claudeopus5.5_run1_20261019_153942.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "Valine",
+      "config": "deep_research_gpt6",
+      "run": 1,
+      "session": "20261019_161039",
+      "records": 7,
+      "path": "logs/io/Valine_gpt6_xhigh_azure_deep_research_gpt6_run1_20261019_161039.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "Valine",
+      "config": "no_research",
+      "run": 1,
+      "session": "20261019_164206",
+      "records": 6,
+      "path": "logs/io/Valine_gpt6_xhigh_azure_no_research_run1_20261019_164206.jsonl"
+    },
+    {
+      "model": "gpt6_xhigh_azure",
+      "molecule": "Valine",
+      "config": "perfect_rag",
+      "run": 1,
+      "session": "20261019_171419",
+      "records": 7,
+      "path": "logs/io/Valine_gpt6_xhigh_azure_perfect_rag_run1_20261019_171419.jsonl"
+    }
+  ]
+}

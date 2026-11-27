@@ -1,0 +1,11 @@
+# Live database credentials - must never be committed to this public repo.
+planetscale.txt
+*.credentials
+scratch/
+
+# Exported review data -- regenerate with tools/export_reviews.py.
+# Keeping it out of a public repo also keeps reviewers' scores unpublished.
+exports/
+
+# Local-testing credential prefill, copied from planetscale.txt.
+js/local-creds.js

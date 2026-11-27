@@ -1,0 +1,298 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="238pt" height="132pt" viewBox="0 0 1000 554.621849" role="img" aria-labelledby="figure-title figure-description" font-family="Helvetica, Arial, sans-serif">
+  <title id="figure-title">Figure 1b — GPT-6, Deep Research GPT, attempt 3, pathway P3</title>
+  <desc id="figure-description">Acetylene–NiS carbonyl supply followed by Strecker chemistry. Four reactions connect twelve unique molecules through twenty-three directed edges. Starting molecules have dark rings, intermediates blue rings, and L-alanine a red ring. Reactant edges are solid; product edges dashed. Surface reactions are brown and hydrothermal reactions purple. Reaction 5 has the high-recall gray outline. Shared water and ammonia molecules are repeated for legibility. The products are an unresolved L/D-alanine mixture.</desc>
+  <metadata>{
+  "network_source": "pathway_explorer/synthesis_networks/gpt6_xhigh_azure/network_L_Alanine_20261019_035049_deep_research_gpt6_run1_attempt3.json",
+  "validation_source": "pathway_explorer/validation_report/gpt6_xhigh_azure/network_L_Alanine_20261019_035049_deep_research_gpt6_run1_attempt3_validation.json",
+  "model": "gpt6_xhigh_azure",
+  "research": "deep_research_gpt6",
+  "attempt": 3,
+  "pathway": {
+    "pathway_id": "P3",
+    "name": "Acetylene-NiS carbonyl supply followed by Strecker chemistry",
+    "description": "Acetylene hydration supplies the acetaldehyde used in this branch; rxn_001 supplies cyanide, with ammonia also available as a starting resource. The reaction sequence lists both precursor-supply branches before their convergence and does not imply that discharge-derived acetaldehyde must be consumed. Confined cooling and prompt chemical trapping are required to retain the hydrothermal aldehyde. The demonstrated overall alanine yield was low.",
+    "reaction_sequence": [
+      "rxn_001",
+      "rxn_003",
+      "rxn_004",
+      "rxn_005"
+    ],
+    "key_intermediates": [
+      "mol_007",
+      "mol_006",
+      "mol_011"
+    ]
+  },
+  "colors_from": "Fig1.pdf panel-b legend",
+  "placement_pdf_points": {
+    "x": 12,
+    "y_from_top": 357,
+    "width": 238,
+    "height": 132
+  },
+  "reaction_ids": [
+    "rxn_001",
+    "rxn_003",
+    "rxn_004",
+    "rxn_005"
+  ],
+  "unique_molecules": 12,
+  "edges": 23,
+  "high_recall_reactions": [
+    "rxn_005"
+  ],
+  "recall_note": "Validation weighted_score fallback, consistent with explorer data-loader.js.",
+  "hub_style": "Mapped to blue Intermediate, as specified by the printed legend."
+}</metadata>
+  <g id="edges" fill="none" stroke="#555566" stroke-width="3.1" stroke-linecap="butt">
+    <path id="edge-methane-rxn_001" d="M 69 81 C 99 113 155 137 184 155" data-source="mol_002" data-target="rxn_001" data-kind="reactant">
+      <title>mol_002 → rxn_001 (reactant)</title>
+    </path>
+    <path id="edge-ammonia-discharge-rxn_001" d="M 158 81 L 197 145" data-source="mol_003" data-target="rxn_001" data-kind="reactant">
+      <title>mol_003 → rxn_001 (reactant)</title>
+    </path>
+    <path id="edge-water-discharge-rxn_001" d="M 227 83 L 210 145" data-source="mol_001" data-target="rxn_001" data-kind="reactant">
+      <title>mol_001 → rxn_001 (reactant)</title>
+    </path>
+    <path id="edge-hydrogen-rxn_001" d="M 311 72 C 290 102 249 131 226 151" data-source="mol_004" data-target="rxn_001" data-kind="reactant">
+      <title>mol_004 → rxn_001 (reactant)</title>
+    </path>
+    <path id="edge-rxn_001-hydrogen" d="M 226 163 C 301 157 349 129 339 84" data-source="rxn_001" data-target="mol_004" data-kind="product" stroke-dasharray="12.49 8.33">
+      <title>rxn_001 → mol_004 (product)</title>
+    </path>
+    <path id="edge-rxn_001-cyanide" d="M 226 163 L 341 157" data-source="rxn_001" data-target="mol_006" data-kind="product" stroke-dasharray="12.49 8.33">
+      <title>rxn_001 → mol_006 (product)</title>
+    </path>
+    <path id="edge-rxn_001-formaldehyde" d="M 184 173 C 157 187 131 203 109 217" data-source="rxn_001" data-target="mol_008" data-kind="product" stroke-dasharray="12.49 8.33">
+      <title>rxn_001 → mol_008 (product)</title>
+    </path>
+    <path id="edge-rxn_001-acetaldehyde" d="M 226 175 C 282 217 317 281 353 325" data-source="rxn_001" data-target="mol_007" data-kind="product" stroke-dasharray="12.49 8.33">
+      <title>rxn_001 → mol_007 (product)</title>
+    </path>
+    <path id="edge-acetylene-rxn_003" d="M 90 357 L 184 364" data-source="mol_009" data-target="rxn_003" data-kind="reactant">
+      <title>mol_009 → rxn_003 (reactant)</title>
+    </path>
+    <path id="edge-carbon-monoxide-rxn_003" d="M 172 439 C 192 415 201 397 203 383" data-source="mol_010" data-target="rxn_003" data-kind="reactant">
+      <title>mol_010 → rxn_003 (reactant)</title>
+    </path>
+    <path id="edge-water-hydration-rxn_003" d="M 248 442 C 236 422 218 402 211 383" data-source="mol_001" data-target="rxn_003" data-kind="reactant">
+      <title>mol_001 → rxn_003 (reactant)</title>
+    </path>
+    <path id="edge-rxn_003-carbon-monoxide" d="M 184 374 C 148 389 139 415 153 437" data-source="rxn_003" data-target="mol_010" data-kind="product" stroke-dasharray="12.49 8.33">
+      <title>rxn_003 → mol_010 (product)</title>
+    </path>
+    <path id="edge-rxn_003-acetaldehyde" d="M 226 365 L 329 365" data-source="rxn_003" data-target="mol_007" data-kind="product" stroke-dasharray="12.49 8.33">
+      <title>rxn_003 → mol_007 (product)</title>
+    </path>
+    <path id="edge-cyanide-rxn_004" d="M 407 170 C 450 187 473 223 499 251" data-source="mol_006" data-target="rxn_004" data-kind="reactant">
+      <title>mol_006 → rxn_004 (reactant)</title>
+    </path>
+    <path id="edge-acetaldehyde-rxn_004" d="M 414 341 C 451 319 476 288 499 269" data-source="mol_007" data-target="rxn_004" data-kind="reactant">
+      <title>mol_007 → rxn_004 (reactant)</title>
+    </path>
+    <path id="edge-ammonia-strecker-rxn_004" d="M 520 154 L 520 242" data-source="mol_003" data-target="rxn_004" data-kind="reactant">
+      <title>mol_003 → rxn_004 (reactant)</title>
+    </path>
+    <path id="edge-rxn_004-alaninonitrile" d="M 541 260 L 601 260" data-source="rxn_004" data-target="mol_011" data-kind="product" stroke-dasharray="12.49 8.33">
+      <title>rxn_004 → mol_011 (product)</title>
+    </path>
+    <path id="edge-rxn_004-water-strecker" d="M 520 278 L 520 371" data-source="rxn_004" data-target="mol_001" data-kind="product" stroke-dasharray="12.49 8.33">
+      <title>rxn_004 → mol_001 (product)</title>
+    </path>
+    <path id="edge-alaninonitrile-rxn_005" d="M 699 260 L 764 260" data-source="mol_011" data-target="rxn_005" data-kind="reactant">
+      <title>mol_011 → rxn_005 (reactant)</title>
+    </path>
+    <path id="edge-water-hydrolysis-rxn_005" d="M 785 154 L 785 242" data-source="mol_001" data-target="rxn_005" data-kind="reactant">
+      <title>mol_001 → rxn_005 (reactant)</title>
+    </path>
+    <path id="edge-rxn_005-l-alanine" d="M 806 253 C 833 240 853 210 877 202" data-source="rxn_005" data-target="mol_012" data-kind="product" stroke-dasharray="12.49 8.33">
+      <title>rxn_005 → mol_012 (product)</title>
+    </path>
+    <path id="edge-rxn_005-d-alanine" d="M 806 272 C 851 302 852 369 877 384" data-source="rxn_005" data-target="mol_013" data-kind="product" stroke-dasharray="12.49 8.33">
+      <title>rxn_005 → mol_013 (product)</title>
+    </path>
+    <path id="edge-rxn_005-ammonia-hydrolysis" d="M 785 278 L 785 411" data-source="rxn_005" data-target="mol_003" data-kind="product" stroke-dasharray="12.49 8.33">
+      <title>rxn_005 → mol_003 (product)</title>
+    </path>
+  </g>
+  <g id="reactions">
+    <g id="rxn_001" data-environment="Surface">
+      <title>rxn_001: Ammonia-fed reducing discharge supplying cyanide and carbonyl compounds. Surface.</title>
+      <rect x="184" y="145" width="42" height="36" rx="5" fill="#CE9576" />
+      <text x="205" y="171" text-anchor="middle" font-size="23" fill="#222222">1</text>
+    </g>
+    <g id="rxn_003" data-environment="Hydrothermal">
+      <title>rxn_003: NiS-mediated acetylene hydration supplying acetaldehyde. Hydrothermal.</title>
+      <rect x="184" y="347" width="42" height="36" rx="5" fill="#C692DD" />
+      <text x="205" y="373" text-anchor="middle" font-size="23" fill="#222222">3</text>
+    </g>
+    <g id="rxn_004" data-environment="Surface">
+      <title>rxn_004: Acetaldehyde Strecker conversion to alaninonitrile. Surface.</title>
+      <rect x="499" y="242" width="42" height="36" rx="5" fill="#CE9576" />
+      <text x="520" y="268" text-anchor="middle" font-size="23" fill="#222222">4</text>
+    </g>
+    <g id="rxn_005" data-environment="Surface">
+      <title>rxn_005: Alaninonitrile hydrolysis producing both alanine enantiomers. Surface.</title>
+      <rect x="758" y="236" width="54" height="48" rx="7" fill="#FFFFFF" stroke="#888888" stroke-width="4.16" />
+      <rect x="764" y="242" width="42" height="36" rx="5" fill="#CE9576" />
+      <text x="785" y="268" text-anchor="middle" font-size="23" fill="#222222">5</text>
+    </g>
+  </g>
+  <g id="molecules">
+    <g id="methane" data-molecule-id="mol_002" data-role="starting">
+      <title>methane (mol_002; starting)</title>
+      <circle cx="55" cy="55" r="29" fill="#FFFFFF" stroke="#34495E" stroke-width="3.68" />
+      <text x="55" y="63" text-anchor="middle" fill="#222222" font-size="24">CH₄</text>
+    </g>
+    <g id="ammonia-discharge" data-molecule-id="mol_003" data-role="starting">
+      <title>ammonia (mol_003; starting)</title>
+      <circle cx="145" cy="55" r="29" fill="#FFFFFF" stroke="#34495E" stroke-width="3.68" />
+      <text x="145" y="63" text-anchor="middle" fill="#222222" font-size="24">NH₃</text>
+    </g>
+    <g id="water-discharge" data-molecule-id="mol_001" data-role="starting">
+      <title>water (mol_001; starting)</title>
+      <circle cx="235" cy="55" r="29" fill="#FFFFFF" stroke="#34495E" stroke-width="3.68" />
+      <text x="235" y="63" text-anchor="middle" fill="#222222" font-size="24">H₂O</text>
+    </g>
+    <g id="hydrogen" data-molecule-id="mol_004" data-role="starting">
+      <title>hydrogen (mol_004; starting)</title>
+      <circle cx="335" cy="55" r="29" fill="#FFFFFF" stroke="#34495E" stroke-width="3.68" />
+      <text x="335" y="63" text-anchor="middle" fill="#222222" font-size="24">H₂</text>
+    </g>
+    <g id="formaldehyde" data-molecule-id="mol_008" data-role="intermediate">
+      <title>formaldehyde (mol_008; intermediate)</title>
+      <circle cx="75" cy="240" r="41" fill="#FFFFFF" stroke="#3498DB" stroke-width="3.68" />
+      <g transform="translate(39.28 213.68) scale(0.94)" data-inchi="InChI=1S/CH2O/c1-2/h1H2">
+        <path class="bond-0 atom-0 atom-1" d="M 36.8,21.4 L 59.3,21.4" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+        <path class="bond-0 atom-0 atom-1" d="M 36.8,27.1 L 59.3,27.1" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+        <path class="atom-0" d="M 1.0 16.9 L 3.0 16.9 L 3.0 23.2 L 10.6 23.2 L 10.6 16.9 L 12.6 16.9 L 12.6 31.8 L 10.6 31.8 L 10.6 24.9 L 3.0 24.9 L 3.0 31.8 L 1.0 31.8 L 1.0 16.9 " fill="#000000" />
+        <path class="atom-0" d="M 15.6 31.3 Q 15.9 30.3, 16.8 29.8 Q 17.6 29.3, 18.8 29.3 Q 20.3 29.3, 21.1 30.1 Q 22.0 30.9, 22.0 32.3 Q 22.0 33.8, 20.9 35.1 Q 19.8 36.5, 17.6 38.1 L 22.1 38.1 L 22.1 39.2 L 15.5 39.2 L 15.5 38.3 Q 17.4 37.0, 18.4 36.0 Q 19.5 35.0, 20.1 34.2 Q 20.6 33.3, 20.6 32.4 Q 20.6 31.5, 20.1 30.9 Q 19.6 30.4, 18.8 30.4 Q 18.0 30.4, 17.5 30.7 Q 17.0 31.0, 16.6 31.7 L 15.6 31.3 " fill="#000000" />
+        <path class="atom-0" d="M 24.1 24.3 Q 24.1 20.6, 25.8 18.7 Q 27.5 16.7, 30.8 16.7 Q 33.9 16.7, 35.5 18.9 L 34.2 20.0 Q 33.0 18.5, 30.8 18.5 Q 28.6 18.5, 27.4 20.0 Q 26.2 21.5, 26.2 24.3 Q 26.2 27.3, 27.4 28.8 Q 28.7 30.3, 31.1 30.3 Q 32.7 30.3, 34.6 29.3 L 35.2 30.9 Q 34.4 31.4, 33.2 31.7 Q 32.1 32.0, 30.8 32.0 Q 27.5 32.0, 25.8 30.0 Q 24.1 28.0, 24.1 24.3 " fill="#000000" />
+        <path class="atom-1" d="M 60.5 24.3 Q 60.5 20.7, 62.3 18.7 Q 64.0 16.7, 67.3 16.7 Q 70.6 16.7, 72.4 18.7 Q 74.2 20.7, 74.2 24.3 Q 74.2 27.9, 72.4 30.0 Q 70.6 32.0, 67.3 32.0 Q 64.1 32.0, 62.3 30.0 Q 60.5 27.9, 60.5 24.3 M 67.3 30.3 Q 69.6 30.3, 70.8 28.8 Q 72.1 27.3, 72.1 24.3 Q 72.1 21.4, 70.8 19.9 Q 69.6 18.4, 67.3 18.4 Q 65.1 18.4, 63.8 19.9 Q 62.6 21.4, 62.6 24.3 Q 62.6 27.3, 63.8 28.8 Q 65.1 30.3, 67.3 30.3 " fill="#000000" />
+      </g>
+      <text x="75" y="305" text-anchor="middle" font-size="21" fill="#333333">Formaldehyde</text>
+    </g>
+    <g id="cyanide" data-molecule-id="mol_006" data-role="hub_intermediate">
+      <title>hydrogen cyanide (mol_006; hub_intermediate)</title>
+      <circle cx="375" cy="157" r="34" fill="#FFFFFF" stroke="#3498DB" stroke-width="3.68" />
+      <text x="375" y="165" text-anchor="middle" fill="#222222" font-size="24">HCN</text>
+    </g>
+    <g id="acetylene" data-molecule-id="mol_009" data-role="starting">
+      <title>acetylene (mol_009; starting)</title>
+      <circle cx="60" cy="355" r="30" fill="#FFFFFF" stroke="#34495E" stroke-width="3.68" />
+      <text x="60" y="363" text-anchor="middle" fill="#222222" font-size="24">C₂H₂</text>
+    </g>
+    <g id="carbon-monoxide" data-molecule-id="mol_010" data-role="starting">
+      <title>carbon monoxide (mol_010; starting)</title>
+      <circle cx="160" cy="465" r="29" fill="#FFFFFF" stroke="#34495E" stroke-width="3.68" />
+      <text x="160" y="473" text-anchor="middle" fill="#222222" font-size="24">CO</text>
+    </g>
+    <g id="water-hydration" data-molecule-id="mol_001" data-role="starting">
+      <title>water (mol_001; starting)</title>
+      <circle cx="265" cy="465" r="29" fill="#FFFFFF" stroke="#34495E" stroke-width="3.68" />
+      <text x="265" y="473" text-anchor="middle" fill="#222222" font-size="24">H₂O</text>
+    </g>
+    <g id="acetaldehyde" data-molecule-id="mol_007" data-role="hub_intermediate">
+      <title>acetaldehyde (mol_007; hub_intermediate)</title>
+      <circle cx="375" cy="365" r="46" fill="#FFFFFF" stroke="#3498DB" stroke-width="3.68" />
+      <g transform="translate(333.64 333.98) scale(0.94)" data-inchi="InChI=1S/C2H4O/c1-2-3/h2H,1H3">
+        <path class="bond-0 atom-0 atom-1" d="M 6.2,37.6 L 40.9,17.6" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+        <path class="bond-1 atom-1 atom-2" d="M 40.9,17.6 L 67.4,32.9" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+        <path class="bond-1 atom-1 atom-2" d="M 40.9,24.5 L 64.4,38.1" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+        <path d="M 39.1,18.6 L 40.9,17.6 L 42.2,18.4" style="fill:none;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+        <path class="atom-2" d="M 67.2 40.2 Q 67.2 36.7, 69.0 34.7 Q 70.7 32.7, 74.0 32.7 Q 77.3 32.7, 79.1 34.7 Q 80.9 36.7, 80.9 40.2 Q 80.9 43.9, 79.1 45.9 Q 77.3 48.0, 74.0 48.0 Q 70.8 48.0, 69.0 45.9 Q 67.2 43.9, 67.2 40.2 M 74.0 46.3 Q 76.3 46.3, 77.5 44.8 Q 78.8 43.2, 78.8 40.2 Q 78.8 37.3, 77.5 35.9 Q 76.3 34.4, 74.0 34.4 Q 71.8 34.4, 70.5 35.8 Q 69.3 37.3, 69.3 40.2 Q 69.3 43.3, 70.5 44.8 Q 71.8 46.3, 74.0 46.3 " fill="#000000" />
+      </g>
+      <text x="375" y="435" text-anchor="middle" font-size="21" fill="#333333">Acetaldehyde</text>
+    </g>
+    <g id="ammonia-strecker" data-molecule-id="mol_003" data-role="starting">
+      <title>ammonia (mol_003; starting)</title>
+      <circle cx="520" cy="125" r="29" fill="#FFFFFF" stroke="#34495E" stroke-width="3.68" />
+      <text x="520" y="133" text-anchor="middle" fill="#222222" font-size="24">NH₃</text>
+    </g>
+    <g id="water-strecker" data-molecule-id="mol_001" data-role="starting">
+      <title>water (mol_001; starting)</title>
+      <circle cx="520" cy="400" r="29" fill="#FFFFFF" stroke="#34495E" stroke-width="3.68" />
+      <text x="520" y="408" text-anchor="middle" fill="#222222" font-size="24">H₂O</text>
+    </g>
+    <g id="alaninonitrile" data-molecule-id="mol_011" data-role="intermediate">
+      <title>alaninonitrile, stereochemistry unspecified (mol_011; intermediate)</title>
+      <circle cx="650" cy="260" r="49" fill="#FFFFFF" stroke="#3498DB" stroke-width="3.68" />
+      <g transform="translate(608.64 228.98) scale(0.94)" data-inchi="InChI=1S/C3H6N2/c1-3(5)2-4/h3H,5H2,1H3">
+        <path class="bond-0 atom-0 atom-2" d="M 60.3,5.4 L 48.8,25.3" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+        <path class="bond-1 atom-1 atom-2" d="M 25.8,25.3 L 48.8,25.3" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+        <path class="bond-2 atom-1 atom-3" d="M 25.8,25.3 L 9.2,25.3" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+        <path class="bond-2 atom-1 atom-3" d="M 25.8,28.8 L 9.2,28.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+        <path class="bond-2 atom-1 atom-3" d="M 25.8,21.9 L 9.2,21.9" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+        <path class="bond-3 atom-2 atom-4" d="M 48.8,25.3 L 55.6,37.1" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+        <path d="M 27.0,25.3 L 25.8,25.3 L 25.0,25.3" style="fill:none;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+        <path class="atom-3" d="M -0.5 17.9 L 4.4 25.8 Q 4.9 26.6, 5.6 28.0 Q 6.4 29.4, 6.4 29.5 L 6.4 17.9 L 8.4 17.9 L 8.4 32.8 L 6.4 32.8 L 1.2 24.2 Q 0.5 23.2, -0.1 22.0 Q -0.7 20.9, -0.9 20.5 L -0.9 32.8 L -2.9 32.8 L -2.9 17.9 L -0.5 17.9 " fill="#000000" />
+        <path class="atom-4" d="M 57.0 37.8 L 61.9 45.7 Q 62.4 46.5, 63.2 47.9 Q 64.0 49.3, 64.0 49.4 L 64.0 37.8 L 66.0 37.8 L 66.0 52.7 L 63.9 52.7 L 58.7 44.1 Q 58.1 43.1, 57.4 41.9 Q 56.8 40.8, 56.6 40.4 L 56.6 52.7 L 54.7 52.7 L 54.7 37.8 L 57.0 37.8 " fill="#000000" />
+        <path class="atom-4" d="M 68.8 37.8 L 70.8 37.8 L 70.8 44.2 L 78.4 44.2 L 78.4 37.8 L 80.4 37.8 L 80.4 52.7 L 78.4 52.7 L 78.4 45.8 L 70.8 45.8 L 70.8 52.7 L 68.8 52.7 L 68.8 37.8 " fill="#000000" />
+        <path class="atom-4" d="M 83.4 52.2 Q 83.7 51.3, 84.6 50.8 Q 85.4 50.2, 86.6 50.2 Q 88.1 50.2, 88.9 51.0 Q 89.8 51.8, 89.8 53.3 Q 89.8 54.7, 88.7 56.1 Q 87.6 57.4, 85.4 59.0 L 89.9 59.0 L 89.9 60.1 L 83.3 60.1 L 83.3 59.2 Q 85.2 57.9, 86.2 56.9 Q 87.3 56.0, 87.9 55.1 Q 88.4 54.2, 88.4 53.3 Q 88.4 52.4, 87.9 51.9 Q 87.4 51.3, 86.6 51.3 Q 85.8 51.3, 85.3 51.7 Q 84.8 52.0, 84.4 52.7 L 83.4 52.2 " fill="#000000" />
+      </g>
+      <text x="650" y="333" text-anchor="middle" font-size="21" fill="#333333">Alaninonitrile</text>
+    </g>
+    <g id="water-hydrolysis" data-molecule-id="mol_001" data-role="starting">
+      <title>water (mol_001; starting)</title>
+      <circle cx="785" cy="125" r="29" fill="#FFFFFF" stroke="#34495E" stroke-width="3.68" />
+      <text x="785" y="133" text-anchor="middle" fill="#222222" font-size="24">H₂O</text>
+    </g>
+    <g id="l-alanine" data-molecule-id="mol_012" data-role="target">
+      <title>L-alanine (mol_012; target)</title>
+      <circle cx="925" cy="195" r="49" fill="#FFFFFF" stroke="#E74C3C" stroke-width="3.68" />
+      <g transform="translate(888.04 167.28) scale(0.84)" data-inchi="InChI=1S/C3H7NO2/c1-2(4)3(5)6/h2H,4H2,1H3,(H,5,6)/t2-/m0/s1">
+        <path class="bond-0 atom-1 atom-0" d="M 53.3,25.9 L 53.7,26.2" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+        <path class="bond-0 atom-1 atom-0" d="M 54.8,22.8 L 55.7,23.3" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+        <path class="bond-0 atom-1 atom-0" d="M 56.3,19.6 L 57.7,20.4" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+        <path class="bond-0 atom-1 atom-0" d="M 57.9,16.4 L 59.7,17.5" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+        <path class="bond-0 atom-1 atom-0" d="M 59.4,13.3 L 61.7,14.6" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+        <path class="bond-0 atom-1 atom-0" d="M 60.9,10.1 L 63.7,11.7" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+        <path class="bond-0 atom-1 atom-0" d="M 62.4,6.9 L 65.6,8.8" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:1.1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+        <path class="bond-1 atom-1 atom-2" d="M 51.8,29.1 L 27.2,29.1" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+        <path class="bond-2 atom-1 atom-3" d="M 51.8,29.1 L 59.3,42.1" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+        <path class="bond-3 atom-2 atom-4" d="M 29.3,29.1 L 21.5,15.5" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+        <path class="bond-3 atom-2 atom-4" d="M 26.2,30.9 L 18.3,17.3" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+        <path class="bond-4 atom-2 atom-5" d="M 27.2,29.1 L 19.7,42.0" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+        <path d="M 50.5,29.1 L 51.8,29.1 L 52.1,29.8" style="fill:none;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+        <path d="M 28.4,29.1 L 27.2,29.1 L 26.8,29.8" style="fill:none;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+        <path class="atom-3" d="M 60.8 42.9 L 65.6 50.8 Q 66.1 51.6, 66.9 53.0 Q 67.7 54.4, 67.7 54.5 L 67.7 42.9 L 69.7 42.9 L 69.7 57.8 L 67.6 57.8 L 62.4 49.2 Q 61.8 48.2, 61.2 47.0 Q 60.5 45.9, 60.3 45.5 L 60.3 57.8 L 58.4 57.8 L 58.4 42.9 L 60.8 42.9 " fill="#000000" />
+        <path class="atom-3" d="M 72.5 42.9 L 74.5 42.9 L 74.5 49.3 L 82.1 49.3 L 82.1 42.9 L 84.2 42.9 L 84.2 57.8 L 82.1 57.8 L 82.1 50.9 L 74.5 50.9 L 74.5 57.8 L 72.5 57.8 L 72.5 42.9 " fill="#000000" />
+        <path class="atom-3" d="M 87.1 57.3 Q 87.4 56.3, 88.3 55.8 Q 89.1 55.3, 90.3 55.3 Q 91.8 55.3, 92.6 56.1 Q 93.5 56.9, 93.5 58.3 Q 93.5 59.8, 92.4 61.2 Q 91.3 62.5, 89.1 64.1 L 93.6 64.1 L 93.6 65.2 L 87.0 65.2 L 87.0 64.3 Q 88.9 63.0, 89.9 62.0 Q 91.0 61.1, 91.6 60.2 Q 92.1 59.3, 92.1 58.4 Q 92.1 57.5, 91.6 56.9 Q 91.2 56.4, 90.3 56.4 Q 89.5 56.4, 89.0 56.7 Q 88.5 57.1, 88.1 57.8 L 87.1 57.3 " fill="#000000" />
+        <path class="atom-4" d="M 8.1 7.9 Q 8.1 4.3, 9.9 2.3 Q 11.6 0.3, 14.9 0.3 Q 18.2 0.3, 20.0 2.3 Q 21.8 4.3, 21.8 7.9 Q 21.8 11.5, 20.0 13.6 Q 18.2 15.6, 14.9 15.6 Q 11.7 15.6, 9.9 13.6 Q 8.1 11.5, 8.1 7.9 M 14.9 13.9 Q 17.2 13.9, 18.4 12.4 Q 19.7 10.9, 19.7 7.9 Q 19.7 5.0, 18.4 3.5 Q 17.2 2.0, 14.9 2.0 Q 12.7 2.0, 11.4 3.5 Q 10.2 4.9, 10.2 7.9 Q 10.2 10.9, 11.4 12.4 Q 12.7 13.9, 14.9 13.9 " fill="#000000" />
+        <path class="atom-5" d="M -6.6 43.0 L -4.6 43.0 L -4.6 49.3 L 3.1 49.3 L 3.1 43.0 L 5.1 43.0 L 5.1 57.9 L 3.1 57.9 L 3.1 51.0 L -4.6 51.0 L -4.6 57.9 L -6.6 57.9 L -6.6 43.0 " fill="#000000" />
+        <path class="atom-5" d="M 8.1 50.4 Q 8.1 46.8, 9.9 44.8 Q 11.6 42.8, 14.9 42.8 Q 18.2 42.8, 20.0 44.8 Q 21.8 46.8, 21.8 50.4 Q 21.8 54.0, 20.0 56.1 Q 18.2 58.1, 14.9 58.1 Q 11.7 58.1, 9.9 56.1 Q 8.1 54.0, 8.1 50.4 M 14.9 56.4 Q 17.2 56.4, 18.4 54.9 Q 19.7 53.4, 19.7 50.4 Q 19.7 47.5, 18.4 46.0 Q 17.2 44.5, 14.9 44.5 Q 12.7 44.5, 11.4 46.0 Q 10.2 47.5, 10.2 50.4 Q 10.2 53.4, 11.4 54.9 Q 12.7 56.4, 14.9 56.4 " fill="#000000" />
+      </g>
+      <text x="925" y="268" text-anchor="middle" font-size="21" fill="#333333">L-Alanine</text>
+    </g>
+    <g id="d-alanine" data-molecule-id="mol_013" data-role="intermediate">
+      <title>D-alanine (mol_013; intermediate)</title>
+      <circle cx="925" cy="395" r="49" fill="#FFFFFF" stroke="#3498DB" stroke-width="3.68" />
+      <g transform="translate(888.04 367.28) scale(0.84)" data-inchi="InChI=1S/C3H7NO2/c1-2(4)3(5)6/h2H,4H2,1H3,(H,5,6)/t2-/m1/s1">
+        <path class="bond-0 atom-1 atom-0" d="M 51.8,29.1 L 62.4,6.9 L 65.6,8.8 Z" style="fill:#000000;fill-rule:evenodd;fill-opacity:1;stroke:#000000;stroke-width:0.6px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+        <path class="bond-1 atom-1 atom-2" d="M 51.8,29.1 L 27.2,29.1" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+        <path class="bond-2 atom-1 atom-3" d="M 51.8,29.1 L 59.3,42.1" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+        <path class="bond-3 atom-2 atom-4" d="M 29.3,29.1 L 21.5,15.5" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+        <path class="bond-3 atom-2 atom-4" d="M 26.2,30.9 L 18.3,17.3" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+        <path class="bond-4 atom-2 atom-5" d="M 27.2,29.1 L 19.7,42.0" style="fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" />
+        <path d="M 50.5,29.1 L 51.8,29.1 L 52.1,29.8" style="fill:none;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+        <path d="M 28.4,29.1 L 27.2,29.1 L 26.8,29.8" style="fill:none;stroke:#000000;stroke-width:2.2px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;" />
+        <path class="atom-3" d="M 60.8 42.9 L 65.6 50.8 Q 66.1 51.6, 66.9 53.0 Q 67.7 54.4, 67.7 54.5 L 67.7 42.9 L 69.7 42.9 L 69.7 57.8 L 67.6 57.8 L 62.4 49.2 Q 61.8 48.2, 61.2 47.0 Q 60.5 45.9, 60.3 45.5 L 60.3 57.8 L 58.4 57.8 L 58.4 42.9 L 60.8 42.9 " fill="#000000" />
+        <path class="atom-3" d="M 72.5 42.9 L 74.5 42.9 L 74.5 49.3 L 82.1 49.3 L 82.1 42.9 L 84.2 42.9 L 84.2 57.8 L 82.1 57.8 L 82.1 50.9 L 74.5 50.9 L 74.5 57.8 L 72.5 57.8 L 72.5 42.9 " fill="#000000" />
+        <path class="atom-3" d="M 87.1 57.3 Q 87.4 56.3, 88.3 55.8 Q 89.1 55.3, 90.3 55.3 Q 91.8 55.3, 92.6 56.1 Q 93.5 56.9, 93.5 58.3 Q 93.5 59.8, 92.4 61.2 Q 91.3 62.5, 89.1 64.1 L 93.6 64.1 L 93.6 65.2 L 87.0 65.2 L 87.0 64.3 Q 88.9 63.0, 89.9 62.0 Q 91.0 61.1, 91.6 60.2 Q 92.1 59.3, 92.1 58.4 Q 92.1 57.5, 91.6 56.9 Q 91.2 56.4, 90.3 56.4 Q 89.5 56.4, 89.0 56.7 Q 88.5 57.1, 88.1 57.8 L 87.1 57.3 " fill="#000000" />
+        <path class="atom-4" d="M 8.1 7.9 Q 8.1 4.3, 9.9 2.3 Q 11.6 0.3, 14.9 0.3 Q 18.2 0.3, 20.0 2.3 Q 21.8 4.3, 21.8 7.9 Q 21.8 11.5, 20.0 13.6 Q 18.2 15.6, 14.9 15.6 Q 11.7 15.6, 9.9 13.6 Q 8.1 11.5, 8.1 7.9 M 14.9 13.9 Q 17.2 13.9, 18.4 12.4 Q 19.7 10.9, 19.7 7.9 Q 19.7 5.0, 18.4 3.5 Q 17.2 2.0, 14.9 2.0 Q 12.7 2.0, 11.4 3.5 Q 10.2 4.9, 10.2 7.9 Q 10.2 10.9, 11.4 12.4 Q 12.7 13.9, 14.9 13.9 " fill="#000000" />
+        <path class="atom-5" d="M -6.6 43.0 L -4.6 43.0 L -4.6 49.3 L 3.1 49.3 L 3.1 43.0 L 5.1 43.0 L 5.1 57.9 L 3.1 57.9 L 3.1 51.0 L -4.6 51.0 L -4.6 57.9 L -6.6 57.9 L -6.6 43.0 " fill="#000000" />
+        <path class="atom-5" d="M 8.1 50.4 Q 8.1 46.8, 9.9 44.8 Q 11.6 42.8, 14.9 42.8 Q 18.2 42.8, 20.0 44.8 Q 21.8 46.8, 21.8 50.4 Q 21.8 54.0, 20.0 56.1 Q 18.2 58.1, 14.9 58.1 Q 11.7 58.1, 9.9 56.1 Q 8.1 54.0, 8.1 50.4 M 14.9 56.4 Q 17.2 56.4, 18.4 54.9 Q 19.7 53.4, 19.7 50.4 Q 19.7 47.5, 18.4 46.0 Q 17.2 44.5, 14.9 44.5 Q 12.7 44.5, 11.4 46.0 Q 10.2 47.5, 10.2 50.4 Q 10.2 53.4, 11.4 54.9 Q 12.7 56.4, 14.9 56.4 " fill="#000000" />
+      </g>
+      <text x="925" y="468" text-anchor="middle" font-size="21" fill="#333333">D-Alanine</text>
+    </g>
+    <g id="ammonia-hydrolysis" data-molecule-id="mol_003" data-role="starting">
+      <title>ammonia (mol_003; starting)</title>
+      <circle cx="785" cy="440" r="29" fill="#FFFFFF" stroke="#34495E" stroke-width="3.68" />
+      <text x="785" y="448" text-anchor="middle" fill="#222222" font-size="24">NH₃</text>
+    </g>
+  </g>
+  <g id="notes" fill="#555555" font-size="19">
+    <text x="500" y="533" text-anchor="middle">Shared species are repeated; L- and D-alanine form in the same mixture.</text>
+  </g>
+</svg>

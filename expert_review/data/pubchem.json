@@ -1,0 +1,1173 @@
+{
+ "InChI=1S/C10H9NO/c12-6-5-8-7-11-10-4-2-1-3-9(8)10/h1-4,6-7,11H,5H2": {
+  "cid": 800,
+  "source": "inchi",
+  "pubchem_formula": "C10H9NO",
+  "title": "Indole-3-acetaldehyde",
+  "match": true
+ },
+ "InChI=1S/C11H10N2O/c12-6-9(14)5-8-7-13-11-4-2-1-3-10(8)11/h1-4,7,9,13-14H,5H2": {
+  "cid": 119091309,
+  "source": "inchi",
+  "pubchem_formula": "C11H10N2O",
+  "title": "2-hydroxy-3-(1H-indol-3-yl)propanenitrile",
+  "match": true
+ },
+ "InChI=1S/C11H12N2O2/c12-9(11(14)15)5-7-6-13-10-4-2-1-3-8(7)10/h1-4,6,9,13H,5,12H2,(H,14,15)": {
+  "cid": 1148,
+  "source": "inchi",
+  "pubchem_formula": "C11H12N2O2",
+  "title": "Dl-Tryptophan",
+  "match": true
+ },
+ "InChI=1S/C11H12N2O2/c12-9(11(14)15)5-7-6-13-10-4-2-1-3-8(7)10/h1-4,6,9,13H,5,12H2,(H,14,15)/p+1": {
+  "cid": 5460842,
+  "source": "inchi",
+  "pubchem_formula": "C11H13N2O2+",
+  "title": "Tryptophanium",
+  "match": true
+ },
+ "InChI=1S/C11H12N2O2/c12-9(11(14)15)5-7-6-13-10-4-2-1-3-8(7)10/h1-4,6,9,13H,5,12H2,(H,14,15)/p-1": {
+  "cid": 3090777,
+  "source": "inchi",
+  "pubchem_formula": "C11H11N2O2-",
+  "title": "Tryptophanate",
+  "match": true
+ },
+ "InChI=1S/C12H11N3O2/c16-11-10(14-12(17)15-11)5-7-6-13-9-4-2-1-3-8(7)9/h1-4,6,10,13H,5H2,(H2,14,15,16,17)": {
+  "cid": 242867,
+  "source": "inchi",
+  "pubchem_formula": "C12H11N3O2",
+  "title": "5-(1h-Indol-3-ylmethyl)imidazolidine-2,4-dione",
+  "match": true
+ },
+ "InChI=1S/C12H13N3O3/c13-12(18)15-10(11(16)17)5-7-6-14-9-4-2-1-3-8(7)9/h1-4,6,10,14H,5H2,(H,16,17)(H3,13,15,18)/p-1": {
+  "cid": 5204708,
+  "source": "inchi",
+  "pubchem_formula": "C12H12N3O3-",
+  "title": "2-(carbamoylamino)-3-(1H-indol-3-yl)propanoate",
+  "match": true
+ },
+ "InChI=1S/C2H2/c1-2/h1-2H": {
+  "cid": 6326,
+  "source": "inchi",
+  "pubchem_formula": "C2H2",
+  "title": "Acetylene",
+  "match": true
+ },
+ "InChI=1S/C2H2O2/c3-1-2-4/h1-2H": {
+  "cid": 7860,
+  "source": "inchi",
+  "pubchem_formula": "C2H2O2",
+  "title": "Glyoxal",
+  "match": true
+ },
+ "InChI=1S/C2H2O3/c3-1-2(4)5/h1H,(H,4,5)": {
+  "cid": 760,
+  "source": "inchi",
+  "pubchem_formula": "C2H2O3",
+  "title": "Glyoxylic Acid",
+  "match": true
+ },
+ "InChI=1S/C2H3NO/c3-1-2-4/h4H,2H2": {
+  "cid": 7857,
+  "source": "inchi",
+  "pubchem_formula": "C2H3NO",
+  "title": "Hydroxyacetonitrile",
+  "match": true
+ },
+ "InChI=1S/C2H3NO2/c3-1-2(4)5/h1,3H,(H,4,5)": {
+  "cid": 3080609,
+  "source": "inchi",
+  "pubchem_formula": "C2H3NO2",
+  "title": "Dehydroglycine",
+  "match": true
+ },
+ "InChI=1S/C2H3NO3/c3-1(4)2(5)6/h(H2,3,4)(H,5,6)": {
+  "cid": 974,
+  "source": "inchi",
+  "pubchem_formula": "C2H3NO3",
+  "title": "Oxamic Acid",
+  "match": true
+ },
+ "InChI=1S/C2H4N2/c3-1-2-4/h1,3H2": {
+  "cid": 10901,
+  "source": "inchi",
+  "pubchem_formula": "C2H4N2",
+  "title": "Aminoacetonitrile",
+  "match": true
+ },
+ "InChI=1S/C2H4N4/c3-1-6-2(4)5/h(H4,4,5,6)": {
+  "cid": 10005,
+  "source": "inchi",
+  "pubchem_formula": "C2H4N4",
+  "title": "Dicyandiamide",
+  "match": true
+ },
+ "InChI=1S/C2H4O/c1-2-3/h2H,1H3": {
+  "cid": 177,
+  "source": "inchi",
+  "pubchem_formula": "C2H4O",
+  "title": "Acetaldehyde",
+  "match": true
+ },
+ "InChI=1S/C2H4O2/c1-2(3)4/h1H3,(H,3,4)": {
+  "cid": 176,
+  "source": "inchi",
+  "pubchem_formula": "C2H4O2",
+  "title": "Acetic Acid",
+  "match": true
+ },
+ "InChI=1S/C2H4O2/c3-1-2-4/h1,4H,2H2": {
+  "cid": 756,
+  "source": "inchi",
+  "pubchem_formula": "C2H4O2",
+  "title": "Glycolaldehyde",
+  "match": true
+ },
+ "InChI=1S/C2H4O3/c3-1-2(4)5/h3H,1H2,(H,4,5)": {
+  "cid": 757,
+  "source": "inchi",
+  "pubchem_formula": "C2H4O3",
+  "title": "Glycolic Acid",
+  "match": true
+ },
+ "InChI=1S/C2H5N/c1-2-3/h2H,1H3,(H,3)": {
+  "cid": 140746,
+  "source": "inchi",
+  "pubchem_formula": "C2H5N",
+  "title": "Ethanimine",
+  "match": false
+ },
+ "InChI=1S/C2H5NO2/c3-1-2(4)5/h1,3H2,(H,4,5)": {
+  "cid": 750,
+  "source": "inchi",
+  "pubchem_formula": "C2H5NO2",
+  "title": "Glycine",
+  "match": true
+ },
+ "InChI=1S/C2H6N2O/c3-1-2(4)5/h1,3H2,(H2,4,5)": {
+  "cid": 69020,
+  "source": "inchi",
+  "pubchem_formula": "C2H6N2O",
+  "title": "Glycinamide",
+  "match": true
+ },
+ "InChI=1S/C3H3N/c1-2-3-4/h2H,1H2": {
+  "cid": 7855,
+  "source": "inchi",
+  "pubchem_formula": "C3H3N",
+  "title": "Acrylonitrile",
+  "match": true
+ },
+ "InChI=1S/C3H3N3/c4-1-3(6)2-5/h3H,6H2": {
+  "cid": 151258,
+  "source": "inchi",
+  "pubchem_formula": "C3H3N3",
+  "title": "Aminomalononitrile",
+  "match": true
+ },
+ "InChI=1S/C3H4N2/c1-2-5-3-4-1/h1-3H,(H,4,5)": {
+  "cid": 795,
+  "source": "inchi",
+  "pubchem_formula": "C3H4N2",
+  "title": "Imidazole",
+  "match": true
+ },
+ "InChI=1S/C3H4N2/c1-3(5)2-4/h1,5H2": {
+  "cid": 543014,
+  "source": "inchi",
+  "pubchem_formula": "C3H4N2",
+  "title": "2-Aminoacrylonitrile",
+  "match": true
+ },
+ "InChI=1S/C3H4N2O2/c6-2-1-4-3(7)5-2/h1H2,(H2,4,5,6,7)": {
+  "cid": 10006,
+  "source": "inchi",
+  "pubchem_formula": "C3H4N2O2",
+  "title": "Hydantoin",
+  "match": true
+ },
+ "InChI=1S/C3H4O/c1-2-3-4/h2-3H,1H2": {
+  "cid": 7847,
+  "source": "inchi",
+  "pubchem_formula": "C3H4O",
+  "title": "Acrolein",
+  "match": true
+ },
+ "InChI=1S/C3H4O3/c1-2(4)3(5)6/h1H3,(H,5,6)": {
+  "cid": 1060,
+  "source": "inchi",
+  "pubchem_formula": "C3H4O3",
+  "title": "Pyruvic Acid",
+  "match": true
+ },
+ "InChI=1S/C3H4O3/c1-2(4)3(5)6/h1H3,(H,5,6)/p-1": {
+  "cid": 107735,
+  "source": "inchi",
+  "pubchem_formula": "C3H3O3-",
+  "title": "Pyruvate",
+  "match": true
+ },
+ "InChI=1S/C3H4O4/c4-1-2(5)3(6)7/h4H,1H2,(H,6,7)": {
+  "cid": 964,
+  "source": "inchi",
+  "pubchem_formula": "C3H4O4",
+  "title": "Hydroxypyruvic acid",
+  "match": true
+ },
+ "InChI=1S/C3H5NO/c1-3(5)2-4/h3,5H,1H3": {
+  "cid": 6572,
+  "source": "inchi",
+  "pubchem_formula": "C3H5NO",
+  "title": "Lactonitrile",
+  "match": true
+ },
+ "InChI=1S/C3H5NO2/c1-2(4)3(5)6/h1,4H2,(H,5,6)": {
+  "cid": 123991,
+  "source": "inchi",
+  "pubchem_formula": "C3H5NO2",
+  "title": "Dehydroalanine",
+  "match": true
+ },
+ "InChI=1S/C3H5NO4/c4-1(2(5)6)3(7)8/h1H,4H2,(H,5,6)(H,7,8)": {
+  "cid": 100714,
+  "source": "inchi",
+  "pubchem_formula": "C3H5NO4",
+  "title": "Aminomalonic acid",
+  "match": true
+ },
+ "InChI=1S/C3H6N2/c1-3(5)2-4/h3H,5H2,1H3": {
+  "cid": 411840,
+  "source": "inchi",
+  "pubchem_formula": "C3H6N2",
+  "title": "Propanenitrile, 2-amino-",
+  "match": true
+ },
+ "InChI=1S/C3H6N2/c1-3(5)2-4/h3H,5H2,1H3/t3-/m0/s1": {
+  "cid": 12782878,
+  "source": "inchi",
+  "pubchem_formula": "C3H6N2",
+  "title": "(2S)-2-aminopropanenitrile",
+  "match": true
+ },
+ "InChI=1S/C3H6N2/c1-3(5)2-4/h3H,5H2,1H3/t3-/m1/s1": {
+  "cid": 24906336,
+  "source": "inchi",
+  "pubchem_formula": "C3H6N2",
+  "title": "(2R)-2-aminopropanenitrile",
+  "match": true
+ },
+ "InChI=1S/C3H6N2/c4-2-1-3-5/h1-2,4H2": {
+  "cid": 1647,
+  "source": "inchi",
+  "pubchem_formula": "C3H6N2",
+  "title": "3-Aminopropionitrile",
+  "match": true
+ },
+ "InChI=1S/C3H6N2O/c4-1-3(5)2-6/h3,6H,2,5H2": {
+  "cid": 14656672,
+  "source": "inchi",
+  "pubchem_formula": "C3H6N2O",
+  "title": "2-Amino-3-hydroxypropanenitrile",
+  "match": true
+ },
+ "InChI=1S/C3H6N2O3/c4-3(8)5-1-2(6)7/h1H2,(H,6,7)(H3,4,5,8)": {
+  "cid": 10020,
+  "source": "inchi",
+  "pubchem_formula": "C3H6N2O3",
+  "title": "Hydantoic acid",
+  "match": true
+ },
+ "InChI=1S/C3H6O2/c1-3(5)2-4/h2-3,5H,1H3": {
+  "cid": 855,
+  "source": "inchi",
+  "pubchem_formula": "C3H6O2",
+  "title": "Lactaldehyde",
+  "match": true
+ },
+ "InChI=1S/C3H6O3/c1-2(4)3(5)6/h2,4H,1H3,(H,5,6)": {
+  "cid": 612,
+  "source": "inchi",
+  "pubchem_formula": "C3H6O3",
+  "title": "Lactic Acid",
+  "match": true
+ },
+ "InChI=1S/C3H6O3/c4-1-3(6)2-5/h1,3,5-6H,2H2": {
+  "cid": 751,
+  "source": "inchi",
+  "pubchem_formula": "C3H6O3",
+  "title": "Glyceraldehyde",
+  "match": true
+ },
+ "InChI=1S/C3H7NO/c4-2-1-3-5/h3H,1-2,4H2": {
+  "cid": 75,
+  "source": "inchi",
+  "pubchem_formula": "C3H7NO",
+  "title": "Propanal, 3-amino-",
+  "match": true
+ },
+ "InChI=1S/C3H7NO2/c1-2(4)3(5)6/h2H,4H2,1H3,(H,5,6)/t2-/m0/s1": {
+  "cid": 5950,
+  "source": "inchi",
+  "pubchem_formula": "C3H7NO2",
+  "title": "L-Alanine",
+  "match": true
+ },
+ "InChI=1S/C3H7NO2/c1-2(4)3(5)6/h2H,4H2,1H3,(H,5,6)/t2-/m1/s1": {
+  "cid": 71080,
+  "source": "inchi",
+  "pubchem_formula": "C3H7NO2",
+  "title": "D-Alanine",
+  "match": true
+ },
+ "InChI=1S/C3H7NO3/c4-2(1-5)3(6)7/h2,5H,1,4H2,(H,6,7)": {
+  "cid": 617,
+  "source": "inchi",
+  "pubchem_formula": "C3H7NO3",
+  "title": "DL-Serine",
+  "match": true
+ },
+ "InChI=1S/C3H8N2O/c1-2(4)3(5)6/h2H,4H2,1H3,(H2,5,6)": {
+  "cid": 350287,
+  "source": "inchi",
+  "pubchem_formula": "C3H8N2O",
+  "title": "2-Aminopropanamide",
+  "match": true
+ },
+ "InChI=1S/C3H8N2O2/c4-2(1-6)3(5)7/h2,6H,1,4H2,(H2,5,7)": {
+  "cid": 346743,
+  "source": "inchi",
+  "pubchem_formula": "C3H8N2O2",
+  "title": "NoName_1689",
+  "match": true
+ },
+ "InChI=1S/C3H8N2O2/c4-2(1-6)3(5)7/h2,6H,1,4H2,(H2,5,7)/t2-/m0/s1": {
+  "cid": 101138,
+  "source": "inchi",
+  "pubchem_formula": "C3H8N2O2",
+  "title": "L-Serinamide",
+  "match": true
+ },
+ "InChI=1S/C4H10N2OS/c5-2-1-3(7)4(6)8/h3,7H,1-2,5H2,(H2,6,8)": {
+  "cid": 90642914,
+  "source": "inchi",
+  "pubchem_formula": "C4H10N2OS",
+  "title": "4-Amino-2-hydroxybutanethioamide",
+  "match": true
+ },
+ "InChI=1S/C4H4N4/c5-1-3(7)4(8)2-6/h7-8H2/b4-3-": {
+  "cid": 2723951,
+  "source": "inchi",
+  "pubchem_formula": "C4H4N4",
+  "title": "Diaminomaleonitrile",
+  "match": true
+ },
+ "InChI=1S/C4H4N4/c5-1-3-4(6)8-2-7-3/h2H,6H2,(H,7,8)": {
+  "cid": 78777,
+  "source": "inchi",
+  "pubchem_formula": "C4H4N4",
+  "title": "5-amino-1H-imidazole-4-carbonitrile",
+  "match": true
+ },
+ "InChI=1S/C4H6N2O2/c1-2-3(7)6-4(8)5-2/h2H,1H3,(H2,5,6,7,8)": {
+  "cid": 69216,
+  "source": "inchi",
+  "pubchem_formula": "C4H6N2O2",
+  "title": "5-Methylhydantoin",
+  "match": true
+ },
+ "InChI=1S/C4H7NO2/c1-3(6)4(7)2-5/h3-4,6-7H,1H3": {
+  "cid": 88153938,
+  "source": "inchi",
+  "pubchem_formula": "C4H7NO2",
+  "title": "2,3-Dihydroxybutanenitrile",
+  "match": true
+ },
+ "InChI=1S/C4H7NOS/c6-3-1-2-5-4(3)7/h3,6H,1-2H2,(H,5,7)": {
+  "cid": 90642926,
+  "source": "inchi",
+  "pubchem_formula": "C4H7NOS",
+  "title": "3-Hydroxypyrrolidine-2-thione",
+  "match": true
+ },
+ "InChI=1S/C4H7NS/c6-4-2-1-3-5-4/h1-3H2,(H,5,6)": {
+  "cid": 2775267,
+  "source": "inchi",
+  "pubchem_formula": "C4H7NS",
+  "title": "Pyrrolidine-2-thione",
+  "match": true
+ },
+ "InChI=1S/C4H8N2O/c1-3(7)4(6)2-5/h3-4,7H,6H2,1H3": {
+  "cid": 13217239,
+  "source": "inchi",
+  "pubchem_formula": "C4H8N2O",
+  "title": "2-Amino-3-hydroxybutanenitrile",
+  "match": true
+ },
+ "InChI=1S/C4H8N2O/c5-2-1-4(7)3-6/h4,7H,1-2,5H2": {
+  "cid": 53641854,
+  "source": "inchi",
+  "pubchem_formula": "C4H8N2O",
+  "title": "4-Amino-2-hydroxybutanenitrile",
+  "match": true
+ },
+ "InChI=1S/C4H8N2O3/c1-2(3(7)8)6-4(5)9/h2H,1H3,(H,7,8)(H3,5,6,9)": {
+  "cid": 426409,
+  "source": "inchi",
+  "pubchem_formula": "C4H8N2O3",
+  "title": "2-(Carbamoylamino)propanoic acid",
+  "match": true
+ },
+ "InChI=1S/C4H8N2O3/c5-1-3(7)6-2-4(8)9/h1-2,5H2,(H,6,7)(H,8,9)": {
+  "cid": 11163,
+  "source": "inchi",
+  "pubchem_formula": "C4H8N2O3",
+  "title": "Glycylglycine",
+  "match": true
+ },
+ "InChI=1S/C4H8O/c1-4(2)3-5/h3-4H,1-2H3": {
+  "cid": 6561,
+  "source": "inchi",
+  "pubchem_formula": "C4H8O",
+  "title": "Isobutyraldehyde",
+  "match": true
+ },
+ "InChI=1S/C4H8O4/c5-1-3(7)4(8)2-6/h1,3-4,6-8H,2H2/t3-,4+/m0/s1": {
+  "cid": 94176,
+  "source": "inchi",
+  "pubchem_formula": "C4H8O4",
+  "title": "D-Erythrose",
+  "match": true
+ },
+ "InChI=1S/C4H9NO3/c1-2(6)3(5)4(7)8/h2-3,6H,5H2,1H3,(H,7,8)": {
+  "cid": 205,
+  "source": "inchi",
+  "pubchem_formula": "C4H9NO3",
+  "title": "2-Amino-3-hydroxybutanoic acid",
+  "match": true
+ },
+ "InChI=1S/C4H9NO3/c1-2(6)3(5)4(7)8/h2-3,6H,5H2,1H3,(H,7,8)/t2-,3+/m0/s1": {
+  "cid": 69435,
+  "source": "inchi",
+  "pubchem_formula": "C4H9NO3",
+  "title": "D-Threonine",
+  "match": true
+ },
+ "InChI=1S/C4H9NO3/c1-2(6)3(5)4(7)8/h2-3,6H,5H2,1H3,(H,7,8)/t2-,3+/m1/s1": {
+  "cid": 6288,
+  "source": "inchi",
+  "pubchem_formula": "C4H9NO3",
+  "title": "L-Threonine",
+  "match": true
+ },
+ "InChI=1S/C4H9NO3/c1-2(6)3(5)4(7)8/h2-3,6H,5H2,1H3,(H,7,8)/t2-,3-/m0/s1": {
+  "cid": 99289,
+  "source": "inchi",
+  "pubchem_formula": "C4H9NO3",
+  "title": "Allothreonine, L-",
+  "match": true
+ },
+ "InChI=1S/C4H9NO3/c1-2(6)3(5)4(7)8/h2-3,6H,5H2,1H3,(H,7,8)/t2-,3-/m1/s1": {
+  "cid": 90624,
+  "source": "inchi",
+  "pubchem_formula": "C4H9NO3",
+  "title": "D-Allothreonine",
+  "match": true
+ },
+ "InChI=1S/C5H10N2/c1-4(2)5(7)3-6/h4-5H,7H2,1-2H3": {
+  "cid": 10419137,
+  "source": "inchi",
+  "pubchem_formula": "C5H10N2",
+  "title": "2-Amino-3-methylbutanenitrile",
+  "match": true
+ },
+ "InChI=1S/C5H10N2O/c6-4-2-1-3-7-5(4)8/h4H,1-3,6H2,(H,7,8)": {
+  "cid": 5200225,
+  "source": "inchi",
+  "pubchem_formula": "C5H10N2O",
+  "title": "3-Amino-2-piperidone",
+  "match": true
+ },
+ "InChI=1S/C5H10O3/c1-3(2)4(6)5(7)8/h3-4,6H,1-2H3,(H,7,8)": {
+  "cid": 99823,
+  "source": "inchi",
+  "pubchem_formula": "C5H10O3",
+  "title": "(+-)-2-Hydroxyisovaleric acid",
+  "match": true
+ },
+ "InChI=1S/C5H11N3O/c6-5(7)8-3-1-2-4-9/h4H,1-3H2,(H4,6,7,8)": {
+  "cid": 559,
+  "source": "inchi",
+  "pubchem_formula": "C5H11N3O",
+  "title": "4-Guanidinobutanal",
+  "match": true
+ },
+ "InChI=1S/C5H11NO2/c1-3(2)4(6)5(7)8/h3-4H,6H2,1-2H3,(H,7,8)": {
+  "cid": 1182,
+  "source": "inchi",
+  "pubchem_formula": "C5H11NO2",
+  "title": "DL-valine",
+  "match": true
+ },
+ "InChI=1S/C5H12N2O/c1-3(2)4(6)5(7)8/h3-4H,6H2,1-2H3,(H2,7,8)": {
+  "cid": 5147874,
+  "source": "inchi",
+  "pubchem_formula": "C5H12N2O",
+  "title": "NoName_66",
+  "match": true
+ },
+ "InChI=1S/C5H12N2O2/c6-3-1-2-4(7)5(8)9/h4H,1-3,6-7H2,(H,8,9)": {
+  "cid": 389,
+  "source": "inchi",
+  "pubchem_formula": "C5H12N2O2",
+  "title": "2,5-Diaminopentanoic Acid",
+  "match": true
+ },
+ "InChI=1S/C5H12N2O2/c6-3-1-2-4(7)5(8)9/h4H,1-3,6-7H2,(H,8,9)/t4-/m0/s1": {
+  "cid": 6262,
+  "source": "inchi",
+  "pubchem_formula": "C5H12N2O2",
+  "title": "L-(-)-Ornithine",
+  "match": true
+ },
+ "InChI=1S/C5H6N2O/c6-3-1-2-5(8)4-7/h5,8H,1-2H2": {
+  "cid": 53424628,
+  "source": "inchi",
+  "pubchem_formula": "C5H6N2O",
+  "title": "2-Hydroxypentanedinitrile",
+  "match": true
+ },
+ "InChI=1S/C5H6N2O/c8-2-1-5-3-6-4-7-5/h2-4H,1H2,(H,6,7)": {
+  "cid": 150841,
+  "source": "inchi",
+  "pubchem_formula": "C5H6N2O",
+  "title": "1H-Imidazole-5-acetaldehyde",
+  "match": true
+ },
+ "InChI=1S/C5H6O5/c6-3(5(9)10)1-2-4(7)8/h1-2H2,(H,7,8)(H,9,10)": {
+  "cid": 51,
+  "source": "inchi",
+  "pubchem_formula": "C5H6O5",
+  "title": "2-Oxoglutaric Acid",
+  "match": true
+ },
+ "InChI=1S/C5H6O5/c6-3(5(9)10)1-2-4(7)8/h1-2H2,(H,7,8)(H,9,10)/p-2": {
+  "cid": 164533,
+  "source": "inchi",
+  "pubchem_formula": "C5H4O5-2",
+  "title": "Alpha-Ketoglutarate",
+  "match": true
+ },
+ "InChI=1S/C5H7N3/c6-3-1-2-5(8)4-7/h5H,1-2,8H2": {
+  "cid": 13492441,
+  "source": "inchi",
+  "pubchem_formula": "C5H7N3",
+  "title": "2-Aminopentanedinitrile",
+  "match": true
+ },
+ "InChI=1S/C5H7NO2/c7-5(8)4-2-1-3-6-4/h3-4H,1-2H2,(H,7,8)": {
+  "cid": 1196,
+  "source": "inchi",
+  "pubchem_formula": "C5H7NO2",
+  "title": "1-Pyrroline-5-carboxylic acid",
+  "match": true
+ },
+ "InChI=1S/C5H7NO5/c7-4(8)2-1-3(6-11)5(9)10/h11H,1-2H2,(H,7,8)(H,9,10)": {
+  "cid": 6822491,
+  "source": "inchi",
+  "pubchem_formula": "C5H7NO5",
+  "title": "2-(Hydroxyimino)pentanedioic acid",
+  "match": true
+ },
+ "InChI=1S/C5H8N2/c6-4-5-2-1-3-7-5/h5,7H,1-3H2": {
+  "cid": 4712728,
+  "source": "inchi",
+  "pubchem_formula": "C5H8N2",
+  "title": "Pyrrolidine-2-carbonitrile",
+  "match": true
+ },
+ "InChI=1S/C5H8N2O3/c1-2(8)3-4(9)7-5(10)6-3/h2-3,8H,1H3,(H2,6,7,9,10)": {
+  "cid": 19985294,
+  "source": "inchi",
+  "pubchem_formula": "C5H8N2O3",
+  "title": "5-(1-Hydroxyethyl)imidazolidine-2,4-dione",
+  "match": true
+ },
+ "InChI=1S/C5H8O3/c1-3(2)4(6)5(7)8/h3H,1-2H3,(H,7,8)": {
+  "cid": 49,
+  "source": "inchi",
+  "pubchem_formula": "C5H8O3",
+  "title": "3-Methyl-2-oxobutanoic acid",
+  "match": true
+ },
+ "InChI=1S/C5H9NO/c1-4(2)5(7)3-6/h4-5,7H,1-2H3": {
+  "cid": 11126188,
+  "source": "inchi",
+  "pubchem_formula": "C5H9NO",
+  "title": "2-Hydroxy-3-methylbutanenitrile",
+  "match": true
+ },
+ "InChI=1S/C5H9NO2/c7-5(8)4-2-1-3-6-4/h4,6H,1-3H2,(H,7,8)": {
+  "cid": 614,
+  "source": "inchi",
+  "pubchem_formula": "C5H9NO2",
+  "title": "proline dl-form",
+  "match": true
+ },
+ "InChI=1S/C5H9NO2/c7-5(8)4-2-1-3-6-4/h4,6H,1-3H2,(H,7,8)/t4-/m0/s1": {
+  "cid": 145742,
+  "source": "inchi",
+  "pubchem_formula": "C5H9NO2",
+  "title": "L-Proline",
+  "match": true
+ },
+ "InChI=1S/C5H9NO2/c7-5(8)4-2-1-3-6-4/h4,6H,1-3H2,(H,7,8)/t4-/m1/s1": {
+  "cid": 8988,
+  "source": "inchi",
+  "pubchem_formula": "C5H9NO2",
+  "title": "D-Proline",
+  "match": true
+ },
+ "InChI=1S/C5H9NO3/c6-4(5(8)9)2-1-3-7/h3-4H,1-2,6H2,(H,8,9)/t4-/m0/s1": {
+  "cid": 193305,
+  "source": "inchi",
+  "pubchem_formula": "C5H9NO3",
+  "title": "(2S)-2-Amino-5-oxopentanoic acid",
+  "match": true
+ },
+ "InChI=1S/C5H9NO4/c6-3(5(9)10)1-2-4(7)8/h3H,1-2,6H2,(H,7,8)(H,9,10)/p-2/t3-/m0/s1": {
+  "cid": 5460544,
+  "source": "inchi",
+  "pubchem_formula": "C5H7NO4-2",
+  "title": "L-glutamate(2-)",
+  "match": true
+ },
+ "InChI=1S/C5H9NO4/c6-3(5(9)10)1-2-4(7)8/h3H,1-2,6H2,(H,7,8)(H,9,10)/t3-/m0/s1": {
+  "cid": 33032,
+  "source": "inchi",
+  "pubchem_formula": "C5H9NO4",
+  "title": "L-Glutamic Acid",
+  "match": true
+ },
+ "InChI=1S/C5H9NO5/c1-2(7)5(6,3(8)9)4(10)11/h2,7H,6H2,1H3,(H,8,9)(H,10,11)": {
+  "cid": 140446383,
+  "source": "inchi",
+  "pubchem_formula": "C5H9NO5",
+  "title": "2-Amino-2-(1-hydroxyethyl)propanedioic acid",
+  "match": true
+ },
+ "InChI=1S/C6H10N2O2/c1-3(2)4-5(9)8-6(10)7-4/h3-4H,1-2H3,(H2,7,8,9,10)": {
+  "cid": 103033,
+  "source": "inchi",
+  "pubchem_formula": "C6H10N2O2",
+  "title": "5-Isopropylhydantoin",
+  "match": true
+ },
+ "InChI=1S/C6H12N2O3/c1-3(2)4(5(9)10)8-6(7)11/h3-4H,1-2H3,(H,9,10)(H3,7,8,11)": {
+  "cid": 5151292,
+  "source": "inchi",
+  "pubchem_formula": "C6H12N2O3",
+  "title": "2-(Carbamoylamino)-3-methylbutanoic acid",
+  "match": true
+ },
+ "InChI=1S/C6H14N4O2/c7-4(5(11)12)2-1-3-10-6(8)9/h4H,1-3,7H2,(H,11,12)(H4,8,9,10)": {
+  "cid": 232,
+  "source": "inchi",
+  "pubchem_formula": "C6H14N4O2",
+  "title": "DL-Arginine",
+  "match": true
+ },
+ "InChI=1S/C6H14N4O2/c7-4(5(11)12)2-1-3-10-6(8)9/h4H,1-3,7H2,(H,11,12)(H4,8,9,10)/t4-/m0/s1": {
+  "cid": 6322,
+  "source": "inchi",
+  "pubchem_formula": "C6H14N4O2",
+  "title": "L-Arginine",
+  "match": true
+ },
+ "InChI=1S/C6H15N5O/c7-4(5(8)12)2-1-3-11-6(9)10/h4H,1-3,7H2,(H2,8,12)(H4,9,10,11)/t4-/m0/s1": {
+  "cid": 447555,
+  "source": "inchi",
+  "pubchem_formula": "C6H15N5O",
+  "title": "Argininamide",
+  "match": true
+ },
+ "InChI=1S/C6H8N2O4/c9-4(10)2-1-3-5(11)8-6(12)7-3/h3H,1-2H2,(H,9,10)(H2,7,8,11,12)": {
+  "cid": 782,
+  "source": "inchi",
+  "pubchem_formula": "C6H8N2O4",
+  "title": "5-Hydantoinpropionic acid",
+  "match": true
+ },
+ "InChI=1S/C6H9N3O2/c7-5(6(10)11)1-4-2-8-3-9-4/h2-3,5H,1,7H2,(H,8,9)(H,10,11)": {
+  "cid": 773,
+  "source": "inchi",
+  "pubchem_formula": "C6H9N3O2",
+  "title": "DL-histidine",
+  "match": true
+ },
+ "InChI=1S/C6H9N3O2/c7-5(6(10)11)1-4-2-8-3-9-4/h2-3,5H,1,7H2,(H,8,9)(H,10,11)/t5-/m0/s1": {
+  "cid": 6274,
+  "source": "inchi",
+  "pubchem_formula": "C6H9N3O2",
+  "title": "L-Histidine",
+  "match": true
+ },
+ "InChI=1S/CH2N2/c2-1-3/h2H2": {
+  "cid": 9864,
+  "source": "inchi",
+  "pubchem_formula": "CH2N2",
+  "title": "Cyanamide",
+  "match": true
+ },
+ "InChI=1S/CH2O/c1-2/h1H2": {
+  "cid": 712,
+  "source": "inchi",
+  "pubchem_formula": "CH2O",
+  "title": "Formaldehyde",
+  "match": true
+ },
+ "InChI=1S/CH2O2/c2-1-3/h1H,(H,2,3)": {
+  "cid": 284,
+  "source": "inchi",
+  "pubchem_formula": "CH2O2",
+  "title": "Formic Acid",
+  "match": true
+ },
+ "InChI=1S/CH2O2/c2-1-3/h1H,(H,2,3)/p-1": {
+  "cid": 283,
+  "source": "inchi",
+  "pubchem_formula": "CHO2-",
+  "title": "Formate",
+  "match": true
+ },
+ "InChI=1S/CH2O3/c2-1(3)4/h(H2,2,3,4)/p-2": {
+  "cid": 19660,
+  "source": "inchi",
+  "pubchem_formula": "CO3-2",
+  "title": "Carbonate Ion",
+  "match": true
+ },
+ "InChI=1S/CH3N/c1-2/h2H,1H2": {
+  "cid": 123139,
+  "source": "inchi",
+  "pubchem_formula": "CH3N",
+  "title": "Azomethine",
+  "match": true
+ },
+ "InChI=1S/CH3NO/c2-1-3/h1H,(H2,2,3)": {
+  "cid": 713,
+  "source": "inchi",
+  "pubchem_formula": "CH3NO",
+  "title": "Formamide",
+  "match": true
+ },
+ "InChI=1S/CH4/h1H4": {
+  "cid": 297,
+  "source": "inchi",
+  "pubchem_formula": "CH4",
+  "title": "Methane",
+  "match": true
+ },
+ "InChI=1S/CH4N2/c2-1-3/h1H,(H3,2,3)": {
+  "cid": 68047,
+  "source": "inchi",
+  "pubchem_formula": "CH4N2",
+  "title": "Formamidine",
+  "match": true
+ },
+ "InChI=1S/CH4N2O/c2-1(3)4/h(H4,2,3,4)": {
+  "cid": 1176,
+  "source": "inchi",
+  "pubchem_formula": "CH4N2O",
+  "title": "Urea",
+  "match": true
+ },
+ "InChI=1S/CH5N/c1-2/h2H2,1H3": {
+  "cid": 6329,
+  "source": "inchi",
+  "pubchem_formula": "CH5N",
+  "title": "Methylamine",
+  "match": true
+ },
+ "InChI=1S/CHN/c1-2/h1H": {
+  "cid": 768,
+  "source": "inchi",
+  "pubchem_formula": "CHN",
+  "title": "Hydrogen Cyanide",
+  "match": true
+ },
+ "InChI=1S/CO/c1-2": {
+  "cid": 281,
+  "source": "inchi",
+  "pubchem_formula": "CO",
+  "title": "Carbon Monoxide",
+  "match": true
+ },
+ "InChI=1S/CO2/c2-1-3": {
+  "cid": 280,
+  "source": "inchi",
+  "pubchem_formula": "CO2",
+  "title": "Carbon Dioxide",
+  "match": true
+ },
+ "InChI=1S/COS/c2-1-3": {
+  "cid": 10039,
+  "source": "inchi",
+  "pubchem_formula": "COS",
+  "title": "Carbonyl Sulfide",
+  "match": true
+ },
+ "InChI=1S/Fe": {
+  "cid": 23925,
+  "source": "inchi",
+  "pubchem_formula": "Fe",
+  "title": "Iron",
+  "match": true
+ },
+ "InChI=1S/Fe.2H2O/h;2*1H2/q+2;;/p-2": {
+  "cid": 10129897,
+  "source": "inchi",
+  "pubchem_formula": "FeH2O2",
+  "title": "Ferrous hydroxide",
+  "match": true
+ },
+ "InChI=1S/Fe.S": {
+  "cid": 20975647,
+  "source": "inchi",
+  "pubchem_formula": "FeH2S",
+  "title": "Thioxoiron",
+  "match": true
+ },
+ "InChI=1S/Fe/q+2": {
+  "cid": 27284,
+  "source": "inchi",
+  "pubchem_formula": "Fe+2",
+  "title": "Ferrous cation",
+  "match": true
+ },
+ "InChI=1S/H2/h1H": {
+  "cid": 783,
+  "source": "inchi",
+  "pubchem_formula": "H2",
+  "title": "Hydrogen",
+  "match": null
+ },
+ "InChI=1S/H2O/h1H2": {
+  "cid": 962,
+  "source": "inchi",
+  "pubchem_formula": "H2O",
+  "title": "Water",
+  "match": true
+ },
+ "InChI=1S/H2O/h1H2/p-1": {
+  "cid": 961,
+  "source": "inchi",
+  "pubchem_formula": "HO-",
+  "title": "Hydroxide",
+  "match": true
+ },
+ "InChI=1S/H2O3S/c1-4(2)3/h(H2,1,2,3)": {
+  "cid": 1100,
+  "source": "inchi",
+  "pubchem_formula": "H2O3S",
+  "title": "Sulfurous Acid",
+  "match": true
+ },
+ "InChI=1S/H2O3S/c1-4(2)3/h(H2,1,2,3)/p-1": {
+  "cid": 104748,
+  "source": "inchi",
+  "pubchem_formula": "HO3S-",
+  "title": "Bisulfite",
+  "match": true
+ },
+ "InChI=1S/H2O3S/c1-4(2)3/h(H2,1,2,3)/p-2": {
+  "cid": 1099,
+  "source": "inchi",
+  "pubchem_formula": "O3S-2",
+  "title": "Sulfite",
+  "match": true
+ },
+ "InChI=1S/H2O4S/c1-5(2,3)4/h(H2,1,2,3,4)": {
+  "cid": 1118,
+  "source": "inchi",
+  "pubchem_formula": "H2O4S",
+  "title": "Sulfuric Acid",
+  "match": true
+ },
+ "InChI=1S/H2O4S/c1-5(2,3)4/h(H2,1,2,3,4)/p-2": {
+  "cid": 1117,
+  "source": "inchi",
+  "pubchem_formula": "O4S-2",
+  "title": "Sulfate Ion",
+  "match": true
+ },
+ "InChI=1S/H2S/h1H2": {
+  "cid": 402,
+  "source": "inchi",
+  "pubchem_formula": "H2S",
+  "title": "Hydrogen Sulfide",
+  "match": true
+ },
+ "InChI=1S/H3N/h1H3": {
+  "cid": 222,
+  "source": "inchi",
+  "pubchem_formula": "H3N",
+  "title": "Ammonia",
+  "match": true
+ },
+ "InChI=1S/H3N/h1H3/p+1": {
+  "cid": 223,
+  "source": "inchi",
+  "pubchem_formula": "H4N+",
+  "title": "Ammonium",
+  "match": true
+ },
+ "InChI=1S/H3NO/c1-2/h2H,1H2": {
+  "cid": 787,
+  "source": "inchi",
+  "pubchem_formula": "H3NO",
+  "title": "Hydroxylamine",
+  "match": true
+ },
+ "InChI=1S/H3O3PS/c1-4(2,3)5/h(H3,1,2,3,5)": {
+  "cid": 167254,
+  "source": "inchi",
+  "pubchem_formula": "H3O3PS",
+  "title": "Thiophosphoric acid",
+  "match": true
+ },
+ "InChI=1S/H3O3PS/c1-4(2,3)5/h(H3,1,2,3,5)/p-2": {
+  "cid": 20448611,
+  "source": "inchi",
+  "pubchem_formula": "HO3PS-2",
+  "title": "Thiophosphate",
+  "match": true
+ },
+ "InChI=1S/H3O4P/c1-5(2,3)4/h(H3,1,2,3,4)": {
+  "cid": 1004,
+  "source": "inchi",
+  "pubchem_formula": "H3O4P",
+  "title": "Phosphoric Acid",
+  "match": true
+ },
+ "InChI=1S/H3O4P/c1-5(2,3)4/h(H3,1,2,3,4)/p-2": {
+  "cid": 3681305,
+  "source": "inchi",
+  "pubchem_formula": "HO4P-2",
+  "title": "Hydrogen phosphate",
+  "match": true
+ },
+ "InChI=1S/H5N2O2P/c1-5(2,3)4/h(H5,1,2,3,4)": {
+  "cid": 165802,
+  "source": "inchi",
+  "pubchem_formula": "H5N2O2P",
+  "title": "Phosphorodiamidic Acid",
+  "match": true
+ },
+ "InChI=1S/Mg.2H2O/h;2*1H2/q+2;;/p-2": {
+  "cid": 73981,
+  "source": "inchi",
+  "pubchem_formula": "H2MgO2",
+  "title": "Magnesium Hydroxide",
+  "match": true
+ },
+ "InChI=1S/N2/c1-2": {
+  "cid": 947,
+  "source": "inchi",
+  "pubchem_formula": "N2",
+  "title": "Nitrogen",
+  "match": true
+ },
+ "InChI=1S/NO/c1-2": {
+  "cid": 145068,
+  "source": "inchi",
+  "pubchem_formula": "NO",
+  "title": "Nitric Oxide",
+  "match": true
+ },
+ "InChI=1S/NO3/c2-1(3)4/q-1": {
+  "cid": 943,
+  "source": "inchi",
+  "pubchem_formula": "NO3-",
+  "title": "Nitrate",
+  "match": true
+ },
+ "InChI=1S/O2S/c1-3-2": {
+  "cid": 1119,
+  "source": "inchi",
+  "pubchem_formula": "O2S",
+  "title": "Sulfur Dioxide",
+  "match": true
+ },
+ "InChI=1S/S8/c1-2-4-6-8-7-5-3-1": {
+  "cid": 66348,
+  "source": "inchi",
+  "pubchem_formula": "S8",
+  "title": "Cyclooctasulfur",
+  "match": true
+ },
+ "InChI=1S/p+1": {
+  "cid": 1038,
+  "source": "inchi",
+  "pubchem_formula": "H+",
+  "title": "Hydrogen cation",
+  "match": null
+ },
+ "name:Aminomalononitrile-acetaldehyde C-C addition adduct|2-amino-2-(1-hydroxyethyl)propanedinitrile": {
+  "cid": null
+ },
+ "name:Aminomalononitrile–acetaldehyde addition product|2-Amino-2-(1-hydroxyethyl)propanedinitrile": {
+  "cid": null
+ },
+ "name:Arginine alpha-aminonitrile|2-Amino-5-(carbamimidamido)pentanenitrile": {
+  "cid": null
+ },
+ "name:Arginine alpha-aminonitrile|2-amino-5-(carbamimidoylamino)pentanenitrile": {
+  "cid": null
+ },
+ "name:Arginine-skeleton cyanohydrin|5-(Carbamimidamido)-2-hydroxypentanenitrile": {
+  "cid": null
+ },
+ "name:Arginine-skeleton cyanohydrin|5-(carbamimidoylamino)-2-hydroxypentanenitrile": {
+  "cid": null
+ },
+ "name:Cyclic guanidinated C3 aldehyde hemiaminal|2-imino-1,3-diazinan-4-ol": {
+  "cid": null
+ },
+ "name:Cyclic guanidinated C3-aldehyde hemiaminal|2-Imino-1,3-diazinan-4-ol": {
+  "cid": null
+ },
+ "name:D,L-Allothreonine|(2RS,3RS)-2-Amino-3-hydroxybutanoic acid": {
+  "cid": null
+ },
+ "name:D,L-Threonine|(2RS,3SR)-2-Amino-3-hydroxybutanoic acid": {
+  "cid": null
+ },
+ "name:Deoxygenated guanidinated thioamide|4-(carbamimidoylamino)butanethioamide": {
+  "cid": null
+ },
+ "name:Ferric oxyhydroxide component equivalent|Iron(III) oxide hydroxide": {
+  "cid": null
+ },
+ "name:Ferric oxyhydroxide, candidate oxidation product|iron(III) oxide hydroxide": {
+  "cid": null
+ },
+ "name:First guanidinated cyanohydrin|4-(carbamimidoylamino)-2-hydroxybutanenitrile": {
+  "cid": null
+ },
+ "name:FoDHA-CN (N-formyldehydroalanine nitrile)|N-(1-cyanoprop-2-en-1-ylidene)formamide": {
+  "cid": null
+ },
+ "name:Glycolaldehyde ammonia-bisulfite adduct, neutral-parent representation|1-Amino-2-hydroxyethane-1-sulfonic acid": {
+  "cid": null
+ },
+ "name:Glycolaldehyde ammonia-bisulfite adduct|1-Amino-2-hydroxyethane-1-sulfonate": {
+  "cid": null
+ },
+ "name:Glycolaldehyde bisulfite adduct, neutral-parent representation|1,2-Dihydroxyethane-1-sulfonic acid": {
+  "cid": null
+ },
+ "name:Glycolaldehyde bisulfite adduct|1,2-Dihydroxyethane-1-sulfonate": {
+  "cid": null
+ },
+ "name:Guanidinated C4 aldehyde|4-(carbamimidoylamino)butanal": {
+  "cid": null
+ },
+ "name:Guanidinated C4 cyanohydrin|4-(Carbamimidamido)-2-hydroxybutanenitrile": {
+  "cid": null
+ },
+ "name:Guanidinated C4 thioamide|4-(Carbamimidamido)butanethioamide": {
+  "cid": null
+ },
+ "name:Guanidinated alpha-hydroxythioamide|4-(Carbamimidamido)-2-hydroxybutanethioamide": {
+  "cid": null
+ },
+ "name:Guanidinated alpha-hydroxythioamide|4-(carbamimidoylamino)-2-hydroxybutanethioamide": {
+  "cid": null
+ },
+ "name:Guanidinated beta-aminopropionitrile|3-(carbamimidoylamino)propanenitrile": {
+  "cid": null
+ },
+ "name:HCN oligomers (incl. DAMN)|hydrogen cyanide oligomers": {
+  "cid": null
+ },
+ "name:HCN polymer|hydrogen cyanide polymer": {
+  "cid": null
+ },
+ "name:Histidyl-α-aminonitrile|2-amino-3-(1H-imidazol-4-yl)propanenitrile": {
+  "cid": null
+ },
+ "name:Isobutyraldimine|2-methylpropan-1-imine": {
+  "cid": null
+ },
+ "name:N-(2-Cyanoethyl)guanidine|3-(Carbamimidamido)propanenitrile": {
+  "cid": null
+ },
+ "name:N-Formyldehydroalanine nitrile|N-(1-Cyanoethenyl)methanamide": {
+  "cid": null
+ },
+ "name:N-Formylserine aminonitrile|N-(1-Cyano-2-hydroxyethyl)methanamide": {
+  "cid": null
+ },
+ "name:N-Formylserine|2-Formamido-3-hydroxypropanoic acid": {
+  "cid": null
+ },
+ "name:N-alpha-Guanylornithine|5-Amino-2-(carbamimidamido)pentanoic acid": {
+  "cid": null
+ },
+ "name:N-alpha-guanylornithine|5-amino-2-(carbamimidoylamino)pentanoic acid": {
+  "cid": null
+ },
+ "name:N-formylserinonitrile|N-formyl-2-amino-3-hydroxypropanenitrile": {
+  "cid": null
+ },
+ "name:Pyrite, candidate mineral product|iron(II) disulfide": {
+  "cid": null
+ },
+ "name:Sutherland imidazole derivative|substituted imidazole (Sutherland 2023 product)": {
+  "cid": null
+ },
+ "name:Threoninamide/allothreoninamide|2-Amino-3-hydroxybutanamide": {
+  "cid": null
+ },
+ "name:arginine alpha-aminonitrile (compound 46)|2-amino-5-guanidinopentanenitrile": {
+  "cid": null
+ },
+ "name:carboxylated isopropylhydantoin|2,5-dioxo-4-(propan-2-yl)imidazolidine-4-carboxylic acid": {
+  "cid": null
+ },
+ "name:ferric oxyhydroxide, modeled oxidation sink|iron(III) oxide hydroxide": {
+  "cid": null
+ },
+ "name:ferroan brucite, idealized Fe:Mg ratio 1:2|iron(II) dimagnesium hexahydroxide": {
+  "cid": null
+ },
+ "name:glutamic acid aminonitrile|2-amino-4-cyanopentanenitrile": {
+  "cid": null
+ },
+ "name:guanylated aldehyde intermediate|3-guanidinopropanal": {
+  "cid": null
+ },
+ "name:histidine aminonitrile|2-amino-3-(1H-imidazol-4-yl)propanenitrile": {
+  "cid": null
+ },
+ "name:hydrous ferric solid represented as FeOOH equivalents|iron(III) oxide hydroxide": {
+  "cid": null
+ },
+ "name:indole-3-acetaldehyde bisulfite adduct|1-hydroxy-2-(1H-indol-3-yl)ethane-1-sulfonate": {
+  "cid": null
+ },
+ "name:indole-3-acetaldehyde imine|2-(1H-indol-3-yl)ethan-1-imine": {
+  "cid": null
+ },
+ "name:isobutyraldimine|2-methylpropan-1-imine": {
+  "cid": null
+ },
+ "name:succinaldehyde-derived cyanohydrin-thiol|4-carbon cyanohydrin-thiol intermediate": {
+  "cid": null
+ },
+ "name:tryptophan aminonitrile|2-amino-3-(1H-indol-3-yl)propanenitrile": {
+  "cid": null
+ }
+}
