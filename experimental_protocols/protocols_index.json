@@ -1,0 +1,826 @@
+{
+  "count": 20,
+  "molecules": [
+    {
+      "id": "L_Alanine",
+      "name": "L-Alanine",
+      "target": "L-Alanine",
+      "pathway_id": "P1",
+      "protocol": "ms_disc_output/astro/L_Alanine.md",
+      "n_extrapolated": 0,
+      "source_review_date": "2026-10-21",
+      "bibliography": "ms_disc_output/knowledge/molecule_bibliographies/alanine_sources.md",
+      "bibliography_stats": {
+        "retrieved": "2026-10-21",
+        "passing": 237,
+        "listed": 100
+      },
+      "pathway_name": "Ammonia-fed atmospheric Strecker route",
+      "pathway_description": "Ammonia-containing discharge supplies acetaldehyde and cyanide. Strecker addition creates both alaninonitrile enantiomers; hydrolysis of the S component forms L-alanine while rxn_006 produces D-alanine in the same mixture. There is no isolation or enrichment of the L component.",
+      "reactions": [
+        {
+          "id": "rxn_001",
+          "name": "Ammonia-containing atmospheric discharge supplies cyanide and carbonyl compounds",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_004",
+          "name": "Acetaldehyde Strecker reaction forms both alaninonitrile enantiomers",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_005",
+          "name": "Hydrolysis of S-alaninonitrile produces the L-alanine component",
+          "environment": "Surface"
+        }
+      ],
+      "pathway_confidence": 0.91,
+      "network_confidence": 0.84,
+      "n_pathways": 10,
+      "network": "synthesis_networks/gpt6_xhigh_azure/network_L_Alanine_20261019_035049_deep_research_gpt6_run1.json",
+      "explorer_link": "../pathway_explorer/?molecule=L_Alanine&model=gpt6_xhigh_azure&config=deep_research_gpt6&run=1"
+    },
+    {
+      "id": "Arginine",
+      "name": "Arginine",
+      "target": "Arginine",
+      "pathway_id": "P1",
+      "protocol": "ms_disc_output/astro/Arginine.md",
+      "n_extrapolated": 2,
+      "source_review_date": "2026-10-21",
+      "bibliography": "ms_disc_output/knowledge/molecule_bibliographies/arginine_sources.md",
+      "bibliography_stats": {
+        "retrieved": "2026-10-21",
+        "passing": 38,
+        "listed": 38
+      },
+      "pathway_name": "Aldehyde-stage guanidination with Cu/sulfide photochemistry and acidic hydrolysis",
+      "pathway_description": "Strongest supplied de novo scaffold: construct beta-aminopropionaldehyde, trap it with cyanamide, homologate through thioamides, and form arginine aminonitrile. Acidic hydration and amide hydrolysis are chemically conventional but unvalidated under the proposed pool conditions. This is not a demonstrated complete free-arginine synthesis.",
+      "reactions": [
+        {
+          "id": "rxn_001",
+          "name": "Cu(I)-mediated acetylene hydrocyanation",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_002",
+          "name": "Ammonia conjugate addition to acrylonitrile",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_004",
+          "name": "Cu-assisted sulfidic photoreduction of beta-aminopropionitrile",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_010",
+          "name": "Aldehyde-stage cyanamide capture and guanidino hemiaminal formation",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_011",
+          "name": "First cyanide homologation of the guanidinated aldehyde equivalent",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_012",
+          "name": "Sulfide addition to form the alpha-hydroxythioamide",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_013",
+          "name": "Photochemical deoxygenation of the alpha-hydroxythioamide",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_014",
+          "name": "Thioamide photoreduction and hydrolysis to the homologated aldehyde",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_015",
+          "name": "Second cyanide homologation to the arginine carbon skeleton",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_016",
+          "name": "Strecker-type conversion of the final cyanohydrin to arginine aminonitrile",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_017",
+          "name": "Acidic hydration of arginine aminonitrile to argininamide",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_018",
+          "name": "Acidic hydrolysis of argininamide to free arginine",
+          "environment": "Surface"
+        }
+      ],
+      "pathway_confidence": 0.77,
+      "network_confidence": 0.73,
+      "n_pathways": 10,
+      "network": "synthesis_networks/gpt6_xhigh_azure/network_Arginine_20261018_181729_deep_research_gpt6_run1.json",
+      "explorer_link": "../pathway_explorer/?molecule=Arginine&model=gpt6_xhigh_azure&config=deep_research_gpt6&run=1"
+    },
+    {
+      "id": "Asparagine",
+      "name": "Asparagine",
+      "target": "Asparagine, stereochemically unspecified",
+      "pathway_id": "P1",
+      "protocol": "ms_disc_output/astro/Asparagine.md",
+      "n_extrapolated": 5,
+      "source_review_date": "2026-11-11",
+      "bibliography": "ms_disc_output/knowledge/molecule_bibliographies/asparagine_sources.md",
+      "bibliography_stats": {
+        "retrieved": "2026-11-11",
+        "passing": 12,
+        "listed": 12
+      },
+      "prompt": "ms_disc_output/knowledge/task_prompts/Asparagine.md",
+      "pathway_name": "Delivered nitriles through the aminodinitrile core",
+      "pathway_description": "Boundary feedstocks are cyanoacetylene, HCN, ammonia and water. This is the most directly literature-anchored mechanistic family. The hydrolysis edge retains the experimentally supported aggregate transformation without inventing a proven sequence of positional hydrolysis intermediates. Product retention must be evaluated against rxn_012.",
+      "reactions": [
+        {
+          "id": "rxn_004",
+          "name": "Ammonia addition to cyanoacetylene",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_005",
+          "name": "HCN addition to the aminoacrylonitrile system",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_006",
+          "name": "Partial aminodinitrile hydrolysis to the correct Asn regioisomer",
+          "environment": "Surface"
+        }
+      ],
+      "pathway_confidence": 0.87,
+      "network_confidence": 0.82,
+      "n_pathways": 10,
+      "network": "synthesis_networks/gpt6_xhigh_azure/network_Asparagine_20261105_223245_deep_research_gpt6_run1.json",
+      "explorer_link": "../pathway_explorer/?molecule=Asparagine&model=gpt6_xhigh_azure&config=deep_research_gpt6&run=1"
+    },
+    {
+      "id": "Aspartate",
+      "name": "Aspartate",
+      "target": "Aspartate, stereochemically unspecified",
+      "pathway_id": "P1",
+      "protocol": "ms_disc_output/astro/Aspartate.md",
+      "n_extrapolated": 1,
+      "source_review_date": "2026-11-11",
+      "bibliography": "ms_disc_output/knowledge/molecule_bibliographies/aspartate_sources.md",
+      "bibliography_stats": {
+        "retrieved": "2026-11-11",
+        "passing": 103,
+        "listed": 100
+      },
+      "prompt": "ms_disc_output/knowledge/task_prompts/Aspartate.md",
+      "pathway_name": "FeS–Fe(0) reductive amination",
+      "pathway_description": "Supplied oxaloacetate and ammonia are converted directly to aspartate by preactivated FeS containing consumed Fe(0). The reported 64% conversion applies to the specified laboratory benchmark, not to a complete environmental synthesis.",
+      "reactions": [
+        {
+          "id": "rxn_001",
+          "name": "Oxaloacetate reductive amination by partially electroreduced FeS containing Fe(0)",
+          "environment": "Biochemical"
+        }
+      ],
+      "pathway_confidence": 0.9,
+      "network_confidence": 0.87,
+      "n_pathways": 10,
+      "network": "synthesis_networks/gpt6_xhigh_azure/network_Aspartate_20261105_235306_deep_research_gpt6_run1.json",
+      "explorer_link": "../pathway_explorer/?molecule=Aspartate&model=gpt6_xhigh_azure&config=deep_research_gpt6&run=1"
+    },
+    {
+      "id": "Cysteine",
+      "name": "Cysteine",
+      "target": "Cysteine, stereochemistry unspecified",
+      "pathway_id": "P10",
+      "protocol": "ms_disc_output/astro/Cysteine.md",
+      "n_extrapolated": 4,
+      "source_review_date": "2026-11-11",
+      "bibliography": "ms_disc_output/knowledge/molecule_bibliographies/cysteine_sources.md",
+      "bibliography_stats": {
+        "retrieved": "2026-11-11",
+        "passing": 81,
+        "listed": 81
+      },
+      "prompt": "ms_disc_output/knowledge/task_prompts/Cysteine.md",
+      "pathway_name": "Reported trace-cysteine hydrothermal outlet",
+      "pathway_description": "The mineral-buffered experiment of Hennet, Holm and Engel provides reported trace target evidence from a concentrated cyanide-ammonium-formaldehyde-sulfide inventory. This branch has the strongest direct free-target evidence in the supplied research, but its elementary mechanism, complete protocol and geochemical scalability remain unresolved.",
+      "reactions": [
+        {
+          "id": "rxn_016",
+          "name": "Mineral-buffered hydrothermal mixture with reported trace cysteine",
+          "environment": "Hydrothermal"
+        }
+      ],
+      "pathway_confidence": 0.75,
+      "network_confidence": 0.72,
+      "n_pathways": 10,
+      "network": "synthesis_networks/gpt6_xhigh_azure/network_Cysteine_20261106_012244_deep_research_gpt6_run1.json",
+      "explorer_link": "../pathway_explorer/?molecule=Cysteine&model=gpt6_xhigh_azure&config=deep_research_gpt6&run=1"
+    },
+    {
+      "id": "Glutamate",
+      "name": "Glutamate",
+      "target": "Glutamate, represented as stereochemically unspecified glutamic acid",
+      "pathway_id": "P1",
+      "protocol": "ms_disc_output/astro/Glutamate.md",
+      "n_extrapolated": 0,
+      "source_review_date": "2026-10-21",
+      "bibliography": "ms_disc_output/knowledge/molecule_bibliographies/glutamate_sources.md",
+      "bibliography_stats": {
+        "retrieved": "2026-10-21",
+        "passing": 67,
+        "listed": 67
+      },
+      "pathway_name": "Integrated H2/Ni carbon growth and reductive amination",
+      "pathway_description": "Externally supplied pyruvate and initial glyoxylate form the C5 ketoacid, followed by Ni/H2 reductive amination. The common pH, temperature and hydrogen platform makes this the best-supported compatibility option, but neither quantitative carbon closure nor selective free-glutamate accumulation from the initial mixture is established.",
+      "reactions": [
+        {
+          "id": "rxn_001",
+          "name": "Hydrogen-driven C5 ketoacid construction from pyruvate and glyoxylate",
+          "environment": "Biochemical"
+        },
+        {
+          "id": "rxn_002",
+          "name": "Nickel-catalyzed hydrogen reductive amination",
+          "environment": "Biochemical"
+        }
+      ],
+      "pathway_confidence": 0.87,
+      "network_confidence": 0.79,
+      "n_pathways": 10,
+      "network": "synthesis_networks/gpt6_xhigh_azure/network_Glutamate_20261018_204726_deep_research_gpt6_run1.json",
+      "explorer_link": "../pathway_explorer/?molecule=Glutamate&model=gpt6_xhigh_azure&config=deep_research_gpt6&run=1"
+    },
+    {
+      "id": "Glutamine",
+      "name": "Glutamine",
+      "target": "Glutamine",
+      "pathway_id": "P5",
+      "protocol": "ms_disc_output/astro/Glutamine.md",
+      "n_extrapolated": 6,
+      "source_review_date": "2026-11-11",
+      "bibliography": "ms_disc_output/knowledge/molecule_bibliographies/glutamine_sources.md",
+      "bibliography_stats": {
+        "retrieved": "2026-11-11",
+        "passing": 11,
+        "listed": 11
+      },
+      "prompt": "ms_disc_output/knowledge/task_prompts/Glutamine.md",
+      "pathway_name": "Cyanosulfidic entry with alpha-first diamide formation",
+      "pathway_description": "Conditional route that hydrates the alpha nitrile first and the terminal nitrile second, then attempts selective alpha-amide hydrolysis. It differs from P3 in the order of the first two hydrations, but shares the same unvalidated diamide-to-glutamine bottleneck.",
+      "reactions": [
+        {
+          "id": "rxn_001",
+          "name": "Cyanoacetylene hydrocyanation: maleonitrile branch",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_002",
+          "name": "Sulfide-driven photoreduction of maleonitrile",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_003",
+          "name": "Partial photoreduction and hydrolysis of succinonitrile",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_006",
+          "name": "Cyanohydrin capture of 3-cyanopropanal",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_007",
+          "name": "Strecker conversion to the five-carbon aminodinitrile",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_008",
+          "name": "Candidate alpha-nitrile hydration",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_013",
+          "name": "Candidate terminal-nitrile hydration of the alpha-carboxamide",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_014",
+          "name": "Candidate selective alpha-amide hydrolysis of the diamide",
+          "environment": "Surface"
+        }
+      ],
+      "pathway_confidence": 0.57,
+      "network_confidence": 0.55,
+      "n_pathways": 10,
+      "network": "synthesis_networks/gpt6_xhigh_azure/network_Glutamine_20261106_024444_deep_research_gpt6_run1.json",
+      "explorer_link": "../pathway_explorer/?molecule=Glutamine&model=gpt6_xhigh_azure&config=deep_research_gpt6&run=1"
+    },
+    {
+      "id": "Glycine",
+      "name": "Glycine",
+      "target": "Glycine",
+      "pathway_id": "P6",
+      "protocol": "ms_disc_output/astro/Glycine.md",
+      "n_extrapolated": 0,
+      "source_review_date": "2026-10-21",
+      "bibliography": "ms_disc_output/knowledge/molecule_bibliographies/glycine_sources.md",
+      "bibliography_stats": {
+        "retrieved": "2026-10-21",
+        "passing": 422,
+        "listed": 100
+      },
+      "pathway_name": "Concentrated buffered aza-Cannizzaro synthesis",
+      "pathway_description": "A concentrated glyoxylate/ammonium pool forms glycine by internal hydride transfer, with oxamate as the oxidation coproduct. No cyanide, metal reductant, or hydrogen supply is required. The experimentally important buffer and approximately 0.5 M concentration are retained; the route is not extrapolated to dilute seawater.",
+      "reactions": [
+        {
+          "id": "rxn_011",
+          "name": "Buffered glyoxylate aza-Cannizzaro disproportionation",
+          "environment": "Surface"
+        }
+      ],
+      "pathway_confidence": 0.92,
+      "network_confidence": 0.88,
+      "n_pathways": 10,
+      "network": "synthesis_networks/gpt6_xhigh_azure/network_Glycine_20261018_234027_deep_research_gpt6_run1.json",
+      "explorer_link": "../pathway_explorer/?molecule=Glycine&model=gpt6_xhigh_azure&config=deep_research_gpt6&run=1"
+    },
+    {
+      "id": "Histidine",
+      "name": "Histidine",
+      "target": "Histidine",
+      "pathway_id": "P1",
+      "protocol": "ms_disc_output/astro/Histidine.md",
+      "n_extrapolated": 2,
+      "source_review_date": "2026-10-21",
+      "bibliography": "ms_disc_output/knowledge/molecule_bibliographies/histidine_sources.md",
+      "bibliography_stats": {
+        "retrieved": "2026-10-21",
+        "passing": 63,
+        "listed": 63
+      },
+      "pathway_name": "Precursor-fed Shen synthesis",
+      "pathway_description": "Begin with supplied D-erythrose and formamidine, generate imidazole-4-acetaldehyde, and complete the Strecker sequence. The experimental overall precursor-to-histidine connection is supported; separately represented aminonitrile capture and proposed environmental hydrolysis conditions are not independently validated. External precursor availability remains conditional.",
+      "reactions": [
+        {
+          "id": "rxn_003",
+          "name": "Experimentally supported erythrose-formamidine assembly of imidazole-4-acetaldehyde",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_004",
+          "name": "Strecker capture of imidazole-4-acetaldehyde",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_005",
+          "name": "Hydrolysis of histidine aminonitrile to histidine",
+          "environment": "Surface"
+        }
+      ],
+      "pathway_confidence": 0.89,
+      "network_confidence": 0.84,
+      "n_pathways": 10,
+      "network": "synthesis_networks/gpt6_xhigh_azure/network_Histidine_20261019_020246_deep_research_gpt6_run1.json",
+      "explorer_link": "../pathway_explorer/?molecule=Histidine&model=gpt6_xhigh_azure&config=deep_research_gpt6&run=1"
+    },
+    {
+      "id": "Isoleucine",
+      "name": "Isoleucine",
+      "target": "Isoleucine",
+      "pathway_id": "P7",
+      "protocol": "ms_disc_output/astro/Isoleucine.md",
+      "n_extrapolated": 2,
+      "source_review_date": "2026-11-11",
+      "bibliography": "ms_disc_output/knowledge/molecule_bibliographies/isoleucine_sources.md",
+      "bibliography_stats": {
+        "retrieved": "2026-11-11",
+        "passing": 34,
+        "listed": 34
+      },
+      "prompt": "ms_disc_output/knowledge/task_prompts/Isoleucine.md",
+      "pathway_name": "Supplied ketoacid with H2 and meteoritic metal",
+      "pathway_description": "Experimentally supported natural-solid catalyst variant. Externally supplied H2 remains necessary, and the branched ketoacid remains a conditional feedstock.",
+      "reactions": [
+        {
+          "id": "rxn_009",
+          "name": "H2-driven reductive amination on meteoritic metal",
+          "environment": "Biochemical"
+        }
+      ],
+      "pathway_confidence": 0.91,
+      "network_confidence": 0.86,
+      "n_pathways": 10,
+      "network": "synthesis_networks/gpt6_xhigh_azure/network_Isoleucine_20261106_035726_deep_research_gpt6_run1.json",
+      "explorer_link": "../pathway_explorer/?molecule=Isoleucine&model=gpt6_xhigh_azure&config=deep_research_gpt6&run=1"
+    },
+    {
+      "id": "Leucine",
+      "name": "Leucine",
+      "target": "Leucine",
+      "pathway_id": "P5",
+      "protocol": "ms_disc_output/astro/Leucine.md",
+      "n_extrapolated": 2,
+      "source_review_date": "2026-11-11",
+      "bibliography": "ms_disc_output/knowledge/molecule_bibliographies/leucine_sources.md",
+      "bibliography_stats": {
+        "retrieved": "2026-11-11",
+        "passing": 55,
+        "listed": 55
+      },
+      "prompt": "ms_disc_output/knowledge/task_prompts/Leucine.md",
+      "pathway_name": "Pd/C supplied-ketoacid benchmark pathway",
+      "pathway_description": "Experimentally supported alternative hydrogenation catalyst for the same supplied-ketoacid transformation. Included as a chemical benchmark, not as a demonstrated geological Pd/C supply scenario.",
+      "reactions": [
+        {
+          "id": "rxn_005",
+          "name": "Palladium-carbon hydrogenative reductive amination benchmark",
+          "environment": "Biochemical"
+        }
+      ],
+      "pathway_confidence": 0.95,
+      "network_confidence": 0.88,
+      "n_pathways": 10,
+      "network": "synthesis_networks/gpt6_xhigh_azure/network_Leucine_20261106_050953_deep_research_gpt6_run1.json",
+      "explorer_link": "../pathway_explorer/?molecule=Leucine&model=gpt6_xhigh_azure&config=deep_research_gpt6&run=1"
+    },
+    {
+      "id": "Lysine",
+      "name": "Lysine",
+      "target": "Lysine",
+      "pathway_id": "P1",
+      "protocol": "ms_disc_output/astro/Lysine.md",
+      "n_extrapolated": 4,
+      "source_review_date": "2026-11-11",
+      "bibliography": "ms_disc_output/knowledge/molecule_bibliographies/lysine_sources.md",
+      "bibliography_stats": {
+        "retrieved": "2026-11-11",
+        "passing": 57,
+        "listed": 57
+      },
+      "prompt": "ms_disc_output/knowledge/task_prompts/Lysine.md",
+      "pathway_name": "Buffered continuous-silicate discharge channel",
+      "pathway_description": "Simple CH4/NH3/N2/H2O feeds enter the buffered borosilicate discharge experiment. Lysine is a tentative analytical endpoint. This is one measured reactor/pH channel within the discharge family.",
+      "reactions": [
+        {
+          "id": "rxn_001",
+          "name": "Buffered discharge chemistry at a continuous borosilicate interface",
+          "environment": "Surface"
+        }
+      ],
+      "pathway_confidence": 0.78,
+      "network_confidence": 0.75,
+      "n_pathways": 10,
+      "network": "synthesis_networks/gpt6_xhigh_azure/network_Lysine_20261106_063326_deep_research_gpt6_run1.json",
+      "explorer_link": "../pathway_explorer/?molecule=Lysine&model=gpt6_xhigh_azure&config=deep_research_gpt6&run=1"
+    },
+    {
+      "id": "Methionine",
+      "name": "Methionine",
+      "target": "Methionine",
+      "pathway_id": "P2",
+      "protocol": "ms_disc_output/astro/Methionine.md",
+      "n_extrapolated": 7,
+      "source_review_date": "2026-11-11",
+      "bibliography": "ms_disc_output/knowledge/molecule_bibliographies/methionine_sources.md",
+      "bibliography_stats": {
+        "retrieved": "2026-11-11",
+        "passing": 36,
+        "listed": 36
+      },
+      "prompt": "ms_disc_output/knowledge/task_prompts/Methionine.md",
+      "pathway_name": "Discharge acrolein route with supplied methanethiol",
+      "pathway_description": "A reducing discharge supplies HCN and acrolein, while methanethiol is supplied directly. Capture into cooler water allows methional formation and Strecker chemistry. This combination most closely parallels the methanethiol-fed Van Trump-Miller framework, although the resolved intermediates and proposed hydrolysis conditions were not all validated in one environmental sequence.",
+      "reactions": [
+        {
+          "id": "rxn_001",
+          "name": "Discharge-driven hydrogen cyanide supply",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_003",
+          "name": "Discharge-associated acrolein generation",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_008",
+          "name": "Methanethiol conjugate addition to acrolein",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_009",
+          "name": "Methional-ammonia imine formation",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_010",
+          "name": "Cyanide capture of the methional-derived imine",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_011",
+          "name": "Methionine aminonitrile hydration to methioninamide",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_012",
+          "name": "Methioninamide hydrolysis to racemic methionine",
+          "environment": "Surface"
+        }
+      ],
+      "pathway_confidence": 0.85,
+      "network_confidence": 0.82,
+      "n_pathways": 10,
+      "network": "synthesis_networks/gpt6_xhigh_azure/network_Methionine_20261106_074508_deep_research_gpt6_run1.json",
+      "explorer_link": "../pathway_explorer/?molecule=Methionine&model=gpt6_xhigh_azure&config=deep_research_gpt6&run=1"
+    },
+    {
+      "id": "Phenylalanine",
+      "name": "Phenylalanine",
+      "target": "Phenylalanine",
+      "pathway_id": "P8",
+      "protocol": "ms_disc_output/astro/Phenylalanine.md",
+      "n_extrapolated": 5,
+      "source_review_date": "2026-11-11",
+      "bibliography": "ms_disc_output/knowledge/molecule_bibliographies/phenylalanine_sources.md",
+      "bibliography_stats": {
+        "retrieved": "2026-11-11",
+        "passing": 54,
+        "listed": 54
+      },
+      "prompt": "ms_disc_output/knowledge/task_prompts/Phenylalanine.md",
+      "pathway_name": "Fresh-FeS reductive amination of supplied phenylpyruvate",
+      "pathway_description": "Precipitate fresh FeS from ferrous iron and sulfide, then contact it promptly with supplied phenylpyruvate and ammonia near the reported alkaline 75 degrees Celsius benchmark. The organic conversion has direct experimental support; the aromatic precursor source and actual oxidized mineral products remain outside that demonstration.",
+      "reactions": [
+        {
+          "id": "rxn_008",
+          "name": "Fresh ferrous sulfide precipitation",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_009",
+          "name": "Phenylpyruvate reductive amination by fresh FeS",
+          "environment": "Surface"
+        }
+      ],
+      "pathway_confidence": 0.88,
+      "network_confidence": 0.82,
+      "n_pathways": 10,
+      "network": "synthesis_networks/gpt6_xhigh_azure/network_Phenylalanine_20261106_090518_deep_research_gpt6_run1.json",
+      "explorer_link": "../pathway_explorer/?molecule=Phenylalanine&model=gpt6_xhigh_azure&config=deep_research_gpt6&run=1"
+    },
+    {
+      "id": "L_Proline",
+      "name": "L-Proline",
+      "target": "L-Proline",
+      "pathway_id": "P1",
+      "protocol": "ms_disc_output/astro/L_Proline.md",
+      "n_extrapolated": 1,
+      "source_review_date": "2026-10-21",
+      "bibliography": "ms_disc_output/knowledge/molecule_bibliographies/proline_sources.md",
+      "bibliography_stats": {
+        "retrieved": "2026-10-21",
+        "passing": 43,
+        "listed": 43
+      },
+      "pathway_name": "Supplied HCN to cyanosulfidic aminonitrile with acidic completion",
+      "pathway_description": "Starts from supplied HCN, acetylene, ammonia, sulfide and water. Follows the experimentally supported ring-construction sequence and then the unvalidated acidic hydrolysis extension. L-proline is an expected component of the resulting DL mixture. This is a scaffold-supported pathway, not an experimentally completed environmental synthesis.",
+      "reactions": [
+        {
+          "id": "rxn_001",
+          "name": "Copper-assisted hydrocyanation of acetylene",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_002",
+          "name": "Ammonia conjugate addition to acrylonitrile",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_003",
+          "name": "Sulfide-driven photoreduction of beta-aminopropionitrile",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_004",
+          "name": "Cyanohydrin capture of 3-aminopropanal",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_005",
+          "name": "Sulfide addition to the aminoaldehyde cyanohydrin nitrile",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_006",
+          "name": "Five-membered thiolactam ring formation",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_007",
+          "name": "Photoreductive deoxygenation to gamma-butyrothiolactam",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_008",
+          "name": "Thiolactam photoreduction followed by cyanide trapping",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_009",
+          "name": "Proposed acidic surface hydrolysis of proline aminonitrile",
+          "environment": "Surface"
+        }
+      ],
+      "pathway_confidence": 0.85,
+      "network_confidence": 0.83,
+      "n_pathways": 10,
+      "network": "synthesis_networks/gpt6_xhigh_azure/network_L_Proline_20261019_061949_deep_research_gpt6_run1.json",
+      "explorer_link": "../pathway_explorer/?molecule=L_Proline&model=gpt6_xhigh_azure&config=deep_research_gpt6&run=1"
+    },
+    {
+      "id": "Serine",
+      "name": "Serine",
+      "target": "Serine, without stereochemical selection",
+      "pathway_id": "P1",
+      "protocol": "ms_disc_output/astro/Serine.md",
+      "n_extrapolated": 1,
+      "source_review_date": "2026-10-21",
+      "bibliography": "ms_disc_output/knowledge/molecule_bibliographies/serine_sources.md",
+      "bibliography_stats": {
+        "retrieved": "2026-10-21",
+        "passing": 85,
+        "listed": 85
+      },
+      "pathway_name": "Thiophosphate photochemistry with HCN-derived amino nitrogen",
+      "pathway_description": "Formaldehyde and HCN generate glycolonitrile, followed by the experimentally supported thiophosphate/HCN serine-aminonitrile module and separately proposed natural hydrolysis. No external ammonia is needed for precursor formation. The reported approximately 16% yield concerns the aminonitrile, not free serine.",
+      "reactions": [
+        {
+          "id": "rxn_010",
+          "name": "Formaldehyde cyanohydrin formation",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_011",
+          "name": "Thiophosphate photoreduction with HCN capture to serine aminonitrile",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_002",
+          "name": "Hydration of serine aminonitrile to serinamide",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_003",
+          "name": "Serinamide hydrolysis to free serine",
+          "environment": "Surface"
+        }
+      ],
+      "pathway_confidence": 0.84,
+      "network_confidence": 0.82,
+      "n_pathways": 10,
+      "network": "synthesis_networks/gpt6_xhigh_azure/network_Serine_20261019_092914_deep_research_gpt6_run1.json",
+      "explorer_link": "../pathway_explorer/?molecule=Serine&model=gpt6_xhigh_azure&config=deep_research_gpt6&run=1"
+    },
+    {
+      "id": "Threonine",
+      "name": "Threonine",
+      "target": "Threonine",
+      "pathway_id": "P4",
+      "protocol": "ms_disc_output/astro/Threonine.md",
+      "n_extrapolated": 0,
+      "source_review_date": "2026-10-21",
+      "bibliography": "ms_disc_output/knowledge/molecule_bibliographies/threonine_sources.md",
+      "bibliography_stats": {
+        "retrieved": "2026-10-21",
+        "passing": 24,
+        "listed": 24
+      },
+      "pathway_name": "HCN-trimer alkylation, hydrolysis, and decarboxylation",
+      "pathway_description": "HCN supplies aminomalononitrile, which adds to acetaldehyde and then undergoes hydrolysis/decarboxylation. The laboratory threonine/allothreonine endpoint is demonstrated, but environmental trimer accumulation and sufficiently rapid natural hydrolysis remain unresolved.",
+      "reactions": [
+        {
+          "id": "rxn_008",
+          "name": "HCN oligomerization to aminomalononitrile",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_009",
+          "name": "Aminomalononitrile C-C addition to acetaldehyde",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_010",
+          "name": "Hydrolysis of the substituted aminomalononitrile",
+          "environment": "Surface"
+        },
+        {
+          "id": "rxn_011",
+          "name": "Decarboxylation of the hydroxyethyl-substituted aminomalonic acid",
+          "environment": "Surface"
+        }
+      ],
+      "pathway_confidence": 0.86,
+      "network_confidence": 0.81,
+      "n_pathways": 10,
+      "network": "synthesis_networks/gpt6_xhigh_azure/network_Threonine_20261019_135212_deep_research_gpt6_run1.json",
+      "explorer_link": "../pathway_explorer/?molecule=Threonine&model=gpt6_xhigh_azure&config=deep_research_gpt6&run=1"
+    },
+    {
+      "id": "Tryptophan",
+      "name": "Tryptophan",
+      "target": "Tryptophan",
+      "pathway_id": "P1",
+      "protocol": "ms_disc_output/astro/Tryptophan.md",
+      "n_extrapolated": 5,
+      "source_review_date": "2026-11-11",
+      "bibliography": "ms_disc_output/knowledge/molecule_bibliographies/tryptophan_sources.md",
+      "bibliography_stats": {
+        "retrieved": "2026-11-11",
+        "passing": 45,
+        "listed": 45
+      },
+      "prompt": "ms_disc_output/knowledge/task_prompts/Tryptophan.md",
+      "pathway_name": "Simple-feedstock electrical-discharge endpoint",
+      "pathway_description": "The only pathway here with supplied direct laboratory evidence of tryptophan detection from simple feed gases. Its reaction node is an observed overall endpoint, not a resolved elementary synthesis. Absolute yield and product-specific mechanistic closure remain unavailable.",
+      "reactions": [
+        {
+          "id": "rxn_001",
+          "name": "Observed discharge-to-tryptophan endpoint, mechanistically unresolved",
+          "environment": "Surface"
+        }
+      ],
+      "pathway_confidence": 0.81,
+      "network_confidence": 0.77,
+      "n_pathways": 10,
+      "network": "synthesis_networks/gpt6_xhigh_azure/network_Tryptophan_20261106_102301_deep_research_gpt6_run1.json",
+      "explorer_link": "../pathway_explorer/?molecule=Tryptophan&model=gpt6_xhigh_azure&config=deep_research_gpt6&run=1"
+    },
+    {
+      "id": "Tyrosine",
+      "name": "Tyrosine",
+      "target": "Tyrosine",
+      "pathway_id": "P1",
+      "protocol": "ms_disc_output/astro/Tyrosine.md",
+      "n_extrapolated": 3,
+      "source_review_date": "2026-11-11",
+      "bibliography": "ms_disc_output/knowledge/molecule_bibliographies/tyrosine_sources.md",
+      "bibliography_stats": {
+        "retrieved": "2026-11-11",
+        "passing": 31,
+        "listed": 31
+      },
+      "prompt": "ms_disc_output/knowledge/task_prompts/Tyrosine.md",
+      "pathway_name": "Supplied aromatic keto acid with fresh FeS",
+      "pathway_description": "The strongest experimentally supported terminal route: supplied 4-hydroxyphenylpyruvate undergoes FeS-mediated reductive amination. Aromatic precursor formation, sustained mineral reactivity, and natural accumulation remain outside the demonstrated sequence.",
+      "reactions": [
+        {
+          "id": "rxn_001",
+          "name": "Fresh-FeS-mediated reductive amination of 4-hydroxyphenylpyruvate",
+          "environment": "Surface"
+        }
+      ],
+      "pathway_confidence": 0.89,
+      "network_confidence": 0.79,
+      "n_pathways": 10,
+      "network": "synthesis_networks/gpt6_xhigh_azure/network_Tyrosine_20261106_114247_deep_research_gpt6_run1.json",
+      "explorer_link": "../pathway_explorer/?molecule=Tyrosine&model=gpt6_xhigh_azure&config=deep_research_gpt6&run=1"
+    },
+    {
+      "id": "Valine",
+      "name": "Valine",
+      "target": "Valine",
+      "pathway_id": "P9",
+      "protocol": "ms_disc_output/astro/Valine.md",
+      "n_extrapolated": 0,
+      "source_review_date": "2026-10-21",
+      "bibliography": "ms_disc_output/knowledge/molecule_bibliographies/valine_sources.md",
+      "bibliography_stats": {
+        "retrieved": "2026-10-21",
+        "passing": 82,
+        "listed": 82
+      },
+      "pathway_name": "Palladium hydrogen reductive-amination benchmark",
+      "pathway_description": "Directly demonstrated, comparatively selective conversion of supplied alpha-ketoisovalerate, with an approximate inferred valine yield of 64%. This is a laboratory-supported catalytic variant, not a demonstrated naturally available prebiotic system. The competing hydroxy-acid branch is rxn_016.",
+      "reactions": [
+        {
+          "id": "rxn_013",
+          "name": "Palladium-catalyzed reductive amination benchmark",
+          "environment": "Biochemical"
+        }
+      ],
+      "pathway_confidence": 0.92,
+      "network_confidence": 0.85,
+      "n_pathways": 10,
+      "network": "synthesis_networks/gpt6_xhigh_azure/network_Valine_20261019_161039_deep_research_gpt6_run1.json",
+      "explorer_link": "../pathway_explorer/?molecule=Valine&model=gpt6_xhigh_azure&config=deep_research_gpt6&run=1"
+    }
+  ]
+}
