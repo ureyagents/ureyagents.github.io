@@ -1,258 +1,295 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ASTRA · Agent Logs</title>
-<meta name="description" content="Browse the full multi-agent execution transcripts (deep research, synthesis, critique) behind ASTRA's prebiotic reaction-network reconstructions — per molecule, model, and configuration.">
-<link rel="icon" href="../demo/imgs/astra_logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<!-- Markdown renderer (also used elsewhere in the repo). Loaded eagerly so marked.parse exists at first render. -->
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Urey · Agent Logs</title>
+  <meta name="description" content="Browse the full agent transcripts (Deep Research, SynthNet and Critic calls) behind Urey's prebiotic reaction-network reconstructions, per molecule, backbone model and configuration.">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/logos/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/images/logos/favicon-192.png">
+  <link rel="apple-touch-icon" href="../assets/images/logos/apple-touch-icon-180.png">
+
+  <link rel="preload" href="../assets/fonts/Poppins/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/Charter/charter_regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/stylesheets/fonts.css">
+  <link rel="stylesheet" href="../assets/stylesheets/clarity.css">
+  <link rel="stylesheet" href="../assets/stylesheets/urey.css">
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+
 <style>
-  :root{
-    --bg0:#0A0E1A; --bg1:#0B1020; --panel:#121829; --panel2:#0E1422;
-    --border:#243049; --border2:#33415e;
-    --text:#E6ECF7; --muted:#8FA0BD; --dim:#5d6b86;
-    --astra:#7C8CF8; --gold:#FCD34D; --teal:#2DD4BF;
-    /* JSON syntax tokens (from demo/index.html) */
-    --j-key:#7DD3FC; --j-str:#86EFAC; --j-num:#FCD34D; --j-bool:#F0ABFC; --j-punct:#8295b5;
-    --good:#34D399; --bad:#F87171;
+  :root { --amber: #a15c00; --amber-bg: #fdf1dc; --bad: #b3261e; --bad-bg: #fbeceb; --good: #2e884d; --good-bg: #eaf4ed; --card-border: #e3e5e8; }
+
+  /* ---------- hero ---------- */
+  .crumb { font-family: "Poppins", sans-serif; font-size: 13px !important; font-weight: 500; color: var(--ink-2); padding-bottom: 6px; }
+  .crumb a { text-decoration: none; color: var(--ink-2); }
+  .crumb a:hover { color: var(--ink-strong); text-decoration: underline; text-underline-offset: 2px; }
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 0;
+    background: #fff; border: 1px solid #d3d8dc; border-radius: 12px; padding: 22px 8px; min-width: 280px;
   }
-  *{box-sizing:border-box}
-  html,body{min-height:100%}
-  body{
-    margin:0; min-height:100vh;
-    font-family:'Source Sans 3','Helvetica Neue',sans-serif;
-    color:var(--text);
-    background:radial-gradient(1200px 700px at 50% 18%, #131a30 0%, var(--bg1) 45%, var(--bg0) 100%);
-    background-attachment:fixed;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
+  .hero-stats div { text-align: center; padding: 6px 18px; }
+  .hero-stats div + div { border-left: 1px solid var(--hair); }
+  .hero-stats .num { display: block; font-family: "Poppins", sans-serif; font-weight: 500; font-size: 34px; line-height: 1.1; color: var(--ink-strong); font-variant-numeric: tabular-nums; }
+  .hero-stats .lbl { display: block; margin-top: 4px; font-family: "Poppins", sans-serif; font-weight: 500; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); }
 
-  /* ---------- animated sky (behind everything) ---------- */
-  .sky{position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none;}
-  .glow{position:absolute; border-radius:50%; filter:blur(24px);}
-  .glow-a{width:720px; height:720px; left:-180px; top:-200px;
-    background:radial-gradient(circle, rgba(124,140,248,.22), transparent 62%);
-    animation:drift 24s ease-in-out infinite;}
-  .glow-b{width:640px; height:640px; right:-180px; bottom:-220px;
-    background:radial-gradient(circle, rgba(45,212,191,.14), transparent 62%);
-    animation:drift 30s ease-in-out infinite reverse;}
-  .stars{position:absolute; top:0; left:0; width:2px; height:2px; border-radius:50%;
-    background:transparent; animation:twinkle 5.5s ease-in-out infinite;
-    box-shadow:
-      40px 60px rgba(224,231,255,.6), 130px 200px rgba(224,231,255,.55), 210px 90px rgba(224,231,255,.6),
-      300px 320px rgba(224,231,255,.5), 380px 150px rgba(224,231,255,.6), 470px 40px rgba(224,231,255,.55),
-      540px 260px rgba(224,231,255,.5), 620px 120px rgba(224,231,255,.6), 700px 350px rgba(224,231,255,.5),
-      790px 200px rgba(224,231,255,.55), 860px 70px rgba(224,231,255,.6), 950px 300px rgba(224,231,255,.5),
-      1030px 160px rgba(224,231,255,.55), 1120px 380px rgba(224,231,255,.5), 1200px 90px rgba(224,231,255,.6),
-      1290px 250px rgba(224,231,255,.5), 1370px 130px rgba(224,231,255,.55), 1450px 330px rgba(224,231,255,.5),
-      90px 400px rgba(224,231,255,.55), 260px 470px rgba(224,231,255,.5), 430px 520px rgba(224,231,255,.55),
-      600px 440px rgba(224,231,255,.5), 760px 500px rgba(224,231,255,.55), 930px 460px rgba(224,231,255,.5),
-      1100px 520px rgba(224,231,255,.55), 1270px 430px rgba(224,231,255,.5), 1420px 500px rgba(224,231,255,.55),
-      160px 640px rgba(224,231,255,.5), 350px 700px rgba(224,231,255,.55), 520px 660px rgba(224,231,255,.5),
-      690px 720px rgba(224,231,255,.55), 880px 680px rgba(224,231,255,.5), 1050px 730px rgba(224,231,255,.55),
-      1230px 660px rgba(224,231,255,.5), 1400px 710px rgba(224,231,255,.55), 70px 820px rgba(224,231,255,.5),
-      300px 860px rgba(224,231,255,.55), 560px 830px rgba(224,231,255,.5), 820px 880px rgba(224,231,255,.55),
-      1080px 840px rgba(224,231,255,.5), 1340px 870px rgba(224,231,255,.55);}
-  .stars2{animation:twinkle2 7.5s ease-in-out infinite; animation-delay:-2s;
-    box-shadow:
-      100px 120px 1px rgba(255,255,255,.9), 320px 250px 1px rgba(124,140,248,.9), 560px 100px 1px rgba(255,255,255,.9),
-      780px 300px 1px rgba(255,255,255,.85), 1010px 180px 1px rgba(124,140,248,.85), 1250px 320px 1px rgba(255,255,255,.9),
-      1440px 140px 1px rgba(255,255,255,.85), 200px 560px 1px rgba(255,255,255,.9), 480px 620px 1px rgba(124,140,248,.85),
-      740px 560px 1px rgba(255,255,255,.9), 1000px 640px 1px rgba(255,255,255,.85), 1300px 580px 1px rgba(45,212,191,.8),
-      150px 760px 1px rgba(255,255,255,.9), 460px 800px 1px rgba(255,255,255,.85), 720px 760px 1px rgba(124,140,248,.85),
-      1020px 820px 1px rgba(255,255,255,.9), 1320px 780px 1px rgba(255,255,255,.85), 620px 400px 1px rgba(255,255,255,.9),
-      900px 420px 1px rgba(45,212,191,.8), 1180px 460px 1px rgba(255,255,255,.9);}
-  @keyframes twinkle{0%,100%{opacity:.35}50%{opacity:.85}}
-  @keyframes twinkle2{0%,100%{opacity:.55}50%{opacity:1}}
-  @keyframes drift{0%{transform:translate(0,0)}50%{transform:translate(34px,-22px)}100%{transform:translate(0,0)}}
+  /* ---------- workspace ---------- */
+  .band { padding-top: 3vh !important; padding-bottom: 6vh !important; margin: 0 !important; }
+  .workspace { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 22px; align-items: start; }
+  .card { background: #fff; border: 1px solid var(--card-border); border-radius: 12px; }
+  .workspace button { margin: 0; text-transform: none; letter-spacing: 0; font-family: "Poppins", sans-serif; }
+  .workspace button:hover { opacity: 1; }
 
-  /* ---------- top nav ---------- */
-  .nav{position:relative; z-index:6;
-    display:flex; align-items:center; justify-content:space-between; gap:20px;
-    padding:14px 34px; border-bottom:1px solid var(--border);
-    background:rgba(10,14,26,.55); backdrop-filter:blur(9px); -webkit-backdrop-filter:blur(9px);}
-  .brand{display:flex; align-items:center; text-decoration:none;}
-  .brand img{height:38px; width:auto; filter:drop-shadow(0 0 14px rgba(124,140,248,.45));}
-  .menu{display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
-  .menu a{color:var(--muted); text-decoration:none; font-weight:600; font-size:15px;
-    padding:8px 14px; border-radius:10px; transition:color .2s, background .2s;}
-  .menu a:hover{color:var(--text); background:rgba(124,140,248,.12);}
-  .menu a.active{color:var(--text); background:rgba(124,140,248,.14);}
-  .menu a.cta{color:#0b1020; background:linear-gradient(180deg,#93a0ff,var(--astra));
-    box-shadow:0 4px 18px rgba(124,140,248,.4); margin-left:6px;}
-  .menu a.cta:hover{filter:brightness(1.06); color:#0b1020; background:linear-gradient(180deg,#93a0ff,var(--astra));}
+  /* sidebar */
+  .side { position: sticky; top: 16px; max-height: calc(100vh - 32px); display: flex; flex-direction: column; overflow: hidden; }
+  .side-tools { padding: 14px 14px 10px; border-bottom: 1px solid var(--hair-soft); }
+  .side-title { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px;
+    font-family: "Poppins", sans-serif; font-weight: 500; font-size: 11.5px !important; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+  .side-title span { font-size: inherit; }
+  .input { width: 100%; box-sizing: border-box; background: #fff; color: var(--ink-strong); border: 1px solid var(--hair); border-radius: 8px;
+    padding: 7px 10px; font-family: "Poppins", sans-serif; font-size: 13.5px; outline: none; }
+  .input:focus { border-color: var(--s2); }
+  .mol-list { list-style: none; margin: 0; padding: 6px; overflow: auto; flex: 1; }
+  .workspace .mol-item { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left;
+    background: transparent; border: 0; border-radius: 8px; padding: 8px 10px; color: var(--ink); font-weight: 400; font-size: 14.5px; }
+  .workspace .mol-item:hover { background: var(--band); }
+  .workspace .mol-item.on { background: #eef2f8; color: var(--ink-strong); font-weight: 600; }
+  .mol-n { margin-left: auto; font-size: 11.5px; font-weight: 500; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .mol-empty { padding: 10px; font-family: "Poppins", sans-serif; font-size: 13px; color: var(--ink-3); }
 
-  /* ---------- toolbar (selectors) ---------- */
-  #toolbar{position:sticky; top:0; z-index:5;
-    display:flex; align-items:center; gap:16px; flex-wrap:wrap;
-    padding:12px 22px; border-bottom:1px solid var(--border);
-    background:rgba(10,14,26,.78); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);}
-  #page-title{font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:700;
-    letter-spacing:1.5px; text-transform:uppercase; color:var(--astra);}
-  .toolbar-sep{width:1px; height:22px; background:var(--border2);}
-  .select-group{display:flex; align-items:center; gap:7px;}
-  .select-label{font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:1px;
-    text-transform:uppercase; color:var(--dim); white-space:nowrap;}
-  #toolbar select{background:var(--panel2); color:var(--text);
-    border:1px solid var(--border2); border-radius:8px; padding:6px 10px;
-    font-family:'JetBrains Mono',monospace; font-size:12.5px; cursor:pointer; max-width:360px;
-    transition:border-color .15s;}
-  #toolbar select:hover{border-color:var(--astra);}
-  #session-meta{margin-left:auto; font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--muted);}
-
-  /* ---------- transcript ---------- */
-  #transcript{position:relative; z-index:3; max-width:1080px; margin:0 auto; padding:26px 20px 96px;}
-  .placeholder{color:var(--muted); padding:56px 20px; text-align:center; font-size:15px;}
-  .placeholder.err{color:var(--bad);}
-  .placeholder code{font-family:'JetBrains Mono',monospace; color:var(--gold); font-size:13px;}
-
-  .run-summary{display:flex; align-items:center; gap:16px; flex-wrap:wrap;
-    padding:0 4px 18px; border-bottom:1px solid var(--border); margin-bottom:20px;}
-  .rs-title{font-size:20px; font-weight:700; letter-spacing:-.2px;}
-  .rs-title .rs-dim{color:var(--dim); font-weight:400; margin:0 2px;}
-  .rs-meta{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted);}
-  .rs-meta .rs-fail{color:var(--bad); font-weight:700;}
-  .rs-actions{margin-left:auto; display:flex; gap:8px;}
-  .btnx{font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--muted);
-    background:var(--panel2); border:1px solid var(--border2); border-radius:8px;
-    padding:6px 11px; cursor:pointer; transition:all .15s;}
-  .btnx:hover{color:var(--text); border-color:var(--astra); box-shadow:0 0 12px rgba(124,140,248,.25);}
+  /* viewer */
+  .viewer { min-width: 0; }
+  .vhead { padding: 22px 26px 18px; border-bottom: 1px solid var(--hair-soft); }
+  .vtop { display: flex; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+  .vtitle { flex: 1; min-width: 240px; }
+  div.container.blog .vtitle h2 { font-family: "Poppins", sans-serif; font-weight: 600; font-size: 26px; line-height: 1.2; color: var(--ink-strong); padding: 0; }
+  .vpath { margin-top: 6px; font-family: "Poppins", sans-serif; font-size: 15px; color: var(--ink-2); }
+  .vpath .sep { color: var(--ink-3); margin: 0 6px; }
+  .vactions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .vactions .button { margin: 0; font-size: 11.5px; padding: .7em .95em; border: 0; text-transform: uppercase; letter-spacing: .075em; font-weight: 700; }
+  .vactions .button:hover { background-color: #e2e4e6; }
+  .pickers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+  .picker { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .picker label { font-family: "Poppins", sans-serif; font-weight: 500; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
+  .workspace select.input { height: auto; display: block; margin: 0; padding: 7px 30px 7px 10px; cursor: pointer;
+    appearance: none; -webkit-appearance: none;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%2380868b' d='M0 0h10L5 6z'/%3E%3C/svg%3E") no-repeat right 11px center;
+    border: 1px solid var(--hair); text-overflow: ellipsis; }
+  .workspace select.input:hover { border-color: var(--ink-3); }
+  .vstats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); margin-top: 18px; }
+  .vstat { padding: 12px 14px; border-left: 1px solid var(--hair); }
+  .vstat:first-child { border-left: 0; padding-left: 0; }
+  .vstat .num { display: block; font-family: "Poppins", sans-serif; font-weight: 500; font-size: 26px; line-height: 1.1; color: var(--ink-strong); font-variant-numeric: tabular-nums; }
+  .vstat .num.bad { color: var(--bad); }
+  .vstat .lbl { display: block; margin-top: 4px; font-family: "Poppins", sans-serif; font-weight: 500; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); }
+  .panel { padding: 20px 26px 30px; }
+  .placeholder { color: var(--ink-2); padding: 56px 20px; text-align: center; font-family: "Poppins", sans-serif; font-size: 15px; }
+  .placeholder.err { color: var(--bad); }
+  .placeholder code { font-size: 12px !important; }
 
   /* ---------- agent-call cards ---------- */
-  details.call{border:1px solid var(--border); border-radius:12px; margin:0 0 14px; overflow:hidden;
-    background:linear-gradient(180deg,var(--panel),var(--panel2));
-    box-shadow:0 10px 30px rgba(0,0,0,.28);}
-  details.call.fail{border-color:rgba(248,113,113,.42);}
-  details.call[open]{box-shadow:0 14px 40px rgba(0,0,0,.4);}
-  .call-head{list-style:none; cursor:pointer; user-select:none;
-    display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:13px 16px;}
-  .call-head::-webkit-details-marker{display:none;}
-  details.call[open] .call-head{border-bottom:1px solid var(--border);}
-  .call-head .caret{color:var(--dim); font-size:11px; transition:transform .18s; width:10px;}
-  details.call[open] .call-head .caret{transform:rotate(90deg);}
-  .call-head .idx{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--dim); min-width:26px;}
-  .call-head .agent{font-weight:700; font-size:14px; padding:2px 10px; border-radius:8px;
-    border:1px solid currentColor; background:rgba(255,255,255,.04);}
-  .call-head .method{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--teal);}
-  .call-head .ts{font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--dim); margin-left:auto;}
-  .call-head .dur{font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--gold);}
-  .badge{font-family:'JetBrains Mono',monospace; font-size:10.5px; font-weight:700; letter-spacing:.4px;
-    padding:2px 9px; border-radius:999px; text-transform:uppercase;}
-  .badge.good{color:var(--good); background:rgba(52,211,153,.14); border:1px solid rgba(52,211,153,.45);}
-  .badge.bad {color:var(--bad);  background:rgba(248,113,113,.14); border:1px solid rgba(248,113,113,.5);}
+  details.call { border: 1px solid var(--hair); border-radius: 10px; margin: 0 0 12px; background: #fff; overflow: hidden; }
+  details.call.fail { border-color: #e9b4b0; }
+  details.call[open] { box-shadow: 0 2px 10px rgba(32, 33, 36, .06); }
+  .call-head { list-style: none; cursor: pointer; user-select: none;
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 16px; font-family: "Poppins", sans-serif; }
+  .call-head::-webkit-details-marker { display: none; }
+  .call-head:hover { background: #fafafa; }
+  details.call[open] > .call-head { border-bottom: 1px solid var(--hair-soft); }
+  .call-head .caret { color: var(--ink-3); font-size: 10px; transition: transform .18s; width: 10px; }
+  details.call[open] > .call-head .caret { transform: rotate(90deg); }
+  .call-head .idx { font-family: "Fira Code", monospace; font-size: 12px; color: var(--ink-3); min-width: 26px; }
+  .call-head .agent { font-weight: 600; font-size: 13.5px; padding: 2px 10px; border-radius: 8px; border: 1px solid; }
+  .call-head .method { font-family: "Fira Code", monospace; font-size: 12px; color: var(--ink-2); }
+  .call-head .ts { font-family: "Fira Code", monospace; font-size: 11.5px; color: var(--ink-3); margin-left: auto; }
+  .call-head .dur { font-size: 12.5px; font-weight: 500; color: var(--ink-strong); font-variant-numeric: tabular-nums; }
+  .pill { font-size: 10px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; border-radius: 999px; padding: 1px 8px; border: 1px solid; }
+  .pill.good { color: var(--good); background: var(--good-bg); border-color: #a9d1b6; }
+  .pill.bad { color: var(--bad); background: var(--bad-bg); border-color: #e9b4b0; }
 
-  .call-body{padding:10px 16px 16px;}
-  details.sec{border:1px solid var(--border); border-radius:9px; margin:9px 0; background:rgba(255,255,255,.015);}
-  details.sec>summary{list-style:none; cursor:pointer; user-select:none;
-    padding:9px 13px; font-weight:600; font-size:13px; color:var(--muted);
-    display:flex; align-items:center; gap:8px;}
-  details.sec>summary::-webkit-details-marker{display:none;}
-  details.sec>summary::before{content:"\25B8"; color:var(--dim); font-size:11px; transition:transform .18s;}
-  details.sec[open]>summary::before{transform:rotate(90deg);}
-  details.sec>summary:hover{color:var(--text);}
-  details.sec-err>summary{color:var(--bad);}
-  .cbadge{font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--dim);
-    border:1px solid var(--border2); border-radius:6px; padding:1px 6px;}
-  .scroll{max-height:480px; overflow:auto; padding:12px 15px; border-top:1px solid var(--border);}
+  .call-body { padding: 8px 16px 14px; }
+  details.sec { border: 1px solid var(--hair-soft); border-radius: 8px; margin: 8px 0; background: var(--band); }
+  details.sec > summary { list-style: none; cursor: pointer; user-select: none; padding: 9px 13px;
+    font-family: "Poppins", sans-serif; font-weight: 500; font-size: 13px; color: var(--ink-2); display: flex; align-items: center; gap: 8px; }
+  details.sec > summary::-webkit-details-marker { display: none; }
+  details.sec > summary::before { content: "\25B8"; color: var(--ink-3); font-size: 10px; transition: transform .18s; }
+  details.sec[open] > summary::before { transform: rotate(90deg); }
+  details.sec > summary:hover { color: var(--ink-strong); }
+  details.sec-err > summary { color: var(--bad); }
+  .cbadge { font-size: 10.5px; color: var(--ink-3); border: 1px solid var(--hair); border-radius: 999px; padding: 0 7px; background: #fff; }
+  .scroll { max-height: 520px; overflow: auto; padding: 12px 16px; border-top: 1px solid var(--hair-soft); background: #fff; border-radius: 0 0 8px 8px; }
 
-  /* content boxes */
-  .mdbox{font-size:14.2px; line-height:1.6; color:var(--text); word-break:break-word;}
-  .mdbox h1,.mdbox h2,.mdbox h3,.mdbox h4{color:#e2e8ff; line-height:1.3; margin:.9em 0 .4em;}
-  .mdbox h1{font-size:1.35em;} .mdbox h2{font-size:1.2em;} .mdbox h3{font-size:1.08em;}
-  .mdbox p{margin:.5em 0;} .mdbox ul,.mdbox ol{margin:.5em 0; padding-left:1.4em;}
-  .mdbox li{margin:.2em 0;} .mdbox a{color:var(--astra);}
-  .mdbox code{font-family:'JetBrains Mono',monospace; font-size:.88em;
-    background:rgba(124,140,248,.12); padding:1px 5px; border-radius:5px;}
-  .mdbox pre{background:#080b14; border:1px solid var(--border); border-radius:8px; padding:10px 12px; overflow:auto;}
-  .mdbox pre code{background:none; padding:0;}
-  .mdbox blockquote{border-left:3px solid var(--border2); margin:.6em 0; padding:.1em 0 .1em 12px; color:var(--muted);}
-  .mdbox table{border-collapse:collapse; margin:.6em 0; font-size:.92em;}
-  .mdbox th,.mdbox td{border:1px solid var(--border); padding:5px 9px; text-align:left;}
-  .mdbox hr{border:none; border-top:1px solid var(--border); margin:1em 0;}
+  /* ---------- markdown ---------- */
+  .md { word-break: break-word; }
+  .md, .md p, .md li, .md td, .md th, .md blockquote { font-family: "Charter", serif; font-size: 15px; font-weight: 400; line-height: 1.6; color: var(--ink); }
+  .md h1, .md h2, .md h3, .md h4 { font-family: "Poppins", sans-serif; color: var(--ink-strong); line-height: 1.3; padding: 0; }
+  .md h1 { font-size: 19px; font-weight: 600; margin: 1.1em 0 .5em; }
+  .md h2 { font-size: 17px; font-weight: 600; margin: 1.3em 0 .5em; padding-bottom: .3em; border-bottom: 1px solid var(--hair); }
+  .md h3 { font-size: 15.5px; font-weight: 600; margin: 1.1em 0 .4em; }
+  .md h4 { font-size: 14.5px; font-weight: 600; margin: 1em 0 .4em; }
+  .md > :first-child { margin-top: 0; }
+  .md p { margin: .55em 0; }
+  .md ul, .md ol { margin: .45em 0; padding-left: 1.4em; }
+  .md ul { list-style: disc; } .md ol { list-style: decimal; }
+  .md li { margin: .2em 0; }
+  .md li::marker { color: var(--ink-3); }
+  .md a { color: var(--s2); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: #b4c2dc; overflow-wrap: anywhere; }
+  .md strong, .md b { font-weight: 700; color: var(--ink-strong); }
+  .md em { font-style: italic; }
+  .md code { font-size: .82em !important; margin: 0 .1em; padding: 1px 5px; border-radius: 5px; border: 1px solid var(--hair); background: var(--band); color: #3c4043; }
+  .md pre { background: var(--band); border: 1px solid var(--hair); border-radius: 8px; padding: 10px 12px; overflow: auto; margin: .7em 0; }
+  .md pre code { border: 0; padding: 0 !important; background: none !important; }
+  .md blockquote { border-left: 3px solid var(--hair); margin: .7em 0; padding: .1em 0 .1em 14px; color: var(--ink-2); }
+  .md table { border-collapse: collapse; margin: .8em 0; display: block; overflow-x: auto; max-width: 100%; width: auto; }
+  .md th, .md td { font-size: 13.5px; border: 1px solid var(--hair); padding: 6px 10px; text-align: left; vertical-align: top; }
+  .md table tbody tr, .md table tbody tr:first-child, .md table tbody tr:last-child { border: 0; background: none; }
+  .md th { font-family: "Poppins", sans-serif; font-weight: 600; background: var(--band); color: var(--ink-strong); }
+  .md hr { border: 0; border-top: 1px solid var(--hair); margin: 1.4em 0; }
 
-  pre.json,pre.raw{margin:0; font-family:'JetBrains Mono',monospace; font-size:12.4px; line-height:1.55;
-    white-space:pre-wrap; word-break:break-word; color:var(--text);}
-  pre.raw.err{color:var(--bad);}
-  .tok-key{color:var(--j-key);} .tok-string{color:var(--j-str);} .tok-number{color:var(--j-num);}
-  .tok-bool{color:var(--j-bool);} .tok-null{color:var(--j-bool);}
+  /* ---------- JSON / raw ---------- */
+  pre.json, pre.raw { margin: 0; font-family: "Fira Code", monospace; font-size: 12.4px; line-height: 1.55;
+    white-space: pre-wrap; word-break: break-word; color: var(--ink); background: none; }
+  pre.raw.err { color: var(--bad); }
+  .tok-key { color: var(--s2); } .tok-string { color: var(--s3); } .tok-number { color: var(--amber); }
+  .tok-bool, .tok-null { color: var(--s1); }
 
   /* ---------- responsive ---------- */
-  @media (max-width:820px){
-    .nav{padding:12px 16px;} .menu a{font-size:13px; padding:7px 9px;}
-    #toolbar{padding:12px 14px; gap:12px;} #session-meta{margin-left:0; width:100%;}
-    #toolbar select{max-width:60vw;}
-    .call-head .ts{margin-left:0;}
+  @media (max-width: 880px) {
+    .workspace { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .side { position: relative; top: 0; max-height: none; }
+    .mol-list { display: flex; overflow-x: auto; gap: 4px; padding: 8px; }
+    .mol-list li { flex: none; }
+    .workspace .mol-item { width: auto; white-space: nowrap; }
+    .vhead { padding: 16px; }
+    .panel { padding: 14px 12px 24px; }
+    .pickers { grid-template-columns: minmax(0, 1fr); }
+    div.container.blog .vtitle h2 { font-size: 22px; }
+    .vstat .num { font-size: 21px; }
+    .call-head .ts { margin-left: 0; }
+    .hero-stats { min-width: 0; }
   }
-  @media (prefers-reduced-motion:reduce){ .stars,.stars2,.glow{animation:none !important;} }
 </style>
 </head>
+
 <body>
+  <!-- Icons: Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0) Copyright 2026 Fonticons, Inc. -->
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><defs><symbol id="i-arrow-right" viewBox="0 0 512 512"><path fill="currentColor" d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></symbol><symbol id="i-arrow-up-right-from-square" viewBox="0 0 512 512"><path fill="currentColor" d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l82.7 0-201.4 201.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3 448 192c0 17.7 14.3 32 32 32s32-14.3 32-32l0-160c0-17.7-14.3-32-32-32L320 0zM80 96C35.8 96 0 131.8 0 176L0 432c0 44.2 35.8 80 80 80l256 0c44.2 0 80-35.8 80-80l0-80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 80c0 8.8-7.2 16-16 16L80 448c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l80 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L80 96z"/></symbol><symbol id="i-diagram-project" viewBox="0 0 512 512"><path fill="currentColor" d="M0 80C0 53.5 21.5 32 48 32l96 0c26.5 0 48 21.5 48 48l0 16 128 0 0-16c0-26.5 21.5-48 48-48l96 0c26.5 0 48 21.5 48 48l0 96c0 26.5-21.5 48-48 48l-96 0c-26.5 0-48-21.5-48-48l0-16-128 0 0 16c0 7.3-1.7 14.3-4.6 20.5l68.6 91.5 80 0c26.5 0 48 21.5 48 48l0 96c0 26.5-21.5 48-48 48l-96 0c-26.5 0-48-21.5-48-48l0-96c0-7.3 1.7-14.3 4.6-20.5L128 224 48 224c-26.5 0-48-21.5-48-48L0 80z"/></symbol><symbol id="i-file-lines" viewBox="0 0 384 512"><path fill="currentColor" d="M64 48l112 0 0 88c0 39.8 32.2 72 72 72l88 0 0 240c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16L48 64c0-8.8 7.2-16 16-16zM224 67.9l92.1 92.1-68.1 0c-13.3 0-24-10.7-24-24l0-68.1zM64 0C28.7 0 0 28.7 0 64L0 448c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-261.5c0-17-6.7-33.3-18.7-45.3L242.7 18.7C230.7 6.7 214.5 0 197.5 0L64 0zm56 256c-13.3 0-24 10.7-24 24s10.7 24 24 24l144 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-144 0zm0 96c-13.3 0-24 10.7-24 24s10.7 24 24 24l144 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-144 0z"/></symbol><symbol id="i-flask" viewBox="0 0 448 512"><path fill="currentColor" d="M288 0L128 0C110.3 0 96 14.3 96 32s14.3 32 32 32L128 215.5 7.5 426.3C2.6 435 0 444.7 0 454.7 0 486.4 25.6 512 57.3 512l333.4 0c31.6 0 57.3-25.6 57.3-57.3 0-10-2.6-19.8-7.5-28.4L320 215.5 320 64c17.7 0 32-14.3 32-32S337.7 0 320 0L288 0zM192 215.5l0-151.5 64 0 0 151.5c0 11.1 2.9 22.1 8.4 31.8l41.6 72.7-164 0 41.6-72.7c5.5-9.7 8.4-20.6 8.4-31.8z"/></symbol><symbol id="i-github" viewBox="0 0 512 512"><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"/></symbol><symbol id="i-play" viewBox="0 0 448 512"><path fill="currentColor" d="M91.2 36.9c-12.4-6.8-27.4-6.5-39.6 .7S32 57.9 32 72l0 368c0 14.1 7.5 27.2 19.6 34.4s27.2 7.5 39.6 .7l336-184c12.8-7 20.8-20.5 20.8-35.1s-8-28.1-20.8-35.1l-336-184z"/></symbol><symbol id="i-terminal" viewBox="0 0 512 512"><path fill="currentColor" d="M9.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L146.7 256 9.4 118.6zM224 384l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32z"/></symbol></defs></svg>
 
-  <div class="sky" aria-hidden="true">
-    <div class="glow glow-a"></div>
-    <div class="glow glow-b"></div>
-    <div class="stars"></div>
-    <div class="stars stars2"></div>
+  <!-- ============================== Title ============================== -->
+  <div class="container blog" id="first-content">
+    <div class="blog-title">
+      <div class="blog-intro">
+        <div>
+          <p class="crumb"><a href="../index.html">Urey</a> / Agent logs</p>
+          <h1 class="title">Agent session logs</h1>
+          <p class="abstract">
+            The complete input and output of every agent call behind Urey's reaction networks: Deep Research literature reports,
+            SynthNet network construction and Critic evaluation. Choose a molecule, backbone model and configuration to read a full session.
+          </p>
+          <div class="info">
+            <div class="links">
+              <a href="https://doi.org/10.26434/chemrxiv.15005927/v1" class="button icon">Paper <svg class="ic"><use href="#i-file-lines"/></svg></a>
+              <a href="https://github.com/amirgroup-codes/astra" class="button icon">Code <svg class="ic"><use href="#i-github"/></svg></a>
+              <a href="../pathway_explorer/" class="button icon">Pathway Explorer <svg class="ic"><use href="#i-diagram-project"/></svg></a>
+              <a href="../demo/index.html" class="button icon">Demo <svg class="ic"><use href="#i-play"/></svg></a>
+              <a href="../experimental_protocols/" class="button icon">Lab Protocols <svg class="ic"><use href="#i-flask"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="blog-cover">
+        <div class="hero-stats">
+          <div><span class="num" id="stat-sessions">–</span><span class="lbl">Agent sessions</span></div>
+          <div><span class="num" id="stat-molecules">–</span><span class="lbl">Amino acids</span></div>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <!-- ===== Top navigation ===== -->
-  <header class="nav">
-    <a class="brand" href="../index.html" aria-label="ASTRA home">
-      <img src="../demo/imgs/astra_logo.png" alt="ASTRA">
-    </a>
-    <nav class="menu">
-      <a href="../index.html">Home</a>
-      <a href="../pathway_explorer/">Pathway Explorer</a>
-      <a href="#" class="active" aria-current="page">Agent Logs</a>
-      <a class="cta" href="../demo/index.html">Demo</a>
-    </nav>
-  </header>
+  <!-- ============================== Browser ============================== -->
+  <div class="container blog extra-large gray band">
+    <div class="workspace">
+      <aside class="side card" aria-label="Target molecules">
+        <div class="side-tools">
+          <div class="side-title"><span>Molecules</span><span id="mol-count"></span></div>
+          <input id="mol-filter" class="input" type="search" placeholder="Filter…" autocomplete="off" aria-label="Filter molecules">
+        </div>
+        <ul id="mol-list" class="mol-list"></ul>
+      </aside>
 
-  <!-- ===== Selector toolbar ===== -->
-  <div id="toolbar">
-    <span id="page-title">Agent Logs</span>
-    <div class="toolbar-sep"></div>
-    <div class="select-group"><span class="select-label">Molecule</span><select id="sel-molecule"></select></div>
-    <div class="select-group"><span class="select-label">Model</span><select id="sel-model"></select></div>
-    <div class="select-group"><span class="select-label">Config</span><select id="sel-config"></select></div>
-    <div class="select-group"><span class="select-label">Session</span><select id="sel-session"></select></div>
-    <div id="session-meta"></div>
+      <main class="viewer">
+        <div class="card">
+          <div class="vhead">
+            <div class="vtop">
+              <div class="vtitle">
+                <h2 id="v-title">Agent logs</h2>
+                <div class="vpath" id="v-path"></div>
+              </div>
+              <div class="vactions">
+                <button class="button" type="button" id="expand-all">Expand all</button>
+                <button class="button" type="button" id="collapse-all">Collapse all</button>
+              </div>
+            </div>
+            <div class="pickers">
+              <div class="picker"><label for="sel-model">Backbone model</label><select id="sel-model" class="input"></select></div>
+              <div class="picker"><label for="sel-config">Configuration</label><select id="sel-config" class="input"></select></div>
+              <div class="picker"><label for="sel-session">Session</label><select id="sel-session" class="input"></select></div>
+            </div>
+            <div class="vstats">
+              <div class="vstat"><span class="num" id="st-calls">–</span><span class="lbl">Agent calls</span></div>
+              <div class="vstat"><span class="num" id="st-dur">–</span><span class="lbl">Total duration</span></div>
+              <div class="vstat"><span class="num" id="st-fail">–</span><span class="lbl">Failed calls</span></div>
+            </div>
+          </div>
+          <div class="panel" id="transcript"><div class="placeholder">Loading index…</div></div>
+        </div>
+      </main>
+    </div>
   </div>
 
-  <!-- ===== Transcript ===== -->
-  <main id="transcript"><div class="placeholder">Loading index…</div></main>
+  <!-- ============================== Footer ============================== -->
+  <footer>
+    <div class="container">
+      <img class="urey-mark" src="../assets/images/logos/urey-logo-600.webp" width="600" height="223" loading="lazy" alt="Urey">
+      <div class="partners">
+        <img class="gt" src="../assets/images/logos/gt-logo-navy.png" width="1259" height="344" loading="lazy" alt="Georgia Institute of Technology">
+        <img class="msd" src="../assets/images/logos/ms-discovery-logo-notagline.svg" width="331" height="64" loading="lazy" alt="Microsoft Discovery">
+        <img class="nasa" src="../assets/images/logos/nasa-logo.svg" width="443" height="368" loading="lazy" alt="NASA">
+      </div>
+      <p>This research was supported by Microsoft Discovery GT Cloud Hub. © 2026 the Urey authors.</p>
+      <p class="credit">This website is built on the <a href="https://shikun.io/projects/clarity">Clarity Template</a>, designed by <a href="https://shikun.io/">Shikun Liu</a>, modified and licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Icons from <a href="https://fontawesome.com/">Font Awesome Free</a> (CC BY 4.0).</p>
+    </div>
+  </footer>
 
   <script>
   (function () {
     'use strict';
 
     var MANIFEST = [];
+    var DEFAULT_MOLECULE = 'L-Alanine';       // the example featured in the paper
+    var currentMol = null;
 
     var MODEL_LABELS = {
-      'gpt41_direct_azure': 'GPT 4.1',
-      'gpt5.4_xhigh_azure': 'GPT 5.4 xHigh Reasoning',
-      'gpt6_xhigh_azure': 'GPT 6 xHigh Reasoning'
+      'gpt41_direct_azure': 'GPT-4.1',
+      'gpt5.4_xhigh_azure': 'GPT-5.4',
+      'gpt6_xhigh_azure': 'GPT-6'
     };
+    var MODEL_ORDER = ['gpt41_direct_azure', 'gpt5.4_xhigh_azure', 'gpt6_xhigh_azure'];
     var CONFIG_LABELS = {
-      'deep_research_claudeopus5.5': 'Deep Research (Claude Opus 5.5)',
-      'deep_research_gpt6': 'Deep Research (GPT 6)',
-      'no_research': 'No Research',
+      'deep_research_claudeopus5.5': 'Report supplied · Claude Opus 5.5 Deep Research',
+      'deep_research_gpt6': 'Report supplied · GPT-6 Deep Research',
+      'no_research': 'No Report',
       'perfect_rag': 'Perfect RAG',
-      'Naive': 'Single-Prompt'
+      'Naive': 'Single-prompt'
       // ms_disc intentionally omitted
     };
-    // Accent color per agent (used for the header badge).
+    var CONFIG_ORDER = ['deep_research_claudeopus5.5', 'deep_research_gpt6', 'no_research', 'perfect_rag', 'Naive'];
+    // Agent badge colors, from the site palette.
     var AGENT_COLOR = {
-      'SynthesisNetworkAgent': 'var(--astra)',
-      'CriticAgent': 'var(--gold)',
-      'AstroDeepResearchAgent': 'var(--teal)',
-      'PerfectRAG': '#22C55E'
+      'SynthesisNetworkAgent': 'var(--s2)',
+      'CriticAgent': 'var(--amber)',
+      'AstroDeepResearchAgent': 'var(--s3)',
+      'PerfectRAG': 'var(--s1)'
     };
 
     function $(id){ return document.getElementById(id); }
@@ -277,12 +314,19 @@
       if (!ts) return '';
       return String(ts).replace('T',' ').replace(/\.\d+.*$/,'');
     }
-    function prettyTs(ts){                    // 20260319_164109 -> 2026-03-19 16:41:09
-      return ts.replace(/^(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})$/, '$1-$2-$3 $4:$5:$6');
+    function prettyTs(ts){                    // 20260319_164109 -> 2026-03-19 16:41
+      return ts.replace(/^(\d{4})(\d{2})(\d{2})_(\d{2})(\d{2})(\d{2})$/, '$1-$2-$3 $4:$5');
     }
     function charBadge(s){
       if (!s) return '';
       return ' <span class="cbadge">' + s.length.toLocaleString() + ' ch</span>';
+    }
+    function orderBy(list){
+      return function (a, b){
+        var ia = list.indexOf(a), ib = list.indexOf(b);
+        if (ia === -1) ia = 99; if (ib === -1) ib = 99;
+        return ia - ib || (a < b ? -1 : a > b ? 1 : 0);
+      };
     }
     function highlightJson(obj){
       var json;
@@ -309,9 +353,13 @@
       return p;
     }
     function mdBox(s){
-      var w = document.createElement('div'); w.className = 'mdbox scroll';
+      var w = document.createElement('div'); w.className = 'md scroll';
       if (hasMarked()){
-        try { w.innerHTML = marked.parse(String(s)); return w; } catch (e){ /* fall through */ }
+        try {
+          w.innerHTML = marked.parse(String(s));
+          [].forEach.call(w.querySelectorAll('a[href^="http"]'), function (a){ a.target = '_blank'; a.rel = 'noopener'; });
+          return w;
+        } catch (e){ /* fall through */ }
       }
       w.appendChild(textPre(String(s)));
       return w;
@@ -353,12 +401,38 @@
         });
     }
 
-    // ---------- cascading dropdowns ----------
+    // ---------- molecule sidebar ----------
     function distinct(rows, key){
       var seen = {}, out = [];
       rows.forEach(function (r){ if (!seen[r[key]]){ seen[r[key]] = 1; out.push(r[key]); } });
       return out;
     }
+    function molecules(){ return distinct(MANIFEST, 'molecule').sort(); }
+    function renderMolList(){
+      var f = val('mol-filter').trim().toLowerCase();
+      var list = $('mol-list'); list.innerHTML = '';
+      var mols = molecules().filter(function (m){ return !f || m.toLowerCase().indexOf(f) !== -1; });
+      if (!mols.length){ list.innerHTML = '<li class="mol-empty">No molecules match.</li>'; return; }
+      mols.forEach(function (m){
+        var n = MANIFEST.filter(function (r){ return r.molecule === m; }).length;
+        var li = document.createElement('li');
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'mol-item' + (m === currentMol ? ' on' : '');
+        b.setAttribute('aria-pressed', m === currentMol ? 'true' : 'false');
+        b.innerHTML = '<span>' + escapeHtml(m) + '</span><span class="mol-n" title="Sessions">' + n + '</span>';
+        b.addEventListener('click', function (){ if (m !== currentMol){ setMolecule(m); onMolecule(); } });
+        li.appendChild(b); list.appendChild(li);
+      });
+    }
+    function setMolecule(m){
+      currentMol = m;
+      [].forEach.call(document.querySelectorAll('#mol-list .mol-item'), function (b){
+        var on = b.firstChild.textContent === m;
+        b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+
+    // ---------- cascading dropdowns ----------
     function fill(sel, values, labeler){
       sel.innerHTML = '';
       values.forEach(function (v){
@@ -374,15 +448,12 @@
             && (f.config   == null || r.config   === f.config);
       });
     }
-    function populateMolecule(){
-      fill($('sel-molecule'), distinct(MANIFEST, 'molecule').sort(), null);
-    }
     function populateModel(mol){
-      fill($('sel-model'), distinct(rowsFor({molecule: mol}), 'model'),
+      fill($('sel-model'), distinct(rowsFor({molecule: mol}), 'model').sort(orderBy(MODEL_ORDER)),
            function (v){ return MODEL_LABELS[v] || v; });
     }
     function populateConfig(mol, model){
-      fill($('sel-config'), distinct(rowsFor({molecule: mol, model: model}), 'config').sort(),
+      fill($('sel-config'), distinct(rowsFor({molecule: mol, model: model}), 'config').sort(orderBy(CONFIG_ORDER)),
            function (v){ return CONFIG_LABELS[v] || v; });
     }
     function populateSession(mol, model, cfg){
@@ -392,32 +463,42 @@
         var r = rows.filter(function (x){ return x.session === ts; })[0];
         return prettyTs(ts) + ' · ' + r.records + ' calls' + (r.run > 1 ? ' · run ' + r.run : '');
       });
+      $('sel-session').disabled = rows.length < 2;
     }
 
-    function onMolecule(){ populateModel(val('sel-molecule')); onModel(); }
-    function onModel(){ populateConfig(val('sel-molecule'), val('sel-model')); onConfig(); }
-    function onConfig(){ populateSession(val('sel-molecule'), val('sel-model'), val('sel-config')); onSession(); }
+    function onMolecule(){ populateModel(currentMol); onModel(); }
+    function onModel(){ populateConfig(currentMol, val('sel-model')); onConfig(); }
+    function onConfig(){ populateSession(currentMol, val('sel-model'), val('sel-config')); onSession(); }
     function onSession(){ loadSelected(); }
 
     function findRow(){
-      var mol = val('sel-molecule'), model = val('sel-model'), cfg = val('sel-config'), ses = val('sel-session');
+      var model = val('sel-model'), cfg = val('sel-config'), ses = val('sel-session');
       for (var i = 0; i < MANIFEST.length; i++){
         var r = MANIFEST[i];
-        if (r.molecule === mol && r.model === model && r.config === cfg && r.session === ses) return r;
+        if (r.molecule === currentMol && r.model === model && r.config === cfg && r.session === ses) return r;
       }
       return null;
     }
 
     // ---------- load + render a single run ----------
+    function setStats(calls, dur, fails){
+      $('st-calls').textContent = calls;
+      $('st-dur').textContent = dur;
+      $('st-fail').textContent = fails;
+      $('st-fail').classList.toggle('bad', typeof fails === 'number' && fails > 0);
+    }
     function loadSelected(){
       var row = findRow();
       if (!row){ return; }
       writeHash(row);
-      $('transcript').innerHTML = '<div class="placeholder">Loading <code>' + escapeHtml(row.path) + '</code> …</div>';
-      $('session-meta').textContent = '';
+      $('v-title').textContent = row.molecule;
+      $('v-path').innerHTML = escapeHtml(MODEL_LABELS[row.model] || row.model) + '<span class="sep">/</span>' +
+                              escapeHtml(CONFIG_LABELS[row.config] || row.config);
+      setStats('–', '–', '–');
+      $('transcript').innerHTML = '<div class="placeholder">Loading session…</div>';
       fetch(row.path)
         .then(function (r){ if (!r.ok) throw new Error(r.status); return r.text(); })
-        .then(function (text){ renderTranscript(text, row); })
+        .then(function (text){ if (findRow() === row) renderTranscript(text, row); })
         .catch(function (e){
           $('transcript').innerHTML = '<div class="placeholder err">Failed to load log ('
             + escapeHtml(String(e.message)) + ').</div>';
@@ -444,33 +525,11 @@
         if (!r.__parseError && typeof r.duration_ms === 'number') totalMs += r.duration_ms;
         if (r.success === false) fails++;
       });
+      setStats(p.recs.length, fmtDuration(totalMs) || '–', fails + p.errs);
 
       var host = $('transcript'); host.innerHTML = '';
-
-      var head = document.createElement('div'); head.className = 'run-summary';
-      head.innerHTML =
-        '<div class="rs-title">' + escapeHtml(row.molecule) +
-          ' <span class="rs-dim">/</span> ' + escapeHtml(MODEL_LABELS[row.model] || row.model) +
-          ' <span class="rs-dim">/</span> ' + escapeHtml(CONFIG_LABELS[row.config] || row.config) + '</div>' +
-        '<div class="rs-meta">' + p.recs.length + ' agent calls · ' + fmtDuration(totalMs) + ' total' +
-          (fails ? ' · <span class="rs-fail">' + fails + ' failed</span>' : '') +
-          (p.errs ? ' · ' + p.errs + ' parse error(s)' : '') + '</div>' +
-        '<div class="rs-actions">' +
-          '<button class="btnx" id="expand-all">Expand all</button>' +
-          '<button class="btnx" id="collapse-all">Collapse all</button></div>';
-      host.appendChild(head);
-
+      if (!p.recs.length){ host.innerHTML = '<div class="placeholder">This session has no agent calls.</div>'; return; }
       p.recs.forEach(function (rec, i){ host.appendChild(renderCard(rec, i)); });
-
-      $('expand-all').onclick = function (){
-        [].forEach.call(host.querySelectorAll('details.call'), function (d){ d.open = true; });
-      };
-      $('collapse-all').onclick = function (){
-        [].forEach.call(host.querySelectorAll('details.call'), function (d){ d.open = false; });
-      };
-
-      $('session-meta').textContent = p.recs.length + ' calls · ' + fmtDuration(totalMs) +
-        (fails ? ' · ' + fails + ' failed' : '');
     }
 
     function renderCard(rec, i){
@@ -481,7 +540,7 @@
         card.className = 'call fail';
         var s0 = document.createElement('summary'); s0.className = 'call-head';
         s0.innerHTML = '<span class="caret">▸</span><span class="idx">#' + (i + 1) +
-          '</span><span class="badge bad">parse error</span>';
+          '</span><span class="pill bad">parse error</span>';
         card.appendChild(s0);
         var body0 = document.createElement('div'); body0.className = 'call-body';
         body0.appendChild(textPre(rec.__raw, true));
@@ -491,7 +550,7 @@
 
       var ok = rec.success !== false;
       if (!ok) card.className = 'call fail';
-      var color = AGENT_COLOR[rec.agent_name] || 'var(--muted)';
+      var color = AGENT_COLOR[rec.agent_name] || 'var(--ink-2)';
 
       var sm = document.createElement('summary'); sm.className = 'call-head';
       sm.innerHTML =
@@ -501,7 +560,7 @@
         '<span class="method">' + escapeHtml(rec.method_name || '') + '</span>' +
         '<span class="ts">' + escapeHtml(fmtTs(rec.timestamp)) + '</span>' +
         '<span class="dur">' + fmtDuration(rec.duration_ms) + '</span>' +
-        '<span class="badge ' + (ok ? 'good' : 'bad') + '">' + (ok ? 'success' : 'fail') + '</span>';
+        '<span class="pill ' + (ok ? 'good' : 'bad') + '">' + (ok ? 'success' : 'fail') + '</span>';
       card.appendChild(sm);
 
       var body = document.createElement('div'); body.className = 'call-body';
@@ -547,7 +606,7 @@
                r.config === h.config && r.session === h.session;
       })[0];
       if (!match) return false;
-      populateMolecule();                 if (!setVal('sel-molecule', h.molecule)) return false;
+      setMolecule(h.molecule);
       populateModel(h.molecule);          if (!setVal('sel-model', h.model)) return false;
       populateConfig(h.molecule, h.model);if (!setVal('sel-config', h.config)) return false;
       populateSession(h.molecule, h.model, h.config); if (!setVal('sel-session', h.session)) return false;
@@ -557,18 +616,31 @@
 
     // ---------- init ----------
     function init(){
+      $('expand-all').onclick = function (){
+        [].forEach.call(document.querySelectorAll('#transcript details.call'), function (d){ d.open = true; });
+      };
+      $('collapse-all').onclick = function (){
+        [].forEach.call(document.querySelectorAll('#transcript details.call'), function (d){ d.open = false; });
+      };
       loadManifest().then(function (){
         if (!MANIFEST.length){
           $('transcript').innerHTML = '<div class="placeholder">No agent logs found in the index.</div>';
           return;
         }
-        populateMolecule();
-        $('sel-molecule').addEventListener('change', onMolecule);
+        var mols = molecules();
+        $('stat-sessions').textContent = MANIFEST.length;
+        $('stat-molecules').textContent = mols.length;
+        $('mol-count').textContent = mols.length;
+        renderMolList();
+        $('mol-filter').addEventListener('input', renderMolList);
         $('sel-model').addEventListener('change', onModel);
         $('sel-config').addEventListener('change', onConfig);
         $('sel-session').addEventListener('change', onSession);
         window.addEventListener('hashchange', function (){ restoreFromHash(); });
-        if (!restoreFromHash()) onMolecule();   // cascade + auto-load the first available run
+        if (!restoreFromHash()){
+          setMolecule(mols.indexOf(DEFAULT_MOLECULE) !== -1 ? DEFAULT_MOLECULE : mols[0]);
+          onMolecule();   // cascade + auto-load the first available run
+        }
       }).catch(function (e){
         $('transcript').innerHTML = '<div class="placeholder err">Could not load <code>logs_index.json</code> ('
           + escapeHtml(String(e.message)) + '). Run <code>python3 build_index.py</code> from the <code>agents_logs/</code> folder.</div>';
@@ -577,6 +649,5 @@
     document.addEventListener('DOMContentLoaded', init);
   })();
   </script>
-
 </body>
 </html>
