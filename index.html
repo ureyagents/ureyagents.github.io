@@ -1,274 +1,490 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ASTRA · Autonomous Multi-Agent Reconstruction of Prebiotic Reaction Networks</title>
-<meta name="description" content="ASTRA — an autonomous multi-agent AI system that reconstructs prebiotic chemical reaction networks, revealing organizational features of amino acid synthesis.">
-<link rel="icon" href="demo/imgs/Fav.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg0:#0A0E1A; --bg1:#0B1020; --panel:#121829; --panel2:#0E1422;
-    --border:#243049; --border2:#33415e;
-    --text:#E6ECF7; --muted:#8FA0BD; --dim:#5d6b86;
-    --astra:#7C8CF8; --gold:#FCD34D; --teal:#2DD4BF;
-  }
-  *{box-sizing:border-box}
-  html,body{height:100%}
-  body{
-    margin:0;
-    min-height:100vh;
-    display:flex; flex-direction:column;
-    font-family:'Source Sans 3','Helvetica Neue',sans-serif;
-    color:var(--text);
-    background:radial-gradient(1200px 700px at 50% 18%, #131a30 0%, var(--bg1) 45%, var(--bg0) 100%);
-    background-attachment:fixed;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Urey: A multi-agent AI system for reconstructing prebiotic reaction networks</title>
+  <meta name="description" content="Urey is a multi-agent AI system that reconstructs literature-grounded prebiotic reaction networks, applied to the twenty canonical amino acids.">
+  <meta name="author" content="Daniel Saeedi, Nihit Pokhrel, Leijia Gao, Charley Wen, Elizabeth Bruce, José C. Aponte, Amanda Stockton, Amirali Aghazadeh">
+  <link rel="canonical" href="https://ureyagents.github.io/">
 
-  /* ---------- animated sky (behind everything) ---------- */
-  .sky{position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none;}
-  .glow{position:absolute; border-radius:50%; filter:blur(24px);}
-  .glow-a{width:720px; height:720px; left:-180px; top:-200px;
-    background:radial-gradient(circle, rgba(124,140,248,.22), transparent 62%);
-    animation:drift 24s ease-in-out infinite;}
-  .glow-b{width:640px; height:640px; right:-180px; bottom:-220px;
-    background:radial-gradient(circle, rgba(45,212,191,.14), transparent 62%);
-    animation:drift 30s ease-in-out infinite reverse;}
-  .stars{position:absolute; top:0; left:0; width:2px; height:2px; border-radius:50%;
-    background:transparent; animation:twinkle 5.5s ease-in-out infinite;
-    box-shadow:
-      40px 60px rgba(224,231,255,.6), 130px 200px rgba(224,231,255,.55), 210px 90px rgba(224,231,255,.6),
-      300px 320px rgba(224,231,255,.5), 380px 150px rgba(224,231,255,.6), 470px 40px rgba(224,231,255,.55),
-      540px 260px rgba(224,231,255,.5), 620px 120px rgba(224,231,255,.6), 700px 350px rgba(224,231,255,.5),
-      790px 200px rgba(224,231,255,.55), 860px 70px rgba(224,231,255,.6), 950px 300px rgba(224,231,255,.5),
-      1030px 160px rgba(224,231,255,.55), 1120px 380px rgba(224,231,255,.5), 1200px 90px rgba(224,231,255,.6),
-      1290px 250px rgba(224,231,255,.5), 1370px 130px rgba(224,231,255,.55), 1450px 330px rgba(224,231,255,.5),
-      90px 400px rgba(224,231,255,.55), 260px 470px rgba(224,231,255,.5), 430px 520px rgba(224,231,255,.55),
-      600px 440px rgba(224,231,255,.5), 760px 500px rgba(224,231,255,.55), 930px 460px rgba(224,231,255,.5),
-      1100px 520px rgba(224,231,255,.55), 1270px 430px rgba(224,231,255,.5), 1420px 500px rgba(224,231,255,.55),
-      160px 640px rgba(224,231,255,.5), 350px 700px rgba(224,231,255,.55), 520px 660px rgba(224,231,255,.5),
-      690px 720px rgba(224,231,255,.55), 880px 680px rgba(224,231,255,.5), 1050px 730px rgba(224,231,255,.55),
-      1230px 660px rgba(224,231,255,.5), 1400px 710px rgba(224,231,255,.55), 70px 820px rgba(224,231,255,.5),
-      300px 860px rgba(224,231,255,.55), 560px 830px rgba(224,231,255,.5), 820px 880px rgba(224,231,255,.55),
-      1080px 840px rgba(224,231,255,.5), 1340px 870px rgba(224,231,255,.55);}
-  .stars2{animation:twinkle2 7.5s ease-in-out infinite; animation-delay:-2s;
-    box-shadow:
-      100px 120px 1px rgba(255,255,255,.9), 320px 250px 1px rgba(124,140,248,.9), 560px 100px 1px rgba(255,255,255,.9),
-      780px 300px 1px rgba(255,255,255,.85), 1010px 180px 1px rgba(124,140,248,.85), 1250px 320px 1px rgba(255,255,255,.9),
-      1440px 140px 1px rgba(255,255,255,.85), 200px 560px 1px rgba(255,255,255,.9), 480px 620px 1px rgba(124,140,248,.85),
-      740px 560px 1px rgba(255,255,255,.9), 1000px 640px 1px rgba(255,255,255,.85), 1300px 580px 1px rgba(45,212,191,.8),
-      150px 760px 1px rgba(255,255,255,.9), 460px 800px 1px rgba(255,255,255,.85), 720px 760px 1px rgba(124,140,248,.85),
-      1020px 820px 1px rgba(255,255,255,.9), 1320px 780px 1px rgba(255,255,255,.85), 620px 400px 1px rgba(255,255,255,.9),
-      900px 420px 1px rgba(45,212,191,.8), 1180px 460px 1px rgba(255,255,255,.9);}
-  @keyframes twinkle{0%,100%{opacity:.35}50%{opacity:.85}}
-  @keyframes twinkle2{0%,100%{opacity:.55}50%{opacity:1}}
-  @keyframes drift{0%{transform:translate(0,0)}50%{transform:translate(34px,-22px)}100%{transform:translate(0,0)}}
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ureyagents.github.io/">
+  <meta property="og:title" content="Urey: A multi-agent AI system for reconstructing prebiotic reaction networks">
+  <meta property="og:description" content="Applied to the twenty canonical amino acids, Urey reconstructed 40 reaction networks comprising 516 unique reactions and 320 unique pathways.">
+  <meta property="og:image" content="https://ureyagents.github.io/assets/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Urey: overall network quality rises from a single-prompt baseline to Urey with Deep Research literature reports.">
+  <meta name="twitter:card" content="summary_large_image">
 
-  /* ---------- top nav ---------- */
-  .nav{position:relative; z-index:5;
-    display:flex; align-items:center; justify-content:space-between; gap:20px;
-    padding:14px 34px; border-bottom:1px solid var(--border);
-    background:rgba(10,14,26,.55); backdrop-filter:blur(9px); -webkit-backdrop-filter:blur(9px);}
-  .brand{display:flex; align-items:center; text-decoration:none;}
-  .brand img{height:38px; width:auto; filter:drop-shadow(0 0 14px rgba(124,140,248,.45));}
-  .menu{display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
-  .menu a{color:var(--muted); text-decoration:none; font-weight:600; font-size:15px;
-    padding:8px 14px; border-radius:10px; transition:color .2s, background .2s;}
-  .menu a:hover{color:var(--text); background:rgba(124,140,248,.12);}
-  .menu a.cta{color:#0b1020; background:linear-gradient(180deg,#93a0ff,var(--astra));
-    box-shadow:0 4px 18px rgba(124,140,248,.4); margin-left:6px;}
-  .menu a.cta:hover{filter:brightness(1.06); color:#0b1020;}
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/logos/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/logos/favicon-192.png">
+  <link rel="apple-touch-icon" href="assets/images/logos/apple-touch-icon-180.png">
 
-  /* ---------- hero ---------- */
-  .hero{position:relative; z-index:3; flex:1; min-height:0;
-    display:grid; grid-template-columns:1.35fr 1fr; gap:46px;
-    align-items:center; padding:40px 48px;}
-
-  .video-col{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px;}
-  .video-wrap{position:relative; width:100%; max-width:940px; aspect-ratio:16/9;
-    border-radius:16px; overflow:hidden; border:1px solid var(--border2); background:#000;
-    box-shadow:0 34px 90px rgba(0,0,0,.6), 0 0 0 1px rgba(124,140,248,.10), 0 0 70px rgba(124,140,248,.14);}
-  .video-wrap iframe{position:absolute; inset:0; width:100%; height:100%; border:0;}
-  .video-cap{font-family:'JetBrains Mono',monospace; font-size:12.5px; letter-spacing:.4px; color:var(--dim);}
-  .video-cap b{color:var(--muted); font-weight:500;}
-
-  /* ---------- paper info ---------- */
-  .paper{display:flex; flex-direction:column; gap:16px; max-width:580px;}
-  .eyebrow{font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:2.4px;
-    text-transform:uppercase; color:var(--astra); margin:0;}
-  .title{margin:0; font-weight:700; letter-spacing:-.3px; line-height:1.14;
-    font-size:clamp(26px, 2.5vw, 41px);
-    background:linear-gradient(96deg,#ffffff 0%, #e2e8ff 42%, var(--astra) 100%);
-    -webkit-background-clip:text; background-clip:text; color:transparent;}
-  .lead{margin:0; font-size:16px; line-height:1.55; color:var(--muted);}
-  .authors{margin:4px 0 0; font-size:15.5px; line-height:1.75; color:var(--text);}
-  .authors sup{color:var(--astra); font-weight:600; font-size:.7em; padding-left:1px;}
-  .authors sup.corr{color:var(--gold);}
-  .affils{margin:0; font-size:12.8px; line-height:1.7; color:var(--dim);}
-  .affils .n{color:var(--astra); font-weight:600; font-family:'JetBrains Mono',monospace; font-size:.92em;}
-  .corresp{margin:0; font-size:13px; color:var(--muted);}
-  .corresp .corr{color:var(--gold); font-weight:700;}
-  .corresp a{color:var(--astra); text-decoration:none;}
-  .corresp a:hover{text-decoration:underline;}
-
-  .actions{display:flex; flex-wrap:wrap; gap:10px; margin-top:6px;}
-  .btn{display:inline-flex; align-items:center; gap:8px; text-decoration:none;
-    font-weight:600; font-size:14.5px; color:var(--text);
-    padding:10px 16px; border-radius:12px; border:1px solid var(--border2);
-    background:linear-gradient(180deg,#141b2e,#0e1322);
-    transition:border-color .2s, box-shadow .2s, transform .12s;}
-  .btn svg{width:16px; height:16px; opacity:.92;}
-  .btn:hover{border-color:var(--astra); box-shadow:0 0 16px rgba(124,140,248,.3); transform:translateY(-1px);}
-  .btn.primary{color:#0b1020; border-color:transparent;
-    background:linear-gradient(180deg,#93a0ff,var(--astra)); box-shadow:0 6px 20px rgba(124,140,248,.42);}
-  .btn.primary:hover{filter:brightness(1.06); box-shadow:0 8px 26px rgba(124,140,248,.5);}
-
-  /* ---------- footer ---------- */
-  .foot{position:relative; z-index:3;
-    display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap;
-    padding:14px 34px; border-top:1px solid var(--border);
-    background:rgba(10,14,26,.42); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);}
-  .collab{display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
-  .collab-label{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:1.4px;
-    text-transform:uppercase; color:var(--dim);}
-  .chip{display:inline-flex; align-items:center; gap:9px; padding:7px 14px;}
-  .chip img{height:24px; width:auto; display:block;}
-  .chip .ms-word{font-weight:600; font-size:13px; color:var(--text); white-space:nowrap;}
-  .copy{font-size:12px; color:var(--dim);}
-
-  /* ---------- responsive ---------- */
-  @media (max-width:900px){
-    html,body{height:auto}
-    .hero{grid-template-columns:1fr; gap:28px; padding:28px 20px; align-items:start;}
-    .paper{max-width:none}
-    .nav{padding:12px 18px; gap:12px}
-    .menu{gap:2px}
-    .menu a{padding:7px 10px; font-size:14px}
-    .menu a.cta{margin-left:4px}
-    .foot{padding:14px 18px; justify-content:center}
-  }
-  @media (max-width:560px){
-    .brand img{height:32px}
-    .menu a{font-size:13px; padding:6px 8px}
-    .title{font-size:25px}
-    .collab-label{display:none}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .stars,.stars2,.glow{animation:none !important}
-  }
-</style>
+  <link rel="preload" href="assets/fonts/Poppins/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Charter/charter_regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/stylesheets/fonts.css">
+  <link rel="stylesheet" href="assets/stylesheets/clarity.css">
+  <link rel="stylesheet" href="assets/stylesheets/urey.css">
+  <script src="assets/scripts/navbar.js"></script>
 </head>
-<body>
 
-  <div class="sky" aria-hidden="true">
-    <div class="glow glow-a"></div>
-    <div class="glow glow-b"></div>
-    <div class="stars"></div>
-    <div class="stars stars2"></div>
+<body>
+  <a class="skip-link" href="#main-result">Skip to the main result</a>
+  <!-- Icons: Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0) Copyright 2026 Fonticons, Inc. -->
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><defs><symbol id="i-arrow-right" viewBox="0 0 512 512"><path fill="currentColor" d="M502.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L402.7 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l370.7 0-105.4 105.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></symbol><symbol id="i-arrow-up-right-from-square" viewBox="0 0 512 512"><path fill="currentColor" d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32l82.7 0-201.4 201.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3 448 192c0 17.7 14.3 32 32 32s32-14.3 32-32l0-160c0-17.7-14.3-32-32-32L320 0zM80 96C35.8 96 0 131.8 0 176L0 432c0 44.2 35.8 80 80 80l256 0c44.2 0 80-35.8 80-80l0-80c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 80c0 8.8-7.2 16-16 16L80 448c-8.8 0-16-7.2-16-16l0-256c0-8.8 7.2-16 16-16l80 0c17.7 0 32-14.3 32-32s-14.3-32-32-32L80 96z"/></symbol><symbol id="i-diagram-project" viewBox="0 0 512 512"><path fill="currentColor" d="M0 80C0 53.5 21.5 32 48 32l96 0c26.5 0 48 21.5 48 48l0 16 128 0 0-16c0-26.5 21.5-48 48-48l96 0c26.5 0 48 21.5 48 48l0 96c0 26.5-21.5 48-48 48l-96 0c-26.5 0-48-21.5-48-48l0-16-128 0 0 16c0 7.3-1.7 14.3-4.6 20.5l68.6 91.5 80 0c26.5 0 48 21.5 48 48l0 96c0 26.5-21.5 48-48 48l-96 0c-26.5 0-48-21.5-48-48l0-96c0-7.3 1.7-14.3 4.6-20.5L128 224 48 224c-26.5 0-48-21.5-48-48L0 80z"/></symbol><symbol id="i-file-lines" viewBox="0 0 384 512"><path fill="currentColor" d="M64 48l112 0 0 88c0 39.8 32.2 72 72 72l88 0 0 240c0 8.8-7.2 16-16 16L64 464c-8.8 0-16-7.2-16-16L48 64c0-8.8 7.2-16 16-16zM224 67.9l92.1 92.1-68.1 0c-13.3 0-24-10.7-24-24l0-68.1zM64 0C28.7 0 0 28.7 0 64L0 448c0 35.3 28.7 64 64 64l256 0c35.3 0 64-28.7 64-64l0-261.5c0-17-6.7-33.3-18.7-45.3L242.7 18.7C230.7 6.7 214.5 0 197.5 0L64 0zm56 256c-13.3 0-24 10.7-24 24s10.7 24 24 24l144 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-144 0zm0 96c-13.3 0-24 10.7-24 24s10.7 24 24 24l144 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-144 0z"/></symbol><symbol id="i-flask" viewBox="0 0 448 512"><path fill="currentColor" d="M288 0L128 0C110.3 0 96 14.3 96 32s14.3 32 32 32L128 215.5 7.5 426.3C2.6 435 0 444.7 0 454.7 0 486.4 25.6 512 57.3 512l333.4 0c31.6 0 57.3-25.6 57.3-57.3 0-10-2.6-19.8-7.5-28.4L320 215.5 320 64c17.7 0 32-14.3 32-32S337.7 0 320 0L288 0zM192 215.5l0-151.5 64 0 0 151.5c0 11.1 2.9 22.1 8.4 31.8l41.6 72.7-164 0 41.6-72.7c5.5-9.7 8.4-20.6 8.4-31.8z"/></symbol><symbol id="i-github" viewBox="0 0 512 512"><path fill="currentColor" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"/></symbol><symbol id="i-play" viewBox="0 0 448 512"><path fill="currentColor" d="M91.2 36.9c-12.4-6.8-27.4-6.5-39.6 .7S32 57.9 32 72l0 368c0 14.1 7.5 27.2 19.6 34.4s27.2 7.5 39.6 .7l336-184c12.8-7 20.8-20.5 20.8-35.1s-8-28.1-20.8-35.1l-336-184z"/></symbol><symbol id="i-terminal" viewBox="0 0 512 512"><path fill="currentColor" d="M9.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L146.7 256 9.4 118.6zM224 384l256 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-256 0c-17.7 0-32-14.3-32-32s14.3-32 32-32z"/></symbol></defs></svg>
+
+  <!-- ============================== Title ============================== -->
+  <div class="container blog" id="first-content">
+    <div class="blog-title">
+      <div class="blog-intro">
+        <div>
+          <h1 class="title">Urey: A multi-agent AI system for reconstructing prebiotic reaction networks</h1>
+          <p class="author">
+            Daniel Saeedi<sup>1</sup>, Nihit Pokhrel<sup>2</sup>, Leijia Gao<sup>2</sup>, Charley Wen<sup>2</sup>,
+            Elizabeth Bruce<sup>2</sup>, José C. Aponte<sup>3</sup>, Amanda Stockton<sup>4</sup>, and Amirali Aghazadeh<sup>1,*</sup>
+          </p>
+          <p class="affil"><span><sup>1</sup>School of Electrical and Computer Engineering, Georgia Institute of Technology</span> <span><sup>2</sup>Microsoft Discovery</span> <span><sup>3</sup>Astrochemistry Laboratory, NASA Goddard Space Flight Center</span> <span><sup>4</sup>School of Chemistry and Biochemistry, Georgia Institute of Technology</span></p>
+          <p class="corr"><sup>*</sup>Corresponding author: <a href="mailto:amiralia@gatech.edu">amiralia@gatech.edu</a></p>
+          <p class="abstract">
+            Urey is a multi-agent AI system that reconstructs prebiotic reaction networks for biomolecular targets by integrating
+            autonomous literature synthesis, reaction network construction, and iterative evaluation.
+          </p>
+          <div class="info">
+            <div class="links">
+              <a href="https://doi.org/10.26434/chemrxiv.15005927/v1" class="button icon">Paper <svg class="ic"><use href="#i-file-lines"/></svg></a>
+              <a href="https://github.com/amirgroup-codes/astra" class="button icon">Code <svg class="ic"><use href="#i-github"/></svg></a>
+              <a href="pathway_explorer/" class="button icon">Pathway Explorer <svg class="ic"><use href="#i-diagram-project"/></svg></a>
+              <a href="demo/index.html" class="button icon">Demo <svg class="ic"><use href="#i-play"/></svg></a>
+              <a href="agents_logs/" class="button icon">Agent Logs <svg class="ic"><use href="#i-terminal"/></svg></a>
+              <a href="experimental_protocols/" class="button icon">Lab Protocols <svg class="ic"><use href="#i-flask"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="blog-cover">
+        <figure class="cover-card">
+          <img class="foreground" src="assets/images/figures/hero-network-1200.webp"
+               srcset="assets/images/figures/hero-network-1200.webp 1200w, assets/images/figures/hero-network.webp 2089w"
+               sizes="(min-width: 1024px) 34vw, (min-width: 769px) 44vw, 90vw" width="1200" height="805"
+               alt="Reaction network for L-alanine reconstructed by Urey: feedstocks such as methane, ammonia, water and hydrogen lead through hydrogen cyanide, formaldehyde, acetaldehyde and alaninonitrile to L- and D-alanine.">
+          <figcaption>An L-alanine reaction network reconstructed by Urey (Figure 1b)</figcaption>
+        </figure>
+      </div>
+    </div>
   </div>
 
-  <!-- ===== Top navigation ===== -->
-  <header class="nav">
-    <a class="brand" href="#" aria-label="ASTRA home">
-      <img src="demo/imgs/astra_logo.png" alt="ASTRA">
-    </a>
-    <nav class="menu">
-      <a href="https://chemrxiv.org/doi/abs/10.26434/chemrxiv.15005927/v1">Paper</a>
-      <a href="https://github.com/amirgroup-codes/astra">Code</a>
-      <a href="pathway_explorer/">Pathway Explorer</a>
-      <a href="agents_logs/">Agents Logs</a>
-      <a href="experimental_protocols/">Lab Protocols</a>
-      <a class="cta" href="demo/index.html">Demo</a>
-    </nav>
-  </header>
-
-  <!-- ===== Hero: video (left) + paper info (right) ===== -->
-  <main class="hero">
-
-    <section class="video-col">
-      <div class="video-wrap">
-        <iframe
-          src="https://www.youtube.com/embed/CfhI427_4Lk"
-          title="ASTRA — overview"
-          loading="lazy"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen></iframe>
+  <!-- ============================== Main result ============================== -->
+  <div class="container blog main first" id="main-result">
+    <h1>Main result</h1>
+    <p class="lead">Urey improves overall network quality over single-prompt baselines, with further gains from more capable backbone models.</p>
+  </div>
+  <div class="container blog extra-large stats-wrap">
+    <div class="stats">
+      <div class="stat">
+        <span class="num">2.50 <svg class="ic" aria-label="to" role="img"><use href="#i-arrow-right"/></svg> 3.04</span>
+        <span class="lbl">Network quality (0–5), single prompt to Urey with literature reports</span>
       </div>
-      <p class="video-cap">▶ <b>Watch the overview</b> — the ASTRA multi-agent synthesis pipeline</p>
-    </section>
-
-    <section class="paper">
-      <p class="eyebrow">Autonomous Multi-Agent AI · Origins of Life</p>
-
-      <h1 class="title">Autonomous Multi-Agent Reconstruction of Prebiotic Reaction Networks Reveals Organizational Features of Amino Acid Synthesis</h1>
-
-      <p class="lead">ASTRA is an autonomous multi-agent system that reconstructs prebiotic chemical reaction networks — uncovering the organizational principles behind how amino acids are synthesized.</p>
-
-      <p class="authors">
-        Daniel Saeedi<sup>1</sup>,
-        Nihit Pokhrel<sup>2</sup>,
-        Leijia Gao<sup>2</sup>,
-        Charley Wen<sup>2</sup>,
-        Elizabeth Bruce<sup>2</sup>,
-        José C. Aponte<sup>3</sup>,
-        Amanda Stockton<sup>4</sup>,
-        Amirali Aghazadeh<sup>1</sup><sup class="corr">&#42;</sup>
-      </p>
-
-      <p class="affils">
-        <span class="n">1</span>&nbsp;School of Electrical &amp; Computer Engineering, Georgia Institute of Technology&nbsp;&nbsp;·&nbsp;&nbsp;
-        <span class="n">2</span>&nbsp;Microsoft Discovery&nbsp;&nbsp;·&nbsp;&nbsp;
-        <span class="n">3</span>&nbsp;Astrochemistry Laboratory, NASA Goddard Space Flight Center&nbsp;&nbsp;·&nbsp;&nbsp;
-        <span class="n">4</span>&nbsp;School of Chemistry &amp; Biochemistry, Georgia Institute of Technology
-      </p>
-
-      <p class="corresp"><span class="corr">&#42;</span> Corresponding author — <a href="mailto:amiralia@gatech.edu">amiralia@gatech.edu</a></p>
-
-      <div class="actions">
-        <a class="btn" href="https://chemrxiv.org/doi/abs/10.26434/chemrxiv.15005927/v1">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
-          Paper
-        </a>
-        <a class="btn" href="https://github.com/amirgroup-codes/astra">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-          Code
-        </a>
-        <a class="btn" href="pathway_explorer/">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="7" r="2.2"/><circle cx="10" cy="18" r="2.2"/><line x1="7.9" y1="6.9" x2="16.1" y2="6.6"/><line x1="6.9" y1="7.9" x2="9.1" y2="16"/><line x1="11.4" y1="16.4" x2="16.3" y2="8.6"/></svg>
-          Pathway Explorer
-        </a>
-        <a class="btn" href="agents_logs/">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><polyline points="7 9 10 12 7 15"/><line x1="12.5" y1="15" x2="16" y2="15"/></svg>
-          Agents Logs
-        </a>
-        <a class="btn" href="experimental_protocols/">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><line x1="7" y1="15" x2="17" y2="15"/></svg>
-          Lab Protocols
-        </a>
-        <a class="btn primary" href="demo/index.html">
-          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="7 5 19 12 7 19"/></svg>
-          Live Demo
-        </a>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ===== Footer: institution logos ===== -->
-  <footer class="foot">
-    <div class="collab">
-      <span class="collab-label">In collaboration with</span>
-      <span class="chip"><img src="demo/imgs/GT_logo.png" alt="Georgia Institute of Technology"></span>
-      <span class="chip"><img src="demo/imgs/MS_logo.png" alt="Microsoft"><span class="ms-word">Microsoft Discovery</span></span>
-      <span class="chip"><img src="demo/imgs/NASA_Wormball_logo.svg" alt="NASA" style="height: 50px"></span>
+      <div class="stat"><span class="num">40</span><span class="lbl">Reaction networks, 20 amino acids</span></div>
+      <div class="stat"><span class="num">516</span><span class="lbl">Unique reactions</span></div>
+      <div class="stat"><span class="num">320</span><span class="lbl">Unique pathways</span></div>
+      <div class="stat"><span class="num">93%</span><span class="lbl">Not found in ChemOrigins (346 of 370 SMILES-valid reactions)</span></div>
     </div>
-    <span class="copy">© 2025 ASTRA · Georgia Tech · Microsoft Discovery · NASA</span>
+  </div>
+  <div class="container blog main">
+    <p class="fine">ChemOrigins is a community-curated database of experimentally supported prebiotic reactions. Absence from it indicates additional coverage of reported chemistry, not chemical novelty.</p>
+  </div>
+
+  <div class="container blog extra-large gray">
+    <div class="chart-card">
+      <figure class="chart dotplot" aria-labelledby="dp-title">
+        <div class="chart-head">
+          <p class="chart-title" id="dp-title">Overall network quality <span class="chart-unit">(0–5)</span></p>
+          <p class="chart-sub">Mean of six criteria over the eight benchmark amino acids</p>
+        </div>
+        <div class="legend" aria-hidden="true"><span class="key"><span class="sw" style="--c:var(--s1)"></span>Single-prompt baseline</span><span class="key"><span class="sw" style="--c:var(--s2)"></span>No Report (iterative critique only)</span><span class="key"><span class="sw" style="--c:var(--s3)"></span>Report supplied (Urey with Deep Research reports)</span></div>
+        <div class="dp">
+          <p class="sr-only">Dot plot of overall network quality on a 0 to 5 scale. Single-prompt, No Report and Report supplied: GPT-4.1 1.92, 2.19, 2.49; GPT-5.4 2.57, 3.05, 3.28; GPT-6 3.01, 3.19, 3.35; mean of the three models 2.50, 2.81, 3.04.</p>
+          <div class="dp-body">
+            <div class="dp-grid" aria-hidden="true"><i style="--v:1.0" class="wide-only"></i><i style="--v:1.5" class="minor"></i><i style="--v:2.0"></i><i style="--v:2.5" class="minor"></i><i style="--v:3.0"></i><i style="--v:3.5" class="minor"></i><i style="--v:4.0" class="wide-only"></i></div>
+            <div class="dp-row"><div class="dp-name">GPT-4.1</div><div class="dp-track"><span class="dp-range" style="--a:1.921286;--b:2.491711"></span><span class="dp-dot" tabindex="0" role="img" style="--v:1.921286;--c:var(--s1)" aria-label="GPT-4.1, Single-prompt: 1.92" data-tip="{&quot;t&quot;: &quot;GPT-4.1 · Single-prompt&quot;, &quot;rows&quot;: [{&quot;c&quot;: &quot;s1&quot;, &quot;v&quot;: &quot;1.92&quot;, &quot;l&quot;: &quot;Overall network quality (0–5)&quot;}]}"></span><span class="dp-dot" tabindex="0" role="img" style="--v:2.193977;--c:var(--s2)" aria-label="GPT-4.1, No Report: 2.19" data-tip="{&quot;t&quot;: &quot;GPT-4.1 · No Report&quot;, &quot;rows&quot;: [{&quot;c&quot;: &quot;s2&quot;, &quot;v&quot;: &quot;2.19&quot;, &quot;l&quot;: &quot;Overall network quality (0–5)&quot;}]}"></span><span class="dp-dot" tabindex="0" role="img" style="--v:2.491711;--c:var(--s3)" aria-label="GPT-4.1, Report supplied: 2.49" data-tip="{&quot;t&quot;: &quot;GPT-4.1 · Report supplied&quot;, &quot;rows&quot;: [{&quot;c&quot;: &quot;s3&quot;, &quot;v&quot;: &quot;2.49&quot;, &quot;l&quot;: &quot;Overall network quality (0–5)&quot;}]}"></span><span class="dp-val end" style="--v:2.491711">2.49</span></div><div></div></div><div class="dp-row"><div class="dp-name">GPT-5.4</div><div class="dp-track"><span class="dp-range" style="--a:2.567711;--b:3.278165"></span><span class="dp-dot" tabindex="0" role="img" style="--v:2.567711;--c:var(--s1)" aria-label="GPT-5.4, Single-prompt: 2.57" data-tip="{&quot;t&quot;: &quot;GPT-5.4 · Single-prompt&quot;, &quot;rows&quot;: [{&quot;c&quot;: &quot;s1&quot;, &quot;v&quot;: &quot;2.57&quot;, &quot;l&quot;: &quot;Overall network quality (0–5)&quot;}]}"></span><span class="dp-dot" tabindex="0" role="img" style="--v:3.047639;--c:var(--s2)" aria-label="GPT-5.4, No Report: 3.05" data-tip="{&quot;t&quot;: &quot;GPT-5.4 · No Report&quot;, &quot;rows&quot;: [{&quot;c&quot;: &quot;s2&quot;, &quot;v&quot;: &quot;3.05&quot;, &quot;l&quot;: &quot;Overall network quality (0–5)&quot;}]}"></span><span class="dp-dot" tabindex="0" role="img" style="--v:3.278165;--c:var(--s3)" aria-label="GPT-5.4, Report supplied: 3.28" data-tip="{&quot;t&quot;: &quot;GPT-5.4 · Report supplied&quot;, &quot;rows&quot;: [{&quot;c&quot;: &quot;s3&quot;, &quot;v&quot;: &quot;3.28&quot;, &quot;l&quot;: &quot;Overall network quality (0–5)&quot;}]}"></span><span class="dp-val end" style="--v:3.278165">3.28</span></div><div></div></div><div class="dp-row"><div class="dp-name">GPT-6</div><div class="dp-track"><span class="dp-range" style="--a:3.012034;--b:3.349915"></span><span class="dp-dot" tabindex="0" role="img" style="--v:3.012034;--c:var(--s1)" aria-label="GPT-6, Single-prompt: 3.01" data-tip="{&quot;t&quot;: &quot;GPT-6 · Single-prompt&quot;, &quot;rows&quot;: [{&quot;c&quot;: &quot;s1&quot;, &quot;v&quot;: &quot;3.01&quot;, &quot;l&quot;: &quot;Overall network quality (0–5)&quot;}]}"></span><span class="dp-dot" tabindex="0" role="img" style="--v:3.192023;--c:var(--s2)" aria-label="GPT-6, No Report: 3.19" data-tip="{&quot;t&quot;: &quot;GPT-6 · No Report&quot;, &quot;rows&quot;: [{&quot;c&quot;: &quot;s2&quot;, &quot;v&quot;: &quot;3.19&quot;, &quot;l&quot;: &quot;Overall network quality (0–5)&quot;}]}"></span><span class="dp-dot" tabindex="0" role="img" style="--v:3.349915;--c:var(--s3)" aria-label="GPT-6, Report supplied: 3.35" data-tip="{&quot;t&quot;: &quot;GPT-6 · Report supplied&quot;, &quot;rows&quot;: [{&quot;c&quot;: &quot;s3&quot;, &quot;v&quot;: &quot;3.35&quot;, &quot;l&quot;: &quot;Overall network quality (0–5)&quot;}]}"></span><span class="dp-val end" style="--v:3.349915">3.35</span></div><div></div></div><div class="dp-row mean"><div class="dp-name"><span class="long">Mean of the three models</span><span class="short">Mean</span></div><div class="dp-track"><span class="dp-range" style="--a:2.500344;--b:3.039930"></span><span class="dp-dot" tabindex="0" role="img" style="--v:2.500344;--c:var(--s1)" aria-label="Mean of the three models, Single-prompt: 2.50" data-tip="{&quot;t&quot;: &quot;Mean of the three models · Single-prompt&quot;, &quot;rows&quot;: [{&quot;c&quot;: &quot;s1&quot;, &quot;v&quot;: &quot;2.50&quot;, &quot;l&quot;: &quot;Overall network quality (0–5)&quot;}]}"></span><span class="dp-dot" tabindex="0" role="img" style="--v:2.811213;--c:var(--s2)" aria-label="Mean of the three models, No Report: 2.81" data-tip="{&quot;t&quot;: &quot;Mean of the three models · No Report&quot;, &quot;rows&quot;: [{&quot;c&quot;: &quot;s2&quot;, &quot;v&quot;: &quot;2.81&quot;, &quot;l&quot;: &quot;Overall network quality (0–5)&quot;}]}"></span><span class="dp-dot" tabindex="0" role="img" style="--v:3.039930;--c:var(--s3)" aria-label="Mean of the three models, Report supplied: 3.04" data-tip="{&quot;t&quot;: &quot;Mean of the three models · Report supplied&quot;, &quot;rows&quot;: [{&quot;c&quot;: &quot;s3&quot;, &quot;v&quot;: &quot;3.04&quot;, &quot;l&quot;: &quot;Overall network quality (0–5)&quot;}]}"></span><span class="dp-val end" style="--v:3.039930">3.04</span><span class="dp-val above" style="--v:2.500344">2.50</span><span class="dp-val above" style="--v:2.811213">2.81</span></div><div></div></div>
+          </div>
+          <div class="dp-axis" aria-hidden="true"><div></div><div class="dp-ticks"><span style="--v:1.0" class="wide-only">1</span><span style="--v:1.5" class="minor">1.5</span><span style="--v:2.0">2</span><span style="--v:2.5" class="minor">2.5</span><span style="--v:3.0">3</span><span style="--v:3.5" class="minor">3.5</span><span style="--v:4.0" class="wide-only">4</span></div><div></div></div>
+          <p class="dp-axis-title" aria-hidden="true">Overall network quality <span class="wide-only">(axis shows 1–4 of the 0–5 scale)</span><span class="narrow-only">(axis shows 1.5–3.5 of 0–5)</span></p>
+        </div>
+      </figure>
+      <figure class="chart radars" aria-labelledby="rd-title">
+        <div class="chart-head">
+          <p class="chart-title" id="rd-title">Six criteria by backbone model</p>
+          <p class="chart-sub">0–5 scale; the three 0–1 measures are multiplied by five</p>
+        </div>
+        <div class="legend" aria-hidden="true"><span class="key"><span class="sw" style="--c:var(--s1)"></span>Single-prompt baseline</span><span class="key"><span class="sw" style="--c:var(--s2)"></span>No Report (iterative critique only)</span><span class="key"><span class="sw" style="--c:var(--s3)"></span>Report supplied (Urey with Deep Research reports)</span></div>
+        <div class="radar-grid"><div class="radar-panel"><p class="radar-name">GPT-4.1</p><svg class="radar" viewBox="0 0 440 322" role="img" aria-labelledby="rd-GPT-4.1-t rd-GPT-4.1-d" preserveAspectRatio="xMidYMid meet"><title id="rd-GPT-4.1-t">GPT-4.1: scores on six criteria for the three configurations</title><desc id="rd-GPT-4.1-d">Single-prompt: Reaction validity 1.94, Early-Earth condition realism 2.15, Reaction novelty 0.90, ChemOrigins recall 1.19, ChemOrigins novelty 3.37, Atom and charge balance 1.98; No Report: Reaction validity 1.71, Early-Earth condition realism 2.59, Reaction novelty 1.35, ChemOrigins recall 1.73, ChemOrigins novelty 3.82, Atom and charge balance 1.97; Report supplied: Reaction validity 2.70, Early-Earth condition realism 2.91, Reaction novelty 1.74, ChemOrigins recall 2.18, ChemOrigins novelty 3.39, Atom and charge balance 2.02. Values on a 0 to 5 scale; the three 0 to 1 measures are multiplied by five.</desc><g class="rd-grid"><circle cx="220.0" cy="158.0" r="20.00"/><circle cx="220.0" cy="158.0" r="40.00"/><circle cx="220.0" cy="158.0" r="60.00"/><circle cx="220.0" cy="158.0" r="80.00"/><circle cx="220.0" cy="158.0" r="100.00"/><line x1="220.0" y1="158.0" x2="220.00" y2="58.00"/><line x1="220.0" y1="158.0" x2="306.60" y2="108.00"/><line x1="220.0" y1="158.0" x2="306.60" y2="208.00"/><line x1="220.0" y1="158.0" x2="220.00" y2="258.00"/><line x1="220.0" y1="158.0" x2="133.40" y2="208.00"/><line x1="220.0" y1="158.0" x2="133.40" y2="108.00"/></g><g class="rd-ticks"><text x="224.0" y="136.0">1</text><text x="224.0" y="116.0">2</text><text x="224.0" y="96.0">3</text><text x="224.0" y="76.0">4</text><text x="224.0" y="56.0">5</text></g><g class="rd-series" style="--c:var(--s1)"><polygon points="220.00,119.18 257.29,136.47 235.58,166.99 220.00,181.78 161.69,191.66 185.72,138.21"/><circle cx="220.00" cy="119.18" r="3.6"/><circle cx="257.29" cy="136.47" r="3.6"/><circle cx="235.58" cy="166.99" r="3.6"/><circle cx="220.00" cy="181.78" r="3.6"/><circle cx="161.69" cy="191.66" r="3.6"/><circle cx="185.72" cy="138.21" r="3.6"/></g><g class="rd-series" style="--c:var(--s2)"><polygon points="220.00,123.84 264.87,132.10 243.42,171.52 220.00,192.50 153.86,196.18 185.89,138.30"/><circle cx="220.00" cy="123.84" r="3.6"/><circle cx="264.87" cy="132.10" r="3.6"/><circle cx="243.42" cy="171.52" r="3.6"/><circle cx="220.00" cy="192.50" r="3.6"/><circle cx="153.86" cy="196.18" r="3.6"/><circle cx="185.89" cy="138.30" r="3.6"/></g><g class="rd-series" style="--c:var(--s3)"><polygon points="220.00,104.04 270.47,128.86 250.22,175.45 220.00,201.65 161.22,191.94 185.07,137.83"/><circle cx="220.00" cy="104.04" r="3.6"/><circle cx="270.47" cy="128.86" r="3.6"/><circle cx="250.22" cy="175.45" r="3.6"/><circle cx="220.00" cy="201.65" r="3.6"/><circle cx="161.22" cy="191.94" r="3.6"/><circle cx="185.07" cy="137.83" r="3.6"/></g><g class="rd-labels"><text class="rd-label" text-anchor="middle"><tspan x="220.0" y="43.0">Reaction validity</tspan></text><text class="rd-label" text-anchor="start"><tspan x="321.9" y="91.1">Early-Earth</tspan><tspan x="321.9" y="106.6">condition</tspan><tspan x="321.9" y="122.1">realism</tspan></text><text class="rd-label" text-anchor="start"><tspan x="321.9" y="211.8">Reaction</tspan><tspan x="321.9" y="227.3">novelty</tspan></text><text class="rd-label" text-anchor="middle"><tspan x="220.0" y="284.1">ChemOrigins</tspan><tspan x="220.0" y="299.6">recall (×5)</tspan></text><text class="rd-label" text-anchor="end"><tspan x="118.1" y="211.8">ChemOrigins</tspan><tspan x="118.1" y="227.3">novelty (×5)</tspan></text><text class="rd-label" text-anchor="end"><tspan x="118.1" y="91.1">Atom and</tspan><tspan x="118.1" y="106.6">charge</tspan><tspan x="118.1" y="122.1">balance (×5)</tspan></text></g><g class="rd-hits"><g class="rd-hit" tabindex="0" role="img" aria-label="GPT-4.1, Reaction validity: Report supplied 2.70; No Report 1.71; Single-prompt 1.94" data-tip="{&quot;t&quot;: &quot;GPT-4.1 · Reaction validity&quot;, &quot;rows&quot;: [{&quot;c&quot;: &quot;s3&quot;, &quot;v&quot;: &quot;2.70&quot;, &quot;l&quot;: &quot;Report supplied&quot;}, {&quot;c&quot;: &quot;s2&quot;, &quot;v&quot;: &quot;1.71&quot;, &quot;l&quot;: &quot;No Report&quot;}, {&quot;c&quot;: &quot;s1&quot;, &quot;v&quot;: &quot;1.94&quot;, &quot;l&quot;: &quot;Single-prompt&quot;}]}"><path class="hit" d="M220.0,158.0 L153.0,42.0 A134.0,134.0 0 0 1 287.0,42.0 Z"/><line class="hl" x1="220.0" y1="158.0" x2="220.00" y2="58.00"/></g><g class="rd-hit" tabindex="0" role="img" aria-label="GPT-4.1, Early-Earth condition realism: Report supplied 2.91; No Report 2.59; Single-prompt 2.15" data-tip="{&quot;t&quot;: &quot;GPT-4.1 · Early-Earth condition realism&quot;, &quot;rows&quot;: [{&quot;c&quot;: &quot;s3&quot;, &quot;v&quot;: &quot;2.91&quot;, &quot;l&quot;: &quot;Report supplied&quot;}, {&quot;c&quot;: &quot;s2&quot;, &quot;v&quot;: &quot;2.59&quot;, &quot;l&quot;: &quot;No Report&quot;}, {&quot;c&quot;: &quot;s1&quot;, &quot;v&quot;: &quot;2.15&quot;, &quot;l&quot;: &quot;Single-prompt&quot;}]}"><path class="hit" d="M220.0,158.0 L287.0,42.0 A134.0,134.0 0 0 1 354.0,158.0 Z"/><line class="hl" x1="220.0" y1="158.0" x2="306.60" y2="108.00"/></g><g class="rd-hit" tabindex="0" role="img" aria-label="GPT-4.1, Reaction novelty: Report supplied 1.74; No Report 1.35; Single-prompt 0.90" data-tip="{&quot;t&quot;: &quot;GPT-4.1 · Reaction novelty&quot;, &quot;rows&quot;: [{&quot;c&quot;: &quot;s3&quot;, &quot;v&quot;: &quot;1.74&quot;, &quot;l&quot;: &quot;Report supplied&quot;}, {&quot;c&quot;: &quot;s2&quot;, &quot;v&quot;: &quot;1.35&quot;, &quot;l&quot;: &quot;No Report&quot;}, {&quot;c&quot;: &quot;s1&quot;, &quot;v&quot;: &quot;0.90&quot;, &quot;l&quot;: &quot;Single-prompt&quot;}]}"><path class="hit" d="M220.0,158.0 L354.0,158.0 A134.0,134.0 0 0 1 287.0,274.0 Z"/><line class="hl" x1="220.0" y1="158.0" x2="306.60" y2="208.00"/></g><g class="rd-hit" tabindex="0" role="img" aria-label="GPT-4.1, ChemOrigins recall: Report supplied 0.44 (×5 = 2.18); No Report 0.35 (×5 = 1.73); Single-prompt 0.24 (×5 = 1.19)" data-tip="{&quot;t&quot;: &quot;GPT-4.1 · ChemOrigins recall&quot;, &quot;rows&quot;: [{&quot;c&quot;: &quot;s3&quot;, &quot;v&quot;: &quot;0.44 (×5 = 2.18)&quot;, &quot;l&quot;: &quot;Report supplied&quot;}, {&quot;c&quot;: &quot;s2&quot;, &quot;v&quot;: &quot;0.35 (×5 = 1.73)&quot;, &quot;l&quot;: &quot;No Report&quot;}, {&quot;c&quot;: &quot;s1&quot;, &quot;v&quot;: &quot;0.24 (×5 = 1.19)&quot;, &quot;l&quot;: &quot;Single-prompt&quot;}]}"><path class="hit" d="M220.0,158.0 L287.0,274.0 A134.0,134.0 0 0 1 153.0,274.0 Z"/><line class="hl" x1="220.0" y1="158.0" x2="220.00" y2="258.00"/></g><g class="rd-hit" tabindex="0" role="img" aria-label="GPT-4.1, ChemOrigins novelty: Report supplied 0.68 (×5 = 3.39); No Report 0.76 (×5 = 3.82); Single-prompt 0.67 (×5 = 3.37)" data-tip="{&quot;t&quot;: &quot;GPT-4.1 · ChemOrigins novelty&quot;, &quot;rows&quot;: [{&quot;c&quot;: &quot;s3&quot;, &quot;v&quot;: &quot;0.68 (×5 = 3.39)&quot;, &quot;l&quot;: &quot;Report supplied&quot;}, {&quot;c&quot;: &quot;s2&quot;, &quot;v&quot;: &quot;0.76 (×5 = 3.82)&quot;, &quot;l&quot;: &quot;No Report&quot;}, {&quot;c&quot;: &quot;s1&quot;, &quot;v&quot;: &quot;0.67 (×5 = 3.37)&quot;, &quot;l&quot;: &quot;Single-prompt&quot;}]}"><path class="hit" d="M220.0,158.0 L153.0,274.0 A134.0,134.0 0 0 1 86.0,158.0 Z"/><line class="hl" x1="220.0" y1="158.0" x2="133.40" y2="208.00"/></g><g class="rd-hit" tabindex="0" role="img" aria-label="GPT-4.1, Atom and charge balance: Report supplied 0.40 (×5 = 2.02); No Report 0.39 (×5 = 1.97); Single-prompt 0.40 (×5 = 1.98)" data-tip="{&quot;t&quot;: &quot;GPT-4.1 · Atom and charge balance&quot;, &quot;rows&quot;: [{&quot;c&quot;: &quot;s3&quot;, &quot;v&quot;: &quot;0.40 (×5 = 2.02)&quot;, &quot;l&quot;: &quot;Report supplied&quot;}, {&quot;c&quot;: &quot;s2&quot;, &quot;v&quot;: &quot;0.39 (×5 = 1.97)&quot;, &quot;l&quot;: &quot;No Report&quot;}, {&quot;c&quot;: &quot;s1&quot;, &quot;v&quot;: &quot;0.40 (×5 = 1.98)&quot;, &quot;l&quot;: &quot;Single-prompt&quot;}]}"><path class="hit" d="M220.0,158.0 L86.0,158.0 A134.0,134.0 0 0 1 153.0,42.0 Z"/><line class="hl" x1="220.0" y1="158.0" x2="133.40" y2="108.00"/></g></g></svg></div><div class="radar-panel"><p class="radar-name">GPT-5.4</p><svg class="radar" viewBox="0 0 440 322" role="img" aria-labelledby="rd-GPT-5.4-t rd-GPT-5.4-d" preserveAspectRatio="xMidYMid meet"><title id="rd-GPT-5.4-t">GPT-5.4: scores on six criteria for the three configurations</title><desc id="rd-GPT-5.4-d">Single-prompt: Reaction validity 2.79, Early-Earth condition realism 2.64, Reaction novelty 1.50, ChemOrigins recall 1.45, ChemOrigins novelty 3.61, Atom and charge balance 3.42; No Report: Reaction validity 3.41, Early-Earth condition realism 3.04, Reaction novelty 1.70, ChemOrigins recall 1.66, ChemOrigins novelty 3.61, Atom and charge balance 4.86; Report supplied: Reaction validity 3.77, Early-Earth condition realism 3.35, Reaction novelty 2.14, ChemOrigins recall 2.32, ChemOrigins novelty 3.11, Atom and charge balance 4.97. Values on a 0 to 5 scale; the three 0 to 1 measures are multiplied by five.</desc><g class="rd-grid"><circle cx="220.0" cy="158.0" r="20.00"/><circle cx="220.0" cy="158.0" r="40.00"/><circle cx="220.0" cy="158.0" r="60.00"/><circle cx="220.0" cy="158.0" r="80.00"/><circle cx="220.0" cy="158.0" r="100.00"/><line x1="220.0" y1="158.0" x2="220.00" y2="58.00"/><line x1="220.0" y1="158.0" x2="306.60" y2="108.00"/><line x1="220.0" y1="158.0" x2="306.60" y2="208.00"/><line x1="220.0" y1="158.0" x2="220.00" y2="258.00"/><line x1="220.0" y1="158.0" x2="133.40" y2="208.00"/><line x1="220.0" y1="158.0" x2="133.40" y2="108.00"/></g><g class="rd-ticks"><text x="224.0" y="136.0">1</text><text x="224.0" y="116.0">2</text><text x="224.0" y="96.0">3</text><text x="224.0" y="76.0">4</text><text x="224.0" y="56.0">5</text></g><g class="rd-series" style="--c:var(--s1)"><polygon points="220.00,102.19 265.65,131.64 246.00,173.01 220.00,187.06 157.54,194.06 160.77,123.80"/><circle cx="220.00" cy="102.19" r="3.6"/><circle cx="265.65" cy="131.64" r="3.6"/><circle cx="246.00" cy="173.01" r="3.6"/><circle cx="220.00" cy="187.06" r="3.6"/><circle cx="157.54" cy="194.06" r="3.6"/><circle cx="160.77" cy="123.80" r="3.6"/></g><g class="rd-series" style="--c:var(--s2)"><polygon points="220.00,89.72 272.60,127.63 249.52,175.04 220.00,191.24 157.52,194.07 135.80,109.39"/><circle cx="220.00" cy="89.72" r="3.6"/><circle cx="272.60" cy="127.63" r="3.6"/><circle cx="249.52" cy="175.04" r="3.6"/><circle cx="220.00" cy="191.24" r="3.6"/><circle cx="157.52" cy="194.07" r="3.6"/><circle cx="135.80" cy="109.39" r="3.6"/></g><g class="rd-series" style="--c:var(--s3)"><polygon points="220.00,82.50 278.00,124.51 257.12,179.43 220.00,204.42 166.18,189.07 133.85,108.26"/><circle cx="220.00" cy="82.50" r="3.6"/><circle cx="278.00" cy="124.51" r="3.6"/><circle cx="257.12" cy="179.43" r="3.6"/><circle cx="220.00" cy="204.42" r="3.6"/><circle cx="166.18" cy="189.07" r="3.6"/><circle cx="133.85" cy="108.26" r="3.6"/></g><g class="rd-labels"><text class="rd-label" text-anchor="middle"><tspan x="220.0" y="43.0">Reaction validity</tspan></text><text class="rd-label" text-anchor="start"><tspan x="321.9" y="91.1">Early-Earth</tspan><tspan x="321.9" y="106.6">condition</tspan><tspan x="321.9" y="122.1">realism</tspan></text><text class="rd-label" text-anchor="start"><tspan x="321.9" y="211.8">Reaction</tspan><tspan x="321.9" y="227.3">novelty</tspan></text><text class="rd-label" text-anchor="middle"><tspan x="220.0" y="284.1">ChemOrigins</tspan><tspan x="220.0" y="299.6">recall (×5)</tspan></text><text class="rd-label" text-anchor="end"><tspan x="118.1" y="211.8">ChemOrigins</tspan><tspan x="118.1" y="227.3">novelty (×5)</tspan></text><text class="rd-label" text-anchor="end"><tspan x="118.1" y="91.1">Atom and</tspan><tspan x="118.1" y="106.6">charge</tspan><tspan x="118.1" y="122.1">balance (×5)</tspan></text></g><g class="rd-hits"><g class="rd-hit" tabindex="0" role="img" aria-label="GPT-5.4, Reaction validity: Report supplied 3.77; No Report 3.41; Single-prompt 2.79" data-tip="{&quot;t&quot;: &quot;GPT-5.4 · Reaction validity&quot;, &quot;rows&quot;: [{&quot;c&quot;: &quot;s3&quot;, &quot;v&quot;: &quot;3.77&quot;, &quot;l&quot;: &quot;Report supplied&quot;}, {&quot;c&quot;: &quot;s2&quot;, &quot;v&quot;: &quot;3.41&quot;, &quot;l&quot;: &quot;No Report&quot;}, {&quot;c&quot;: &quot;s1&quot;, &quot;v&quot;: &quot;2.79&quot;, &quot;l&quot;: &quot;Single-prompt&quot;}]}"><path class="hit" d="M220.0,158.0 L153.0,42.0 A134.0,134.0 0 0 1 287.0,42.0 Z"/><line class="hl" x1="220.0" y1="158.0" x2="220.00" y2="58.00"/></g><g class="rd-hit" tabindex="0" role="img" aria-label="GPT-5.4, Early-Earth condition realism: Report supplied 3.35; No Report 3.04; Single-prompt 2.64" data-tip="{&quot;t&quot;: &quot;GPT-5.4 · Early-Earth condition realism&quot;, &quot;rows&quot;: [{&quot;c&quot;: &quot;s3&quot;, &quot;v&quot;: &quot;3.35&quot;, &quot;l&quot;: &quot;Report supplied&quot;}, {&quot;c&quot;: &quot;s2&quot;, &quot;v&quot;: &quot;3.04&quot;, &quot;l&quot;: &quot;No Report&quot;}, {&quot;c&quot;: &quot;s1&quot;, &quot;v&quot;: &quot;2.64&quot;, &quot;l&quot;: &quot;Single-prompt&quot;}]}"><path class="hit" d="M220.0,158.0 L287.0,42.0 A134.0,134.0 0 0 1 354.0,158.0 Z"/><line class="hl" x1="220.0" y1="158.0" x2="306.60" y2="108.00"/></g><g class="rd-hit" tabindex="0" role="img" aria-label="GPT-5.4, Reaction novelty: Report supplied 2.14; No Report 1.70; Single-prompt 1.50" data-tip="{&quot;t&quot;: &quot;GPT-5.4 · Reaction novelty&quot;, &quot;rows&quot;: [{&quot;c&quot;: &quot;s3&quot;, &quot;v&quot;: &quot;2.14&quot;, &quot;l&quot;: &quot;Report supplied&quot;}, {&quot;c&quot;: &quot;s2&quot;, &quot;v&quot;: &quot;1.70&quot;, &quot;l&quot;: &quot;No Report&quot;}, {&quot;c&quot;: &quot;s1&quot;, &quot;v&quot;: &quot;1.50&quot;, &quot;l&quot;: &quot;Single-prompt&quot;}]}"><path class="hit" d="M220.0,158.0 L354.0,158.0 A134.0,134.0 0 0 1 287.0,274.0 Z"/><line class="hl" x1="220.0" y1="158.0" x2="306.60" y2="208.00"/></g><g class="rd-hit" tabindex="0" role="img" aria-label="GPT-5.4, ChemOrigins recall: Report supplied 0.46 (×5 = 2.32); No Report 0.33 (×5 = 1.66); Single-prompt 0.29 (×5 = 1.45)" data-tip="{&quot;t&quot;: &quot;GPT-5.4 · ChemOrigins recall&quot;, &quot;rows&quot;: [{&quot;c&quot;: &quot;s3&quot;, &quot;v&quot;: &quot;0.46 (×5 = 2.32)&quot;, &quot;l&quot;: &quot;Report supplied&quot;}, {&quot;c&quot;: &quot;s2&quot;, &quot;v&quot;: &quot;0.33 (×5 = 1.66)&quot;, &quot;l&quot;: &quot;No Report&quot;}, {&quot;c&quot;: &quot;s1&quot;, &quot;v&quot;: &quot;0.29 (×5 = 1.45)&quot;, &quot;l&quot;: &quot;Single-prompt&quot;}]}"><path class="hit" d="M220.0,158.0 L287.0,274.0 A134.0,134.0 0 0 1 153.0,274.0 Z"/><line class="hl" x1="220.0" y1="158.0" x2="220.00" y2="258.00"/></g><g class="rd-hit" tabindex="0" role="img" aria-label="GPT-5.4, ChemOrigins novelty: Report supplied 0.62 (×5 = 3.11); No Report 0.72 (×5 = 3.61); Single-prompt 0.72 (×5 = 3.61)" data-tip="{&quot;t&quot;: &quot;GPT-5.4 · ChemOrigins novelty&quot;, &quot;rows&quot;: [{&quot;c&quot;: &quot;s3&quot;, &quot;v&quot;: &quot;0.62 (×5 = 3.11)&quot;, &quot;l&quot;: &quot;Report supplied&quot;}, {&quot;c&quot;: &quot;s2&quot;, &quot;v&quot;: &quot;0.72 (×5 = 3.61)&quot;, &quot;l&quot;: &quot;No Report&quot;}, {&quot;c&quot;: &quot;s1&quot;, &quot;v&quot;: &quot;0.72 (×5 = 3.61)&quot;, &quot;l&quot;: &quot;Single-prompt&quot;}]}"><path class="hit" d="M220.0,158.0 L153.0,274.0 A134.0,134.0 0 0 1 86.0,158.0 Z"/><line class="hl" x1="220.0" y1="158.0" x2="133.40" y2="208.00"/></g><g class="rd-hit" tabindex="0" role="img" aria-label="GPT-5.4, Atom and charge balance: Report supplied 0.99 (×5 = 4.97); No Report 0.97 (×5 = 4.86); Single-prompt 0.68 (×5 = 3.42)" data-tip="{&quot;t&quot;: &quot;GPT-5.4 · Atom and charge balance&quot;, &quot;rows&quot;: [{&quot;c&quot;: &quot;s3&quot;, &quot;v&quot;: &quot;0.99 (×5 = 4.97)&quot;, &quot;l&quot;: &quot;Report supplied&quot;}, {&quot;c&quot;: &quot;s2&quot;, &quot;v&quot;: &quot;0.97 (×5 = 4.86)&quot;, &quot;l&quot;: &quot;No Report&quot;}, {&quot;c&quot;: &quot;s1&quot;, &quot;v&quot;: &quot;0.68 (×5 = 3.42)&quot;, &quot;l&quot;: &quot;Single-prompt&quot;}]}"><path class="hit" d="M220.0,158.0 L86.0,158.0 A134.0,134.0 0 0 1 153.0,42.0 Z"/><line class="hl" x1="220.0" y1="158.0" x2="133.40" y2="108.00"/></g></g></svg></div><div class="radar-panel"><p class="radar-name">GPT-6</p><svg class="radar" viewBox="0 0 440 322" role="img" aria-labelledby="rd-GPT-6-t rd-GPT-6-d" preserveAspectRatio="xMidYMid meet"><title id="rd-GPT-6-t">GPT-6: scores on six criteria for the three configurations</title><desc id="rd-GPT-6-d">Single-prompt: Reaction validity 3.84, Early-Earth condition realism 3.14, Reaction novelty 1.47, ChemOrigins recall 1.79, ChemOrigins novelty 3.50, Atom and charge balance 4.32; No Report: Reaction validity 4.05, Early-Earth condition realism 3.20, Reaction novelty 1.67, ChemOrigins recall 1.36, ChemOrigins novelty 4.05, Atom and charge balance 4.82; Report supplied: Reaction validity 4.06, Early-Earth condition realism 3.34, Reaction novelty 2.06, ChemOrigins recall 2.46, ChemOrigins novelty 3.29, Atom and charge balance 4.89. Values on a 0 to 5 scale; the three 0 to 1 measures are multiplied by five.</desc><g class="rd-grid"><circle cx="220.0" cy="158.0" r="20.00"/><circle cx="220.0" cy="158.0" r="40.00"/><circle cx="220.0" cy="158.0" r="60.00"/><circle cx="220.0" cy="158.0" r="80.00"/><circle cx="220.0" cy="158.0" r="100.00"/><line x1="220.0" y1="158.0" x2="220.00" y2="58.00"/><line x1="220.0" y1="158.0" x2="306.60" y2="108.00"/><line x1="220.0" y1="158.0" x2="306.60" y2="208.00"/><line x1="220.0" y1="158.0" x2="220.00" y2="258.00"/><line x1="220.0" y1="158.0" x2="133.40" y2="208.00"/><line x1="220.0" y1="158.0" x2="133.40" y2="108.00"/></g><g class="rd-ticks"><text x="224.0" y="136.0">1</text><text x="224.0" y="116.0">2</text><text x="224.0" y="96.0">3</text><text x="224.0" y="76.0">4</text><text x="224.0" y="56.0">5</text></g><g class="rd-series" style="--c:var(--s1)"><polygon points="220.00,81.19 274.46,126.56 245.43,172.68 220.00,193.87 159.31,193.04 145.14,114.78"/><circle cx="220.00" cy="81.19" r="3.6"/><circle cx="274.46" cy="126.56" r="3.6"/><circle cx="245.43" cy="172.68" r="3.6"/><circle cx="220.00" cy="193.87" r="3.6"/><circle cx="159.31" cy="193.04" r="3.6"/><circle cx="145.14" cy="114.78" r="3.6"/></g><g class="rd-series" style="--c:var(--s2)"><polygon points="220.00,76.93 275.43,126.00 248.85,174.66 220.00,185.24 149.80,198.53 136.55,109.82"/><circle cx="220.00" cy="76.93" r="3.6"/><circle cx="275.43" cy="126.00" r="3.6"/><circle cx="248.85" cy="174.66" r="3.6"/><circle cx="220.00" cy="185.24" r="3.6"/><circle cx="149.80" cy="198.53" r="3.6"/><circle cx="136.55" cy="109.82" r="3.6"/></g><g class="rd-series" style="--c:var(--s3)"><polygon points="220.00,76.73 277.81,124.63 255.66,178.59 220.00,207.24 163.07,190.87 135.29,109.09"/><circle cx="220.00" cy="76.73" r="3.6"/><circle cx="277.81" cy="124.63" r="3.6"/><circle cx="255.66" cy="178.59" r="3.6"/><circle cx="220.00" cy="207.24" r="3.6"/><circle cx="163.07" cy="190.87" r="3.6"/><circle cx="135.29" cy="109.09" r="3.6"/></g><g class="rd-labels"><text class="rd-label" text-anchor="middle"><tspan x="220.0" y="43.0">Reaction validity</tspan></text><text class="rd-label" text-anchor="start"><tspan x="321.9" y="91.1">Early-Earth</tspan><tspan x="321.9" y="106.6">condition</tspan><tspan x="321.9" y="122.1">realism</tspan></text><text class="rd-label" text-anchor="start"><tspan x="321.9" y="211.8">Reaction</tspan><tspan x="321.9" y="227.3">novelty</tspan></text><text class="rd-label" text-anchor="middle"><tspan x="220.0" y="284.1">ChemOrigins</tspan><tspan x="220.0" y="299.6">recall (×5)</tspan></text><text class="rd-label" text-anchor="end"><tspan x="118.1" y="211.8">ChemOrigins</tspan><tspan x="118.1" y="227.3">novelty (×5)</tspan></text><text class="rd-label" text-anchor="end"><tspan x="118.1" y="91.1">Atom and</tspan><tspan x="118.1" y="106.6">charge</tspan><tspan x="118.1" y="122.1">balance (×5)</tspan></text></g><g class="rd-hits"><g class="rd-hit" tabindex="0" role="img" aria-label="GPT-6, Reaction validity: Report supplied 4.06; No Report 4.05; Single-prompt 3.84" data-tip="{&quot;t&quot;: &quot;GPT-6 · Reaction validity&quot;, &quot;rows&quot;: [{&quot;c&quot;: &quot;s3&quot;, &quot;v&quot;: &quot;4.06&quot;, &quot;l&quot;: &quot;Report supplied&quot;}, {&quot;c&quot;: &quot;s2&quot;, &quot;v&quot;: &quot;4.05&quot;, &quot;l&quot;: &quot;No Report&quot;}, {&quot;c&quot;: &quot;s1&quot;, &quot;v&quot;: &quot;3.84&quot;, &quot;l&quot;: &quot;Single-prompt&quot;}]}"><path class="hit" d="M220.0,158.0 L153.0,42.0 A134.0,134.0 0 0 1 287.0,42.0 Z"/><line class="hl" x1="220.0" y1="158.0" x2="220.00" y2="58.00"/></g><g class="rd-hit" tabindex="0" role="img" aria-label="GPT-6, Early-Earth condition realism: Report supplied 3.34; No Report 3.20; Single-prompt 3.14" data-tip="{&quot;t&quot;: &quot;GPT-6 · Early-Earth condition realism&quot;, &quot;rows&quot;: [{&quot;c&quot;: &quot;s3&quot;, &quot;v&quot;: &quot;3.34&quot;, &quot;l&quot;: &quot;Report supplied&quot;}, {&quot;c&quot;: &quot;s2&quot;, &quot;v&quot;: &quot;3.20&quot;, &quot;l&quot;: &quot;No Report&quot;}, {&quot;c&quot;: &quot;s1&quot;, &quot;v&quot;: &quot;3.14&quot;, &quot;l&quot;: &quot;Single-prompt&quot;}]}"><path class="hit" d="M220.0,158.0 L287.0,42.0 A134.0,134.0 0 0 1 354.0,158.0 Z"/><line class="hl" x1="220.0" y1="158.0" x2="306.60" y2="108.00"/></g><g class="rd-hit" tabindex="0" role="img" aria-label="GPT-6, Reaction novelty: Report supplied 2.06; No Report 1.67; Single-prompt 1.47" data-tip="{&quot;t&quot;: &quot;GPT-6 · Reaction novelty&quot;, &quot;rows&quot;: [{&quot;c&quot;: &quot;s3&quot;, &quot;v&quot;: &quot;2.06&quot;, &quot;l&quot;: &quot;Report supplied&quot;}, {&quot;c&quot;: &quot;s2&quot;, &quot;v&quot;: &quot;1.67&quot;, &quot;l&quot;: &quot;No Report&quot;}, {&quot;c&quot;: &quot;s1&quot;, &quot;v&quot;: &quot;1.47&quot;, &quot;l&quot;: &quot;Single-prompt&quot;}]}"><path class="hit" d="M220.0,158.0 L354.0,158.0 A134.0,134.0 0 0 1 287.0,274.0 Z"/><line class="hl" x1="220.0" y1="158.0" x2="306.60" y2="208.00"/></g><g class="rd-hit" tabindex="0" role="img" aria-label="GPT-6, ChemOrigins recall: Report supplied 0.49 (×5 = 2.46); No Report 0.27 (×5 = 1.36); Single-prompt 0.36 (×5 = 1.79)" data-tip="{&quot;t&quot;: &quot;GPT-6 · ChemOrigins recall&quot;, &quot;rows&quot;: [{&quot;c&quot;: &quot;s3&quot;, &quot;v&quot;: &quot;0.49 (×5 = 2.46)&quot;, &quot;l&quot;: &quot;Report supplied&quot;}, {&quot;c&quot;: &quot;s2&quot;, &quot;v&quot;: &quot;0.27 (×5 = 1.36)&quot;, &quot;l&quot;: &quot;No Report&quot;}, {&quot;c&quot;: &quot;s1&quot;, &quot;v&quot;: &quot;0.36 (×5 = 1.79)&quot;, &quot;l&quot;: &quot;Single-prompt&quot;}]}"><path class="hit" d="M220.0,158.0 L287.0,274.0 A134.0,134.0 0 0 1 153.0,274.0 Z"/><line class="hl" x1="220.0" y1="158.0" x2="220.00" y2="258.00"/></g><g class="rd-hit" tabindex="0" role="img" aria-label="GPT-6, ChemOrigins novelty: Report supplied 0.66 (×5 = 3.29); No Report 0.81 (×5 = 4.05); Single-prompt 0.70 (×5 = 3.50)" data-tip="{&quot;t&quot;: &quot;GPT-6 · ChemOrigins novelty&quot;, &quot;rows&quot;: [{&quot;c&quot;: &quot;s3&quot;, &quot;v&quot;: &quot;0.66 (×5 = 3.29)&quot;, &quot;l&quot;: &quot;Report supplied&quot;}, {&quot;c&quot;: &quot;s2&quot;, &quot;v&quot;: &quot;0.81 (×5 = 4.05)&quot;, &quot;l&quot;: &quot;No Report&quot;}, {&quot;c&quot;: &quot;s1&quot;, &quot;v&quot;: &quot;0.70 (×5 = 3.50)&quot;, &quot;l&quot;: &quot;Single-prompt&quot;}]}"><path class="hit" d="M220.0,158.0 L153.0,274.0 A134.0,134.0 0 0 1 86.0,158.0 Z"/><line class="hl" x1="220.0" y1="158.0" x2="133.40" y2="208.00"/></g><g class="rd-hit" tabindex="0" role="img" aria-label="GPT-6, Atom and charge balance: Report supplied 0.98 (×5 = 4.89); No Report 0.96 (×5 = 4.82); Single-prompt 0.86 (×5 = 4.32)" data-tip="{&quot;t&quot;: &quot;GPT-6 · Atom and charge balance&quot;, &quot;rows&quot;: [{&quot;c&quot;: &quot;s3&quot;, &quot;v&quot;: &quot;0.98 (×5 = 4.89)&quot;, &quot;l&quot;: &quot;Report supplied&quot;}, {&quot;c&quot;: &quot;s2&quot;, &quot;v&quot;: &quot;0.96 (×5 = 4.82)&quot;, &quot;l&quot;: &quot;No Report&quot;}, {&quot;c&quot;: &quot;s1&quot;, &quot;v&quot;: &quot;0.86 (×5 = 4.32)&quot;, &quot;l&quot;: &quot;Single-prompt&quot;}]}"><path class="hit" d="M220.0,158.0 L86.0,158.0 A134.0,134.0 0 0 1 153.0,42.0 Z"/><line class="hl" x1="220.0" y1="158.0" x2="133.40" y2="108.00"/></g></g></svg></div></div>
+      </figure>
+      <details class="table-view">
+        <summary>Show the values as a table</summary>
+        <div class="table-wrapper" tabindex="0" role="region" aria-label="Figure 2 values">
+          <table>
+            <thead class="center"><tr><th scope="col">Model</th><th scope="col">Configuration</th><th scope="col">Overall (0–5)</th><th scope="col">Reaction validity (0–5)</th><th scope="col">Early-Earth condition realism (0–5)</th><th scope="col">Reaction novelty (0–5)</th><th scope="col">ChemOrigins recall (0–1)</th><th scope="col">ChemOrigins novelty (0–1)</th><th scope="col">Atom and charge balance (0–1)</th></tr></thead>
+            <tbody class="center"><tr><th scope="row">GPT-4.1</th><td>Single-prompt</td><td><b>1.92</b></td><td>1.94</td><td>2.15</td><td>0.90</td><td>0.24</td><td>0.67</td><td>0.40</td></tr><tr><th scope="row">GPT-4.1</th><td>No Report</td><td><b>2.19</b></td><td>1.71</td><td>2.59</td><td>1.35</td><td>0.35</td><td>0.76</td><td>0.39</td></tr><tr><th scope="row">GPT-4.1</th><td>Report supplied</td><td><b>2.49</b></td><td>2.70</td><td>2.91</td><td>1.74</td><td>0.44</td><td>0.68</td><td>0.40</td></tr><tr><th scope="row">GPT-5.4</th><td>Single-prompt</td><td><b>2.57</b></td><td>2.79</td><td>2.64</td><td>1.50</td><td>0.29</td><td>0.72</td><td>0.68</td></tr><tr><th scope="row">GPT-5.4</th><td>No Report</td><td><b>3.05</b></td><td>3.41</td><td>3.04</td><td>1.70</td><td>0.33</td><td>0.72</td><td>0.97</td></tr><tr><th scope="row">GPT-5.4</th><td>Report supplied</td><td><b>3.28</b></td><td>3.77</td><td>3.35</td><td>2.14</td><td>0.46</td><td>0.62</td><td>0.99</td></tr><tr><th scope="row">GPT-6</th><td>Single-prompt</td><td><b>3.01</b></td><td>3.84</td><td>3.14</td><td>1.47</td><td>0.36</td><td>0.70</td><td>0.86</td></tr><tr><th scope="row">GPT-6</th><td>No Report</td><td><b>3.19</b></td><td>4.05</td><td>3.20</td><td>1.67</td><td>0.27</td><td>0.81</td><td>0.96</td></tr><tr><th scope="row">GPT-6</th><td>Report supplied</td><td><b>3.35</b></td><td>4.06</td><td>3.34</td><td>2.06</td><td>0.49</td><td>0.66</td><td>0.98</td></tr><tr class="mean"><th scope="row">Mean of the three models</th><td>Single-prompt</td><td><b>2.50</b></td><td>2.86</td><td>2.64</td><td>1.29</td><td>0.30</td><td>0.70</td><td>0.65</td></tr><tr class="mean"><th scope="row">Mean of the three models</th><td>No Report</td><td><b>2.81</b></td><td>3.06</td><td>2.94</td><td>1.57</td><td>0.32</td><td>0.77</td><td>0.78</td></tr><tr class="mean"><th scope="row">Mean of the three models</th><td>Report supplied</td><td><b>3.04</b></td><td>3.51</td><td>3.20</td><td>1.98</td><td>0.46</td><td>0.65</td><td>0.79</td></tr></tbody>
+          </table>
+        </div>
+        <p class="table-note">Means over the eight amino acids with ChemOrigins reference networks. Overall network quality averages the six criteria on the 0–5 scale, with ChemOrigins recall, ChemOrigins novelty and atom and charge balance multiplied by five. Report supplied averages the networks built from Claude Opus 5.5 and GPT-6 Deep Research reports.</p>
+      </details>
+    </div>
+    <p class="caption">
+      <b>Figure 2 | Urey improves overall network quality over single-prompt baselines, with further gains from more capable backbone models.</b>
+      GPT-4.1, GPT-5.4 and GPT-6 are compared under three configurations: the single-prompt LLM baseline (magenta), the multi-agent system
+      without external literature grounding (No Report; blue) and Urey with Deep Research reports (Report supplied; green). Values are equally
+      weighted means across the eight amino acids with ChemOrigins reference networks; for Report supplied, scores from GPT-6 and Claude Opus 5.5
+      reports are averaged within each target and backbone. Reaction validity, early-Earth condition realism and reaction novelty were scored by
+      Claude Opus 5 on a 0–5 scale, averaged within each network and across three repeated assessments. ChemOrigins recall is the mean similarity
+      of each reference reaction to its closest generated match; ChemOrigins novelty is the mean dissimilarity of each generated reaction to its
+      closest reference match; atom and charge balance is the fraction of reactions whose listed reactants and products can conserve both atoms
+      and net charge. These three 0–1 measures are multiplied by five for display. Overall network quality is the mean of the six criteria.
+    </p>
+  </div>
+
+  <div class="container blog main">
+    <p class="text">
+      We benchmarked Urey on the eight amino acids with curated ChemOrigins reference networks (glycine, L-alanine, serine, threonine, valine,
+      L-proline, glutamate and arginine) with three backbone models: GPT-4.1, GPT-5.4 and GPT-6. Overall network quality averages six criteria
+      on a common 0–5 scale: reaction validity, early-Earth condition realism and reaction novelty (scored by an AI judge), ChemOrigins recall,
+      ChemOrigins novelty, and atom and charge balance.
+    </p>
+    <p class="text">
+      Averaged across the three backbone models, mean overall network quality rose from 2.50 with a single prompt to 2.81 when the SynthNet and
+      Critic agents refined the network without a literature report (No Report), and to 3.04 when Urey also received Deep Research literature
+      reports. Mean ChemOrigins recall increased from 0.30 to 0.46 with reports. For GPT-5.4, the mean percentage of reactions that could be
+      balanced for both atoms and net charge increased from 68% with a single prompt to 97% in the No Report configuration; GPT-4.1 showed little
+      change, and the increase for GPT-6, from 86% to 96%, was not statistically significant.
+    </p>
+    <p class="text">
+      Overall network quality rose from the single-prompt baseline to No Report and then to Deep Research augmentation for every backbone model,
+      indicating separable gains from iterative critique and literature grounding. It also increased with more capable backbones, with
+      report-supplied scores of 2.49, 3.28 and 3.35 for GPT-4.1, GPT-5.4 and GPT-6.
+    </p>
+  </div>
+
+  <!-- ============================== Abstract ============================== -->
+  <div class="container blog main">
+    <h1>Abstract</h1>
+    <p class="text">
+      Decades of origin-of-life research have uncovered hundreds of prebiotically plausible reactions across hydrothermal, surface, and
+      biochemical environments, yet this knowledge remains fragmented across chemistry, geochemistry, and astrobiology. Here we present Urey,
+      a multi-agent AI system that reconstructs prebiotic reaction networks for biomolecular targets by integrating autonomous literature
+      synthesis, reaction network construction, and iterative evaluation. Applied to the twenty canonical amino acids, Urey reconstructed
+      40 reaction networks comprising 516 unique reactions and 320 unique pathways, more than 92% of which are not represented in existing
+      curated databases of prebiotic reaction pathways. Across these networks, Urey identifies recurring intermediate building blocks, such
+      as glycine, which appears in the synthesis pathways of seven amino acids. For literature-sparse targets such as histidine, Urey
+      reconstructs pathways grounded in published experiments, identifies missing mechanistic links, and generates explicit, testable
+      bridging hypotheses. These results reveal system-level organization in prebiotic amino acid synthesis and demonstrate how autonomous
+      scientific agents can accelerate the reconstruction and exploration of chemical evolution.
+    </p>
+  </div>
+
+  <!-- ============================== Method ============================== -->
+  <div class="container blog main">
+    <h1>How Urey works</h1>
+    <p class="text">
+      Urey integrates three specialized LLM agents within a scientific workflow to reconstruct a prebiotic reaction network for a target
+      molecule. Through a generate–critique–refine cycle, it turns fragmented experimental literature into literature-grounded reaction networks
+      that capture established prebiotic chemistry while identifying unresolved mechanistic gaps.
+    </p>
+  </div>
+  <div class="container blog extra-large">
+    <div class="agents">
+      <div class="agent">
+        <p class="agent-role">Literature synthesis</p>
+        <h3>Deep Research Agent</h3>
+        <p class="agent-text">Surveys the prebiotic chemistry, geochemistry and astrobiology literature and compiles a structured report on known synthesis routes, intermediates, mechanisms, catalysts, environmental conditions, experimental evidence and unresolved gaps, with citations. Reports came from the Deep Research services of ChatGPT (GPT-6) and Claude (Claude Opus 5.5).</p>
+      </div>
+      <div class="agent">
+        <p class="agent-role">Network construction</p>
+        <h3>SynthNet Agent</h3>
+        <p class="agent-text">Turns the report into a bipartite reaction network that links simple feedstocks to the target across hydrothermal, surface and biochemical environments. Each reaction records reactants, products, catalysts, conditions, mechanistic rationale and supporting citations, and unsupported steps are flagged as speculative.</p>
+      </div>
+      <div class="agent">
+        <p class="agent-role">Iterative evaluation</p>
+        <h3>Critic Agent</h3>
+        <p class="agent-text">Scores network validity, chemical feasibility, environmental consistency, pathway coherence, target achievement and alignment with the supplied literature, informed by a deterministic atom and charge balance check, and returns confidence scores with targeted feedback on problematic reactions.</p>
+      </div>
+    </div>
+  </div>
+  <div class="container blog main">
+    <p class="text">
+      Networks whose overall Critic confidence falls below 0.9 go back to the SynthNet Agent together with the Critic's feedback, and the cycle
+      repeats until the threshold is reached or three iterations are exhausted. Before each evaluation, every reaction is checked for
+      conservation of each element and of net charge: RDKit derives elemental compositions and formal charges from the molecules' identifiers,
+      and integer linear programming searches for stoichiometric coefficients. Balance is a necessary requirement for chemical validity, not
+      proof that a reaction proceeds under the proposed conditions.
+    </p>
+  </div>
+
+  <div class="container blog large gray">
+    <figure class="fig" style="--fig-max: 900px">
+      <a class="fig-frame" href="assets/images/figures/fig1-overview.webp">
+        <img src="assets/images/figures/fig1-overview-1200.webp"
+             srcset="assets/images/figures/fig1-overview-1200.webp 1200w, assets/images/figures/fig1-overview.webp 2400w"
+             sizes="(min-width: 1100px) 860px, 92vw" width="1200" height="1179" loading="lazy" decoding="async"
+             alt="Urey workflow: Deep Research, SynthNet and Critic agents, an example L-alanine reaction network, and Microsoft Discovery protocol drafting.">
+      </a>
+      <a class="zoom-hint" href="assets/images/figures/fig1-overview.webp">Open full size <svg class="ic"><use href="#i-arrow-up-right-from-square"/></svg></a>
+      <p class="caption">
+        <b>Figure 1 | Urey generates literature-grounded prebiotic reaction networks through three coordinated LLM agents.</b>
+        <b>a</b>, Given a target molecule (here, L-alanine), a Deep Research agent compiles a structured literature report; a SynthNet agent
+        proposes the molecular inventory, reaction set and candidate pathways as an environment-partitioned bipartite network in structured JSON;
+        and a Critic agent evaluates validity, chemical feasibility, environmental consistency, pathway coherence, target achievement and
+        literature alignment, informed by a deterministic atom and charge balance check. Networks with confidence below 0.9 are refined
+        iteratively. <b>b</b>, Representative reaction network for L-alanine. Molecule nodes (circles) are colored by role (black, starting
+        material; blue, intermediate; red, target) and reaction nodes (rectangles) by inferred environment (purple, hydrothermal; orange, surface;
+        teal, biochemical). Solid edges connect reactants to reactions and dashed edges connect reactions to products; framed reaction nodes have
+        a best-match ChemOrigins similarity above 0.75. <b>c</b>, Downstream laboratory protocol planning with Microsoft Discovery using CLIO
+        (Cognitive Loop via In-Situ Optimization): parallel exploration in independent contexts, self-assessment, bounded recursive adaptation and
+        synthesis into a laboratory protocol draft.
+      </p>
+    </figure>
+  </div>
+
+  <div class="container blog main">
+    <p class="text">Each reaction is assigned to one of three prebiotic environments, together with its catalysts, conditions, mechanistic rationale and supporting literature:</p>
+    <ul class="envs">
+      <li style="--env: #b48ad6"><b>Hydrothermal.</b> Submarine alkaline vents and iron-bearing mineral systems under deep-sea hydrothermal conditions, where minerals such as greigite and magnetite catalyze abiotic CO<sub>2</sub> fixation and reduction by H<sub>2</sub>.</li>
+      <li style="--env: #c98a62"><b>Surface.</b> Shallow subaerial settings such as evaporitic pools, hot springs and tidal flats, where wet–dry cycling and UV photochemistry drive condensation and photochemical reactions, and clays and borate minerals can promote oligomerization and stabilize labile intermediates.</li>
+      <li style="--env: #3a9e98"><b>Biochemical.</b> An integrated stage of prebiotic systems chemistry in which precursors to genetic, metabolic and membrane-forming systems are phosphorylated, oligomerized and self-assembled under compatible aqueous or paste-like conditions.</li>
+    </ul>
+  </div>
+
+  <!-- ============================== Figure 3 ============================== -->
+  <div class="container blog main">
+    <h1>Shared building blocks</h1>
+    <p class="lead">Urey reveals common feedstocks and precursors shared across amino acid synthesis.</p>
+    <p class="text">
+      Across the 40 GPT-6 networks for the 20 canonical amino acids, ammonia, water and hydrogen cyanide appeared as reactants for every target,
+      in 40, 40 and 39 networks, respectively; hydrogen followed in 28 networks, and methane and hydrogen sulfide in 24 each. Glycine appeared in
+      10 networks across seven amino acids, glycolaldehyde in eight and pyruvic acid in six, connecting precursor chemistry across targets.
+      Hydrogen sulfide appeared in 20 networks for 12 sulfur-free amino acids, consistent with its experimentally demonstrated role as a reductant
+      in cyanosulfidic precursor chemistry.
+    </p>
+  </div>
+
+  <div class="container blog large gray">
+    <figure class="fig" style="--fig-max: 860px">
+      <a class="fig-frame" href="assets/images/figures/fig3-shared-reactants.webp">
+        <img src="assets/images/figures/fig3-shared-reactants.webp" width="2400" height="2395" loading="lazy" decoding="async"
+             alt="Heatmap of the 36 reactants found in at least four of the 40 networks for the 20 canonical amino acids, led by ammonia, water and hydrogen cyanide.">
+      </a>
+      <a class="zoom-hint" href="assets/images/figures/fig3-shared-reactants.webp">Open full size <svg class="ic"><use href="#i-arrow-up-right-from-square"/></svg></a>
+      <p class="caption">
+        <b>Figure 3 | Shared reactants across amino acid synthesis networks.</b> The heatmap shows the 36 reactants found in at least four of 40
+        networks generated by GPT-6 for the 20 canonical amino acids, using the last completed reconstruction with each of two Deep Research report
+        sources (GPT-6 and Claude Opus 5.5). Each cell gives how many of a target's two networks contain the reactant (blue, 0–2); the rightmost
+        column gives its total across all 40 networks (orange, 0–40). Each molecular identity is counted once per network, including starting
+        materials and inorganic reactants but excluding target nodes.
+      </p>
+    </figure>
+  </div>
+
+  <div class="container blog main">
+    <p class="text">
+      Glycine reuse is consistent with experiments forming serine and threonine from glycine or its oligomers with formaldehyde and acetaldehyde,
+      and with Al(III)-assisted transamination of pyruvate and α-ketoglutarate with glycine to yield alanine and glutamate. Acrylonitrile occurred
+      in both reconstructions for proline, arginine and lysine; its downstream intermediates β-aminopropionitrile and β-aminopropionaldehyde were
+      shared only by the proline and arginine networks, as in experimentally demonstrated cyanosulfidic routes.
+    </p>
+    <p class="fine">The frequency of hydrogen cyanide is a feature of the reconstructed networks; the plausibility of any specific pathway depends on its experimental support and environmental assumptions.</p>
+  </div>
+
+  <!-- ============================== Figure 4 ============================== -->
+  <div class="container blog main">
+    <h1>Literature-grounded networks</h1>
+    <p class="lead">Urey consolidates literature-grounded prebiotic chemistry into traceable reaction networks.</p>
+    <p class="text">
+      Ranked by the Critic agent's highest pathway confidence, leucine (0.93), isoleucine (0.91) and valine (0.91) scored highest among the less
+      explored amino acids. We examined all ten pathways in each of their six networks and kept every literature-supported pathway containing at
+      least one reaction absent from ChemOrigins. For leucine, the network connects acetone-derived cyanosulfidic precursor synthesis to leucine
+      aminonitrile and its hydrolysis to leucine, steps established in separate studies. For isoleucine, a Strecker sequence runs from
+      2-methylbutanal through the aminonitrile to isoleucine and alloisoleucine. For valine, alternative Strecker routes from isobutyraldehyde
+      converge on valine aminonitrile. Reductive amination of supplied ketoacids adds further routes to all three targets.
+    </p>
+  </div>
+
+  <div class="container blog large gray">
+    <figure class="fig" style="--fig-max: 860px">
+      <a class="fig-frame" href="assets/images/figures/fig4-bcaa-networks.svg">
+        <img src="assets/images/figures/fig4-bcaa-networks.svg" width="685" height="733" loading="lazy" decoding="async"
+             alt="Reaction networks for leucine, isoleucine and valine linking feedstocks and literature-reported steps to each amino acid.">
+      </a>
+      <a class="zoom-hint" href="assets/images/figures/fig4-bcaa-networks.svg">Open full size <svg class="ic"><use href="#i-arrow-up-right-from-square"/></svg></a>
+      <p class="caption">
+        <b>Figure 4 | Literature-grounded prebiotic reaction networks reconstructed by Urey for the highest-confidence less-explored targets.</b>
+        Targets were ranked by their highest Critic pathway confidence; among the less explored targets, the top three were <b>a</b>, leucine
+        (0.93); <b>b</b>, isoleucine (0.91); and <b>c</b>, valine (0.91). Each pathway shown is supported by the literature and includes at least
+        one organic transformation absent from the ChemOrigins reference database. Navy, vermilion and teal arrows indicate Urey's Surface,
+        Hydrothermal and Biochemical categories; arrow labels A1–A28 give the reaction group ID followed by (reference ID, year). A dagger marks a
+        step also present in ChemOrigins and an asterisk marks an environment mismatch. Target molecules are outlined in black. Wavy bonds indicate
+        unspecified stereochemistry; in <b>b</b>, isoleucine and its diastereomer alloisoleucine share one target structure.
+      </p>
+    </figure>
+  </div>
+
+  <div class="container blog main">
+    <p class="fine">The networks connect chemistry reported over several decades, including amino-acid formation in discharge, concentrated aqueous and impact-shock experiments, and highlight routes that converge on shared intermediates and final conversion steps.</p>
+  </div>
+
+  <!-- ============================== Figure 5 ============================== -->
+  <div class="container blog main">
+    <h1>Histidine hypotheses</h1>
+    <p class="lead">Urey proposes two routes to a shared histidine precursor.</p>
+    <p class="text">
+      Urey's Deep Research report traced histidine synthesis to Shen and colleagues, who in 1987 obtained imidazole-4-acetaldehyde from supplied
+      erythrose and formamidine and in 1990 detected histidine at a yield of 3.5% relative to erythrose after adding hydrogen cyanide and ammonia.
+      The report identified an upstream gap: those experiments began with erythrose already supplied. Guided by the report, Urey proposed two ways
+      to make erythrose from glycolaldehyde: glycolaldehyde self-aldol addition, or formose chemistry combining formaldehyde and glycolaldehyde.
+    </p>
+    <p class="text">
+      In a separate run without a literature report, Urey proposed a route that bypasses both erythrose and formamidine. Glyoxal and
+      glycolaldehyde form 2,3-dihydroxybutanedial, which dehydrates to 2-oxobutanedial; both steps appear in a published computational network.
+      An untested ring-forming reaction with formaldehyde and ammonia then gives imidazole-4-acetaldehyde while keeping the terminal aldehyde
+      needed for the Strecker sequence to histidine that both reconstructions share.
+    </p>
+    <div class="callout">
+      <p class="callout-label">Testable hypothesis</p>
+      <p>Detecting imidazole-4-acetaldehyde when 2-oxobutanedial reacts with formaldehyde and ammonia would directly test the proposed ring-forming step.</p>
+    </div>
+  </div>
+
+  <div class="container blog extra-large gray">
+    <figure class="fig" style="--fig-max: 1100px">
+      <a class="fig-frame" href="assets/images/figures/fig5-histidine.svg">
+        <img src="assets/images/figures/fig5-histidine.svg" width="671" height="172" loading="lazy" decoding="async"
+             alt="Two proposed histidine routes converging on imidazole-4-acetaldehyde, then histidine aminonitrile and histidine.">
+      </a>
+      <a class="zoom-hint" href="assets/images/figures/fig5-histidine.svg">Open full size <svg class="ic"><use href="#i-arrow-up-right-from-square"/></svg></a>
+      <p class="caption">
+        <b>Figure 5 | Two Urey reconstructions of histidine synthesis converge on imidazole-4-acetaldehyde.</b> Urey's literature report identified
+        the 1987 study in which Shen and colleagues produced this aldehyde from supplied erythrose and formamidine and proposed its conversion to
+        histidine; a 1990 follow-up demonstrated histidine formation. The upper dashed box shows two routes Urey proposed to supply erythrose from
+        glycolaldehyde in response to the precursor gap identified in the report excerpt. The lower solid box shows the alternative Urey proposed
+        without a literature report. Both routes continue through histidine aminonitrile to histidine (red outline). Brown arrows retain Urey's
+        Surface classification and summarize net transformations.
+      </p>
+    </figure>
+  </div>
+
+  <div class="container blog main">
+    <p class="fine">Selective delivery of erythrose from either mixture to the subsequent condensation remains untested, and we found no report of the exact ring-forming transformation in the literature and reaction networks examined.</p>
+    <ol class="refs">
+      <li>Shen et al. (1987). Prebiotic synthesis of imidazole-4-acetaldehyde and histidine. <i>Origins of Life and Evolution of the Biosphere</i>. <a href="https://doi.org/10.1007/BF02386469">doi:10.1007/BF02386469</a></li>
+      <li>Shen et al. (1990). Prebiotic synthesis of histidine. <i>Journal of Molecular Evolution</i>. <a href="https://doi.org/10.1007/BF02109492">doi:10.1007/BF02109492</a></li>
+      <li>Arya et al. (2022). An open source computational workflow for the discovery of autocatalytic networks in abiotic reactions. <i>Chemical Science</i>. <a href="https://doi.org/10.1039/D2SC00256F">doi:10.1039/D2SC00256F</a></li>
+    </ol>
+  </div>
+
+  <!-- ============================== Protocols ============================== -->
+  <div class="container blog main">
+    <h1>From networks to the lab</h1>
+    <p class="lead">Laboratory protocol drafting using Microsoft Discovery.</p>
+    <p class="text">
+      For each target examined, the pathway with the highest Critic confidence, with its reaction annotations, supporting literature and
+      unresolved concerns, was supplied to Microsoft Discovery. Microsoft Discovery uses CLIO (Cognitive Loop via In-Situ Optimization), an
+      inference-time reasoning framework that explores alternative approaches in independent contexts, assesses completion and confidence, and
+      recursively revisits unresolved questions within a bounded depth. The resulting drafts organize each route into reagents and equipment,
+      experimental stages and conditions, analytical methods and controls, literature sources and unresolved gaps. The L-alanine example follows
+      an ammonia-fed atmospheric Strecker route, linking precursor generation, aminonitrile formation and hydrolysis to an alanine mixture
+      containing both enantiomers.
+    </p>
+    <p class="fine">These drafts are a starting point for experimental design: some quantitative operating parameters remain unspecified, and the procedures have not been experimentally validated.</p>
+    <div class="section-actions">
+      <a href="experimental_protocols/" class="button icon">Browse the protocol drafts <svg class="ic"><use href="#i-flask"/></svg></a>
+    </div>
+  </div>
+
+  <!-- ============================== Expert evaluation ============================== -->
+  <div class="container blog main">
+    <h1>Expert evaluation</h1>
+    <p class="lead">Checking the AI judge against human experts.</p>
+    <p class="text">
+      Two experts scored 37 of the 516 unique reactions (7%) in six networks for arginine, glutamate, glycine, histidine, L-proline and serine,
+      built by GPT-6 from GPT-6 Deep Research reports. The experts and the AI judge used the same rubric, scoring reaction validity,
+      early-Earth condition realism and reaction novelty on a 0–5 scale. Averaged across the three criteria, the experts gave 2.5 and the AI
+      judge 3.1: the two agreed most closely on reaction validity, and the experts scored early-Earth condition realism and reaction novelty lower.
+    </p>
+    <p class="fine">Each target, backbone and configuration was evaluated from one generation run; repeated judge assessments measure scoring variation, not run-to-run variation. The AI judge shares a model family with one of the two Deep Research report sources.</p>
+  </div>
+
+  <!-- ============================== Explore ============================== -->
+  <div class="container blog main">
+    <h1>Explore the data</h1>
+    <p class="text">Every reconstructed network, agent session and protocol draft is available to browse on this site.</p>
+  </div>
+  <div class="container blog extra-large gray">
+    <div class="explore">
+      <div>
+        <a class="shot" href="pathway_explorer/">
+          <img src="assets/images/figures/explorer-pathway-p1-nologo-1200.webp"
+               srcset="assets/images/figures/explorer-pathway-p1-nologo-1200.webp 1200w, assets/images/figures/explorer-pathway-p1-nologo.webp 1913w"
+               sizes="(min-width: 900px) 46vw, 92vw" width="1200" height="581" loading="lazy" decoding="async"
+               alt="The Pathway Explorer highlighting an ammonia-fed route to L-alanine within its full reaction network.">
+        </a>
+        <p class="shot-caption">The Pathway Explorer: choose a target, model, configuration and attempt, then highlight one route in the context of the full network.</p>
+      </div>
+      <ul class="resources">
+        <li><a href="pathway_explorer/"><span class="r-name"><svg class="ic"><use href="#i-diagram-project"/></svg>Pathway Explorer</span><span class="r-desc">Explore every reconstructed network: choose a target, model, configuration and attempt.</span><span class="r-go"><svg class="ic"><use href="#i-arrow-right"/></svg></span></a></li>
+        <li><a href="demo/index.html"><span class="r-name"><svg class="ic"><use href="#i-play"/></svg>Pipeline demo</span><span class="r-desc">Step through the Urey pipeline for an example target.</span><span class="r-go"><svg class="ic"><use href="#i-arrow-right"/></svg></span></a></li>
+        <li><a href="agents_logs/"><span class="r-name"><svg class="ic"><use href="#i-terminal"/></svg>Agent logs</span><span class="r-desc">Browse agent sessions by molecule, model and configuration.</span><span class="r-go"><svg class="ic"><use href="#i-arrow-right"/></svg></span></a></li>
+        <li><a href="experimental_protocols/"><span class="r-name"><svg class="ic"><use href="#i-flask"/></svg>Lab protocols</span><span class="r-desc">Microsoft Discovery protocol drafts for the examined amino acids (not experimentally validated).</span><span class="r-go"><svg class="ic"><use href="#i-arrow-right"/></svg></span></a></li>
+        <li><a href="https://github.com/amirgroup-codes/astra"><span class="r-name"><svg class="ic"><use href="#i-github"/></svg>Source code</span><span class="r-desc">The multi-agent pipeline, prompt templates, evaluation scripts and the visualization app.</span><span class="r-go"><svg class="ic"><use href="#i-arrow-up-right-from-square"/></svg></span></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============================== Video ============================== -->
+  <div class="container blog main">
+    <h1>Video</h1>
+  </div>
+  <div class="container blog large">
+    <a class="video" href="https://www.youtube.com/watch?v=CfhI427_4Lk" data-youtube="CfhI427_4Lk" aria-label="Play the overview video">
+      <img src="assets/images/figures/video-poster.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
+      <span class="play"><svg class="ic"><use href="#i-play"/></svg></span>
+    </a>
+    <p class="video-caption">Overview of the system. The video, the ChemRxiv record and the code repository use the system's earlier name, ASTRA.</p>
+  </div>
+
+  <!-- ============================== Citation ============================== -->
+  <div class="container blog main">
+    <h1>Citation</h1>
+    <p class="text">If you use Urey or its reaction networks, please cite:</p>
+<pre><code class="plaintext">@misc{saeedi2026autonomous,
+  title        = {Autonomous Multi-Agent Reconstruction of Prebiotic Reaction Networks Reveals Organizational Features of Amino Acid Synthesis},
+  author       = {Saeedi, Daniel and Pokhrel, Nihit and Gao, Leijia and Wen, Charley and Bruce, Elizabeth and Aponte, Jos{\'e} C. and Stockton, Amanda and Aghazadeh, Amirali},
+  year         = {2026},
+  month        = jul,
+  howpublished = {ChemRxiv},
+  publisher    = {American Chemical Society (ACS)},
+  doi          = {10.26434/chemrxiv.15005927/v1},
+  url          = {https://doi.org/10.26434/chemrxiv.15005927/v1}
+}</code></pre>
+    <p class="fine">The ChemRxiv record is registered under the title above; this page follows the current manuscript title.</p>
+  </div>
+
+  <!-- ============================== Footer ============================== -->
+  <footer>
+    <div class="container">
+      <img class="urey-mark" src="assets/images/logos/urey-logo-600.webp" width="600" height="223" loading="lazy" alt="Urey">
+      <div class="partners">
+        <img class="gt" src="assets/images/logos/gt-logo-navy.png" width="1259" height="344" loading="lazy" alt="Georgia Institute of Technology">
+        <img class="msd" src="assets/images/logos/ms-discovery-logo-notagline.svg" width="331" height="64" loading="lazy" alt="Microsoft Discovery">
+        <img class="nasa" src="assets/images/logos/nasa-logo.svg" width="443" height="368" loading="lazy" alt="NASA">
+      </div>
+      <p>This research was supported by Microsoft Discovery GT Cloud Hub. © 2026 the Urey authors.</p>
+      <p class="credit">This website is built on the <a href="https://shikun.io/projects/clarity">Clarity Template</a>, designed by <a href="https://shikun.io/">Shikun Liu</a>, modified and licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Icons from <a href="https://fontawesome.com/">Font Awesome Free</a> (CC BY 4.0).</p>
+    </div>
   </footer>
 
+  <script src="assets/scripts/main.js"></script>
+  <script src="assets/scripts/urey.js"></script>
 </body>
 </html>
