@@ -7,74 +7,71 @@
 
   <!-- CSS -->
   <link rel="stylesheet" href="css/theme.css">
-  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/layout.css?v=20261128-guide">
   <link rel="stylesheet" href="css/nodes.css">
-  <link rel="stylesheet" href="css/controls.css">
+  <link rel="stylesheet" href="css/controls.css?v=20261128-guide">
+  <link rel="stylesheet" href="css/guide.css?v=20261128-guide">
 
   <link rel="icon" href="Fav.png">
 
   <!-- Cytoscape.js graph library -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.30.4/cytoscape.min.js"></script>
 
-  <!-- SVG export extension for Cytoscape -->
-  <script src="https://unpkg.com/cytoscape-svg@0.4.0/cytoscape-svg.js"></script>
   <script src="https://unpkg.com/dagre@0.8.5/dist/dagre.min.js"></script>
   <script src="https://unpkg.com/cytoscape-dagre@2.5.0/cytoscape-dagre.js"></script>
 
-  <!-- Markdown parser -->
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" defer></script>
 </head>
 <body>
   <!-- Toolbar -->
-  <div id="toolbar">
+  <div id="toolbar" role="toolbar" aria-label="Dataset and view controls">
     <img id="brand-logo" src="astra_logo.png" alt="ASTRA">
     <div class="toolbar-sep"></div>
 
-    <div class="select-group">
-      <span class="select-label">Molecule:</span>
-      <select id="select-molecule"></select>
-    </div>
-
-    <div class="select-group">
-      <span class="select-label">Model:</span>
-      <select id="select-model"></select>
-    </div>
-
-    <div class="select-group">
-      <span class="select-label">Config:</span>
-      <select id="select-config"></select>
-    </div>
-
-    <div class="select-group">
-      <span class="select-label">Attempt:</span>
-      <select id="select-attempt"></select>
+    <div class="tb-group" id="tb-dataset">
+      <span class="tb-caption">1 &middot; Choose a dataset</span>
+      <div class="tb-row">
+        <label class="select-group" title="The molecule the AI was asked to make from simple early-Earth chemicals.">
+          <span class="select-label">Target molecule</span>
+          <select id="select-molecule"></select>
+        </label>
+        <label class="select-group" title="The language model that designed the reaction network.">
+          <span class="select-label">AI model</span>
+          <select id="select-model"></select>
+        </label>
+        <label class="select-group" title="How much literature the model could consult before answering.">
+          <span class="select-label">Research mode</span>
+          <select id="select-config"></select>
+        </label>
+      </div>
     </div>
 
     <div class="toolbar-sep"></div>
 
-    <select id="pathway-select">
-      <option value="__all__">Whole Network</option>
-    </select>
-
-    <div class="dropdown">
-      <button class="btn" id="btn-reports" title="View research reports">Reports &#x25BE;</button>
-      <div class="dropdown-menu" id="reports-dropdown">
-        <button data-report="deep-research-claude">Deep Research (Claude Opus 5.5)</button>
-        <button data-report="deep-research-gpt">Deep Research (GPT 6)</button>
-        <button data-report="perfect-rag">Perfect RAG</button>
+    <div class="tb-group" id="tb-pathway">
+      <span class="tb-caption">2 &middot; Focus on a pathway</span>
+      <div class="tb-row">
+        <label class="select-group" title="Highlight one complete route to the target. % = the critic model's confidence that the route is chemically plausible.">
+          <span class="select-label">Pathway (ranked by critic confidence)</span>
+          <select id="pathway-select">
+            <option value="__all__">All pathways (whole network)</option>
+          </select>
+        </label>
       </div>
     </div>
-    <button class="btn" id="btn-meta-eval" title="View meta evaluation">Meta Eval</button>
 
-    <div class="dropdown">
-      <button class="btn" id="btn-view" title="View actions">View &#x25BE;</button>
-      <div class="dropdown-menu" id="view-dropdown">
-        <button id="btn-chemorigins">ChemOrigins Graph</button>
-        <button id="btn-fit">Fit View</button>
-        <button id="btn-reset">Reset Layout</button>
+    <div class="toolbar-sep"></div>
+
+    <div class="tb-group" id="tb-view">
+      <span class="tb-caption">3 &middot; View</span>
+      <div class="tb-row">
+        <button class="btn" id="btn-fit" title="Zoom and pan so the whole graph is visible. Nothing moves."><span class="long">Fit to screen</span><span class="short">Fit</span></button>
+        <button class="btn" id="btn-reset" title="Show the whole network again and redo the automatic layout (undoes dragging and pathway highlight)."><span class="long">Reset layout</span><span class="short">Reset</span></button>
+        <button class="btn" id="btn-chemorigins" title="Open the reference network from the ChemOrigins database beside this one."><span class="long">Compare to ChemOrigins</span><span class="short">ChemOrigins</span></button>
       </div>
     </div>
-    <button class="btn btn-primary" id="btn-export" title="Export as SVG">Export</button>
+
+    <div class="tb-spacer"></div>
+    <button class="btn btn-primary" id="btn-guide" aria-haspopup="dialog" title="How to use this page (press ?)"><span aria-hidden="true">?</span><span class="long">Guide</span></button>
   </div>
 
   <!-- Main Layout -->
@@ -87,144 +84,8 @@
 
       <!-- Zoom controls overlay -->
       <div id="zoom-controls">
-        <button id="btn-zoom-in" title="Zoom in (Shift + Plus)">+</button>
-        <button id="btn-zoom-out" title="Zoom out (Shift + Minus)">&minus;</button>
-      </div>
-
-      <!-- Settings button + popup overlay -->
-      <div id="settings-overlay">
-        <button id="btn-settings" title="Display settings">&#x2699;</button>
-        <div id="settings-popup">
-          <div class="settings-row">
-            <span class="settings-label">Layout</span>
-            <div class="mode-toggle-group">
-              <label class="mode-toggle active">
-                <input type="radio" name="layout-dir" value="vertical" checked>
-                <span>Vertical</span>
-              </label>
-              <label class="mode-toggle">
-                <input type="radio" name="layout-dir" value="horizontal">
-                <span>Horizontal</span>
-              </label>
-            </div>
-          </div>
-          <div class="settings-row">
-            <span class="settings-label">Pathway mode</span>
-            <div class="mode-toggle-group">
-              <label class="mode-toggle active">
-                <input type="radio" name="pw-mode" value="highlight" checked>
-                <span>Highlight</span>
-              </label>
-              <label class="mode-toggle">
-                <input type="radio" name="pw-mode" value="isolate">
-                <span>Isolate</span>
-              </label>
-            </div>
-          </div>
-          <div class="settings-divider"></div>
-          <div class="settings-row">
-            <span class="settings-label">Display</span>
-            <div class="mode-toggle-group">
-              <label class="mode-toggle active">
-                <input type="radio" name="image-mode" value="show" checked>
-                <span>Images</span>
-              </label>
-              <label class="mode-toggle">
-                <input type="radio" name="image-mode" value="hide">
-                <span>No Images</span>
-              </label>
-              <label class="mode-toggle">
-                <input type="radio" name="image-mode" value="names">
-                <span>Names</span>
-              </label>
-            </div>
-          </div>
-          <div class="settings-row">
-            <span class="settings-label">Labels</span>
-            <label class="settings-toggle">
-              <input type="checkbox" id="mol-labels-toggle" checked>
-              <span class="toggle-track"><span class="toggle-thumb"></span></span>
-            </label>
-          </div>
-          <div class="settings-row">
-            <span class="settings-label">Drag labels</span>
-            <label class="settings-toggle">
-              <input type="checkbox" id="label-drag-toggle">
-              <span class="toggle-track"><span class="toggle-thumb"></span></span>
-            </label>
-            <span class="settings-hint">Alt+drag</span>
-          </div>
-          <div class="settings-divider"></div>
-          <div class="settings-row">
-            <span class="settings-label">Font size</span>
-            <input type="range" id="font-size-slider" min="6" max="28" value="11" title="Label font size">
-            <span id="font-size-value" class="settings-val">11</span>
-          </div>
-          <div class="settings-row">
-            <span class="settings-label">Molecule size</span>
-            <input type="range" id="mol-size-slider" min="40" max="200" value="100" title="Molecule node size">
-            <span id="mol-size-value" class="settings-val">100</span>
-          </div>
-          <div class="settings-row">
-            <span class="settings-label">Label width</span>
-            <input type="range" id="mol-width-slider" min="40" max="400" value="80" title="Molecule label wrap width">
-            <span id="mol-width-value" class="settings-val">80</span>
-          </div>
-          <div class="settings-row">
-            <span class="settings-label">Mol. border</span>
-            <input type="range" id="mol-border-slider" min="0" max="10" value="3" title="Molecule border width">
-            <span id="mol-border-value" class="settings-val">3</span>
-          </div>
-          <div class="settings-row">
-            <span class="settings-label">Rxn border</span>
-            <input type="range" id="rxn-border-slider" min="0" max="10" value="1" title="Reaction border width">
-            <span id="rxn-border-value" class="settings-val">1</span>
-          </div>
-          <div class="settings-row">
-            <span class="settings-label">Rxn border (HC)</span>
-            <input type="range" id="rxn-hc-border-slider" min="0" max="10" value="3" title="High-coverage reaction border width">
-            <span id="rxn-hc-border-value" class="settings-val">3</span>
-          </div>
-          <div class="settings-row">
-            <span class="settings-label">Reaction size</span>
-            <input type="range" id="rxn-size-slider" min="40" max="200" value="100" title="Reaction node size">
-            <span id="rxn-size-value" class="settings-val">100</span>
-          </div>
-          <div class="settings-row">
-            <span class="settings-label">Edge width</span>
-            <input type="range" id="edge-width-slider" min="0.5" max="8" value="1.5" step="0.5" title="Edge line width">
-            <span id="edge-width-value" class="settings-val">1.5</span>
-          </div>
-          <div class="settings-divider"></div>
-          <div class="settings-row">
-            <span class="settings-label">Re-layout</span>
-            <button class="btn btn-sm" id="btn-relayout" title="Re-run automatic layout">Apply</button>
-          </div>
-          <div class="settings-row">
-            <span class="settings-label">Figure mode</span>
-            <button class="btn btn-sm" id="btn-figure-mode" title="Toggle paper-figure layout (183x170 mm)">Enable</button>
-          </div>
-          <div class="settings-row">
-            <span class="settings-label">Snap align</span>
-            <label class="settings-toggle">
-              <input type="checkbox" id="snap-align-toggle">
-              <span class="toggle-track"><span class="toggle-thumb"></span></span>
-            </label>
-          </div>
-          <div class="settings-row">
-            <span class="settings-label">Canvas (mm)</span>
-            <input type="number" id="canvas-width-mm" min="10" max="2000" placeholder="W" title="Canvas width in mm">
-            <span class="canvas-size-x">&times;</span>
-            <input type="number" id="canvas-height-mm" min="10" max="2000" placeholder="H" title="Canvas height in mm">
-          </div>
-          <div class="settings-divider"></div>
-          <div class="settings-row">
-            <span class="settings-label">Canvas state</span>
-            <button class="btn btn-sm" id="btn-save-state" title="Save canvas state to JSON">Save</button>
-            <button class="btn btn-sm" id="btn-load-state" title="Load canvas state from JSON">Load</button>
-            <input type="file" id="state-file-input" accept="application/json" style="display:none">
-          </div>
-        </div>
+        <button id="btn-zoom-in" title="Zoom in">+</button>
+        <button id="btn-zoom-out" title="Zoom out">&minus;</button>
       </div>
 
       <!-- Evaluation panel overlay -->
@@ -270,51 +131,15 @@
     </div>
   </div>
 
-  <!-- Meta Evaluation modal -->
-  <div id="meta-eval-backdrop">
-    <div id="meta-eval-modal">
-      <div id="meta-eval-header">
-        <span id="meta-eval-title">Meta Evaluation</span>
-        <button id="meta-eval-close">&times;</button>
-      </div>
-      <div id="meta-eval-controls">
-        <div class="meta-eval-control-group">
-          <span class="select-label">Judge Model:</span>
-          <select id="meta-eval-model"></select>
-        </div>
-        <div class="meta-eval-control-group">
-          <span class="select-label">Run:</span>
-          <div id="meta-eval-runs"></div>
-        </div>
-      </div>
-      <div id="meta-eval-body">
-        <div id="meta-eval-radar"><img id="meta-eval-radar-img" alt="Criterion Radar"></div>
-        <div id="meta-eval-content"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Markdown modal -->
-  <div id="md-modal-backdrop">
-    <div id="md-modal">
-      <div id="md-modal-header">
-        <span id="md-modal-title"></span>
-        <button id="md-modal-close">&times;</button>
-      </div>
-      <div id="md-modal-body"></div>
-    </div>
-  </div>
-
   <!-- JS (loaded in dependency order) -->
   <script src="js/utils.js"></script>
   <script src="js/data-loader.js"></script>
   <script src="js/graph-layout.js"></script>
   <script src="js/pubchem.js"></script>
   <script src="js/cytoscape-bridge.js"></script>
-  <script src="js/export.js"></script>
   <script src="js/context-menu.js"></script>
-  <script src="js/figure-mode.js"></script>
-  <script src="js/main.js?v=20261110-deep-links"></script>
+  <script src="js/guide.js?v=20261128-guide"></script>
+  <script src="js/main.js?v=20261128-guide"></script>
 
 </body>
 </html>

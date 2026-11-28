@@ -64,21 +64,31 @@
 
   var DEFAULT_MODEL = 'gpt6_xhigh_azure';
   var DEFAULT_CONFIG = 'deep_research_gpt6';
-  var DEFAULT_ATTEMPT = '3';
 
   var MODEL_LABELS = {
     'gpt41_direct_azure': 'GPT 4.1',
-    'gpt5.4_xhigh_azure': 'GPT 5.4 xHigh Reasoning',
-    'gpt6_xhigh_azure': 'GPT 6 xHigh Reasoning'
+    'gpt5.4_xhigh_azure': 'GPT 5.4 (extra-high reasoning)',
+    'gpt6_xhigh_azure': 'GPT 6 (extra-high reasoning)'
   };
 
   var CONFIG_LABELS = {
-    'deep_research_claudeopus5.5': 'Deep Research (Claude Opus 5.5)',
-    'deep_research_gpt6': 'Deep Research (GPT 6)',
-    'perfect_rag': 'Perfect RAG',
-    'no_research': 'No Research',
-    'Naive': 'Single-Prompt'
+    'deep_research_claudeopus5.5': 'Deep research \u2013 Claude Opus 5.5 agent',
+    'deep_research_gpt6': 'Deep research \u2013 GPT 6 agent',
+    'perfect_rag': 'Given reference papers (Perfect RAG)',
+    'no_research': 'No research (model knowledge only)',
+    'Naive': 'Single prompt (one-shot baseline)'
   };
+
+  // One-line plain-language explanation of each research mode (tooltips + guide).
+  var CONFIG_HELP = {
+    'deep_research_claudeopus5.5': 'A Claude Opus 5.5 research agent searched the literature first and wrote a report the model could use.',
+    'deep_research_gpt6': 'A GPT 6 research agent searched the literature first and wrote a report the model could use.',
+    'perfect_rag': 'The model was handed the relevant reference papers directly (an upper bound on retrieval).',
+    'no_research': 'The model worked only from what it already knew, in the full multi-step pipeline.',
+    'Naive': 'A single prompt with no pipeline, critic loop or research \u2014 the simplest baseline.'
+  };
+  SV.CONFIG_LABELS = CONFIG_LABELS;
+  SV.CONFIG_HELP = CONFIG_HELP;
 
   function populateMoleculeDropdownAll() {
     var select = document.getElementById('select-molecule');
@@ -121,41 +131,47 @@
         var opt = document.createElement('option');
         opt.value = row.config;
         opt.textContent = CONFIG_LABELS[row.config] || row.config;
+        if (CONFIG_HELP[row.config]) opt.title = CONFIG_HELP[row.config];
         select.appendChild(opt);
       }
     });
     if (seen[DEFAULT_CONFIG]) select.value = DEFAULT_CONFIG;
   }
 
-  function populateAttemptDropdown(model, molecule, config) {
-    var select = document.getElementById('select-attempt');
-    select.innerHTML = '';
-    var attempts = [];
-    fileIndex.forEach(function(row) {
-      if (row.model === model && row.molecule === molecule && row.config === config && row.attempt !== '') {
-        attempts.push(row.attempt);
-      }
-    });
-    attempts.forEach(function(att) {
-      var opt = document.createElement('option');
-      opt.value = att;
-      opt.textContent = 'Attempt ' + att;
-      select.appendChild(opt);
+  // Dim selects that offer only one choice and explain why they look locked.
+  function syncStepState() {
+    ['select-molecule', 'select-model', 'select-config'].forEach(function(id) {
+      var sel = document.getElementById(id);
+      var group = sel.closest('.select-group');
+      if (!group) return;
+      if (!group.dataset.baseTitle) group.dataset.baseTitle = group.title || '';
+      var single = sel.options.length <= 1;
+      group.classList.toggle('single', single);
+      group.title = single
+        ? group.dataset.baseTitle + ' (Only one option was run for this molecule.)'
+        : group.dataset.baseTitle;
     });
   }
 
-  function getDefaultAttempt(model, molecule, config) {
-    var last = '1';
-    var hasDefault = false;
+  // Only the latest attempt for each molecule/model/config is shown.
+  var selectedAttempt = '';
+
+  function getLatestAttempt(model, molecule, config) {
+    var last = '';
     fileIndex.forEach(function(row) {
       if (row.model === model && row.molecule === molecule && row.config === config && row.attempt !== '') {
-        if (row.attempt === DEFAULT_ATTEMPT) hasDefault = true;
-        if (Number(row.attempt) > Number(last)) {
-          last = row.attempt;
-        }
+        if (last === '' || Number(row.attempt) > Number(last)) last = row.attempt;
       }
     });
-    return hasDefault ? DEFAULT_ATTEMPT : last;
+    return last;
+  }
+
+  function updateSelectedAttempt() {
+    selectedAttempt = getLatestAttempt(
+      document.getElementById('select-model').value,
+      document.getElementById('select-molecule').value,
+      document.getElementById('select-config').value
+    );
   }
 
   // Accept dataset identifiers only: paths always come from file_index.csv.
@@ -163,7 +179,7 @@
   // the existing startup behavior.
   function applyInitialDatasetLink() {
     var params = new URLSearchParams(window.location.search);
-    var fields = ['molecule', 'model', 'config', 'attempt', 'run'];
+    var fields = ['molecule', 'model', 'config', 'run'];
     if (!fields.some(function(field) { return params.has(field); })) return;
 
     var candidates = fileIndex.filter(function(row) {
@@ -183,14 +199,12 @@
       var preferred = candidates.filter(function(row) { return row[field] === defaults[field]; });
       if (preferred.length) candidates = preferred;
     });
-    if (!params.has('attempt')) {
-      var preferredAttempt = candidates.some(function(row) { return row.attempt === DEFAULT_ATTEMPT; })
-        ? DEFAULT_ATTEMPT
-        : candidates.reduce(function(last, row) {
-          return Number(row.attempt) > Number(last) ? row.attempt : last;
-        }, candidates[0].attempt);
-      candidates = candidates.filter(function(row) { return row.attempt === preferredAttempt; });
-    }
+    var latest = getLatestAttempt(candidates[0].model, candidates[0].molecule, candidates[0].config);
+    candidates = candidates.filter(function(row) {
+      return row.model === candidates[0].model && row.molecule === candidates[0].molecule &&
+             row.config === candidates[0].config && row.attempt === latest;
+    });
+    if (!candidates.length) return;
 
     var row = candidates[0];
     document.getElementById('select-molecule').value = row.molecule;
@@ -199,7 +213,6 @@
     onModelChange(false);
     document.getElementById('select-config').value = row.config;
     onConfigChange(false);
-    document.getElementById('select-attempt').value = row.attempt;
     selectedRun = params.has('run') ? row.run : null;
   }
 
@@ -216,32 +229,23 @@
     var molecule = document.getElementById('select-molecule').value;
     var model = document.getElementById('select-model').value;
     populateConfigDropdown(model, molecule);
-    var config = document.getElementById('select-config').value;
-    populateAttemptDropdown(model, molecule, config);
-    document.getElementById('select-attempt').value = getDefaultAttempt(model, molecule, config);
+    updateSelectedAttempt();
+    syncStepState();
     if (autoLoad !== false) loadSelectedDataset();
   }
 
   function onConfigChange(autoLoad) {
     selectedRun = null;
-    var model = document.getElementById('select-model').value;
-    var molecule = document.getElementById('select-molecule').value;
-    var config = document.getElementById('select-config').value;
-    populateAttemptDropdown(model, molecule, config);
-    document.getElementById('select-attempt').value = getDefaultAttempt(model, molecule, config);
+    updateSelectedAttempt();
+    syncStepState();
     if (autoLoad !== false) loadSelectedDataset();
-  }
-
-  function onAttemptChange() {
-    selectedRun = null;
-    loadSelectedDataset();
   }
 
   function findSelectedRow() {
     var model = document.getElementById('select-model').value;
     var molecule = document.getElementById('select-molecule').value;
     var config = document.getElementById('select-config').value;
-    var attempt = document.getElementById('select-attempt').value;
+    var attempt = selectedAttempt;
     for (var i = 0; i < fileIndex.length; i++) {
       var row = fileIndex[i];
       if (row.model === model && row.molecule === molecule && row.config === config && row.attempt === attempt
@@ -250,223 +254,6 @@
       }
     }
     return null;
-  }
-
-  // ---- Canvas state save/load ----
-
-  var SLIDER_IDS = [
-    'font-size-slider', 'mol-size-slider', 'mol-width-slider', 'mol-border-slider',
-    'rxn-border-slider', 'rxn-hc-border-slider', 'rxn-size-slider',
-    'edge-width-slider'
-  ];
-  var TOGGLE_IDS = ['mol-labels-toggle', 'label-drag-toggle', 'snap-align-toggle'];
-  var RADIO_NAMES = ['layout-dir', 'pw-mode', 'image-mode'];
-
-  function collectSettings() {
-    var s = { sliders: {}, toggles: {}, radios: {} };
-    SLIDER_IDS.forEach(function(id) { s.sliders[id] = document.getElementById(id).value; });
-    TOGGLE_IDS.forEach(function(id) { s.toggles[id] = document.getElementById(id).checked; });
-    RADIO_NAMES.forEach(function(name) {
-      var el = document.querySelector('input[name="' + name + '"]:checked');
-      if (el) s.radios[name] = el.value;
-    });
-    s.canvasWidthMm = document.getElementById('canvas-width-mm').value;
-    s.canvasHeightMm = document.getElementById('canvas-height-mm').value;
-    return s;
-  }
-
-  function applySettings(s) {
-    if (!s) return;
-    if (s.sliders) {
-      SLIDER_IDS.forEach(function(id) {
-        if (s.sliders[id] != null) {
-          var el = document.getElementById(id);
-          el.value = s.sliders[id];
-          el.dispatchEvent(new Event('input', { bubbles: true }));
-        }
-      });
-    }
-    if (s.toggles) {
-      TOGGLE_IDS.forEach(function(id) {
-        if (s.toggles[id] != null) {
-          var el = document.getElementById(id);
-          el.checked = !!s.toggles[id];
-          el.dispatchEvent(new Event('change', { bubbles: true }));
-        }
-      });
-    }
-    if (s.radios) {
-      RADIO_NAMES.forEach(function(name) {
-        var val = s.radios[name];
-        if (val == null) return;
-        var el = document.querySelector('input[name="' + name + '"][value="' + val + '"]');
-        if (el) {
-          el.checked = true;
-          el.dispatchEvent(new Event('change', { bubbles: true }));
-        }
-      });
-    }
-    if (s.canvasWidthMm != null) document.getElementById('canvas-width-mm').value = s.canvasWidthMm;
-    if (s.canvasHeightMm != null) document.getElementById('canvas-height-mm').value = s.canvasHeightMm;
-    // Note: do NOT dispatch change on canvas inputs — that would re-scale node positions.
-    // The bbox is restored separately below in applyCanvasState().
-  }
-
-  function saveCanvasState() {
-    if (!SV.cy) { showStatus('Nothing to save.'); return; }
-    var nodes = [];
-    SV.cy.nodes().forEach(function(n) {
-      var p = n.position();
-      nodes.push({
-        id: n.id(),
-        x: p.x,
-        y: p.y,
-        labelOffsetX: parseFloat(n.data('labelOffsetX')) || 0,
-        labelOffsetY: parseFloat(n.data('labelOffsetY')) || 0,
-        labelTop: n.hasClass('label-top')
-      });
-    });
-    var state = {
-      version: 1,
-      savedAt: new Date().toISOString(),
-      dataset: {
-        model: document.getElementById('select-model').value,
-        molecule: document.getElementById('select-molecule').value,
-        config: document.getElementById('select-config').value,
-        attempt: document.getElementById('select-attempt').value
-      },
-      settings: collectSettings(),
-      viewport: { zoom: SV.cy.zoom(), pan: SV.cy.pan() },
-      pathway: (document.getElementById('pathway-select') ? document.getElementById('pathway-select').value : '__all__'),
-      figureMode: !!((SV.figureMode && SV.figureMode.isActive) || (function() {
-        var b = document.getElementById('btn-figure-mode');
-        if (b && /disable/i.test((b.textContent || '').trim())) return true;
-        if (SV.cy && SV.cy.nodes('.fm-rxn, .fm-mol').length > 0) return true;
-        return false;
-      })()),
-      figureModeBtnText: (function() {
-        var b = document.getElementById('btn-figure-mode');
-        return b ? b.textContent : null;
-      })(),
-      nodes: nodes,
-      canvasBBox: SV._canvasBBox,
-      canvasLimitW: SV._canvasLimitW,
-      canvasLimitH: SV._canvasLimitH
-    };
-    var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement('a');
-    var mol = (currentGraph && currentGraph.meta && currentGraph.meta.targetMolecule) || state.dataset.molecule || 'canvas';
-    var ts = new Date().toISOString().replace(/[:.]/g, '-');
-    a.href = url;
-    a.download = 'canvas_state_' + mol + '_' + ts + '.json';
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    showStatus('Canvas state saved.');
-  }
-
-  function applyCanvasState(state) {
-    applySettings(state.settings);
-    if (state.pathway && state.pathway !== '__all__') {
-      var psel = document.getElementById('pathway-select');
-      if (psel) {
-        var hasOption = false;
-        for (var i = 0; i < psel.options.length; i++) {
-          if (psel.options[i].value === state.pathway) { hasOption = true; break; }
-        }
-        if (hasOption) {
-          psel.value = state.pathway;
-          psel.dispatchEvent(new Event('change', { bubbles: true }));
-        } else {
-          showStatus('Saved pathway "' + state.pathway + '" not found; loading whole network.');
-        }
-      }
-    }
-    if (SV.cy && Array.isArray(state.nodes)) {
-      state.nodes.forEach(function(n) {
-        var node = SV.cy.getElementById(n.id);
-        if (node && node.length) {
-          node.position({ x: n.x, y: n.y });
-          if (n.labelOffsetX) node.data('labelOffsetX', n.labelOffsetX);
-          if (n.labelOffsetY) node.data('labelOffsetY', n.labelOffsetY);
-          if (n.labelTop) node.addClass('label-top');
-        }
-      });
-    }
-    if (SV.cy && state.viewport) {
-      if (state.viewport.zoom != null) SV.cy.zoom(state.viewport.zoom);
-      if (state.viewport.pan) SV.cy.pan(state.viewport.pan);
-    }
-    if (state.canvasLimitW && state.canvasLimitH && typeof SV.setCanvasLimit === 'function') {
-      SV.setCanvasLimit(state.canvasLimitW, state.canvasLimitH);
-    }
-    if (state.canvasBBox) {
-      SV._canvasBBox = state.canvasBBox;
-      SV._canvasLimitW = state.canvasLimitW || null;
-      SV._canvasLimitH = state.canvasLimitH || null;
-      if (SV._updateBBoxOverlay) {
-        SV._updateBBoxOverlay();
-        SV.cy.off('pan zoom', SV._updateBBoxOverlay);
-        SV.cy.on('pan zoom', SV._updateBBoxOverlay);
-      }
-    }
-    showStatus('Canvas state loaded.');
-  }
-
-  function loadCanvasState(file) {
-    var reader = new FileReader();
-    reader.onload = function(e) {
-      var state;
-      try {
-        state = JSON.parse(e.target.result);
-      } catch (err) {
-        showStatus('Invalid state file: ' + err.message);
-        return;
-      }
-      var ds = state.dataset || {};
-      var cur = {
-        model: document.getElementById('select-model').value,
-        molecule: document.getElementById('select-molecule').value,
-        config: document.getElementById('select-config').value,
-        attempt: document.getElementById('select-attempt').value
-      };
-      var sameDataset = ds.model === cur.model && ds.molecule === cur.molecule &&
-                        ds.config === cur.config && ds.attempt === cur.attempt;
-      if (!sameDataset && ds.model) {
-        // Set selectors and reload (molecule first, then repopulate model dropdown)
-        if (ds.molecule) {
-          document.getElementById('select-molecule').value = ds.molecule;
-          populateModelDropdown(ds.molecule);
-        }
-        if (ds.model) document.getElementById('select-model').value = ds.model;
-        if (ds.config) document.getElementById('select-config').value = ds.config;
-        if (ds.attempt) document.getElementById('select-attempt').value = ds.attempt;
-        var row = findSelectedRow();
-        if (!row) {
-          showStatus('No matching dataset found for saved state.');
-          return;
-        }
-        showStatus('Loading dataset...');
-        var chemoriginsPath = 'chemorigins/' + row.molecule + '.json';
-        SV.loadFromPaths(row.synthesis_network_path, row.validation_path, chemoriginsPath)
-          .then(function(graph) {
-            fullGraph = graph;
-            currentGraph = graph;
-            renderAll(graph);
-            // Defer until after render completes
-            setTimeout(function() { applyCanvasState(state); }, 50);
-          })
-          .catch(function(err) {
-            showStatus('Error: ' + err.message);
-            console.error(err);
-          });
-      } else {
-        applyCanvasState(state);
-      }
-    };
-    reader.readAsText(file);
   }
 
   function loadSelectedDataset() {
@@ -482,6 +269,7 @@
         fullGraph = graph;
         currentGraph = graph;
         renderAll(graph);
+        if (SV.maybeShowGuide) SV.maybeShowGuide();
       })
       .catch(function(err) {
         showStatus('Error: ' + err.message);
@@ -537,14 +325,8 @@
     document.getElementById('select-model').addEventListener('change', function() { onModelChange(); });
     document.getElementById('select-molecule').addEventListener('change', function() { onMoleculeChange(); });
     document.getElementById('select-config').addEventListener('change', function() { onConfigChange(); });
-    document.getElementById('select-attempt').addEventListener('change', onAttemptChange);
 
     // Buttons
-    document.getElementById('btn-export').addEventListener('click', function() {
-      if (!currentGraph) return;
-      SV.exportPDF(currentGraph, currentGraph.meta.targetMolecule);
-    });
-
     document.getElementById('btn-reset').addEventListener('click', function() {
       if (!fullGraph) {
         SV.resetView();
@@ -558,27 +340,6 @@
       SV.resetView();
     });
 
-    // Re-layout button (in settings popup)
-    document.getElementById('btn-relayout').addEventListener('click', function() {
-      if (currentGraph) {
-        renderAll(currentGraph, true);
-      }
-    });
-
-    // Figure mode toggle (in settings popup)
-    document.getElementById('btn-figure-mode').addEventListener('click', function() {
-      var btn = this;
-      if (!SV.figureMode) return;
-      if (SV.figureMode.isActive) {
-        SV.figureMode.disable();
-        btn.textContent = 'Enable';
-      } else {
-        if (!currentGraph) return;
-        SV.figureMode.enable(currentGraph);
-        btn.textContent = 'Disable';
-      }
-    });
-
     // Zoom controls
     document.getElementById('btn-zoom-in').addEventListener('click', function() {
       SV.zoomIn();
@@ -587,168 +348,8 @@
       SV.zoomOut();
     });
 
-    // Settings button toggle
-    var settingsBtn = document.getElementById('btn-settings');
-    var settingsPopup = document.getElementById('settings-popup');
-    settingsBtn.addEventListener('click', function(e) {
-      e.stopPropagation();
-      var isOpen = settingsPopup.classList.toggle('open');
-      settingsBtn.classList.toggle('active', isOpen);
-    });
-    // Close popup when clicking outside
-    document.addEventListener('click', function(e) {
-      if (!settingsPopup.contains(e.target) && e.target !== settingsBtn) {
-        settingsPopup.classList.remove('open');
-        settingsBtn.classList.remove('active');
-      }
-    });
-
-    // Font size slider
-    var fontSlider = document.getElementById('font-size-slider');
-    var fontValue = document.getElementById('font-size-value');
-    fontSlider.addEventListener('input', function() {
-      var size = parseInt(fontSlider.value, 10);
-      fontValue.textContent = size;
-      SV.setFontSize(size);
-    });
-
-    // Molecule size slider
-    var molSlider = document.getElementById('mol-size-slider');
-    var molValue = document.getElementById('mol-size-value');
-    molSlider.addEventListener('input', function() {
-      var size = parseInt(molSlider.value, 10);
-      molValue.textContent = size;
-      SV.setMoleculeSize(size);
-    });
-
-    // Molecule width slider (independent width override)
-    var molWidthSlider = document.getElementById('mol-width-slider');
-    var molWidthValue = document.getElementById('mol-width-value');
-    molWidthSlider.addEventListener('input', function() {
-      var w = parseInt(molWidthSlider.value, 10);
-      molWidthValue.textContent = w;
-      SV.setMoleculeLabelWidth(w);
-    });
-
-    // Molecule border width slider
-    var borderSlider = document.getElementById('mol-border-slider');
-    var borderValue = document.getElementById('mol-border-value');
-    borderSlider.addEventListener('input', function() {
-      var w = parseInt(borderSlider.value, 10);
-      borderValue.textContent = w;
-      SV.setMoleculeBorderWidth(w);
-    });
-
-    // Reaction border width slider
-    var rxnBorderSlider = document.getElementById('rxn-border-slider');
-    var rxnBorderValue = document.getElementById('rxn-border-value');
-    rxnBorderSlider.addEventListener('input', function() {
-      var w = parseInt(rxnBorderSlider.value, 10);
-      rxnBorderValue.textContent = w;
-      SV.setReactionBorderWidth(w);
-    });
-
-    // High-coverage reaction border width slider
-    var rxnHcBorderSlider = document.getElementById('rxn-hc-border-slider');
-    var rxnHcBorderValue = document.getElementById('rxn-hc-border-value');
-    rxnHcBorderSlider.addEventListener('input', function() {
-      var w = parseInt(rxnHcBorderSlider.value, 10);
-      rxnHcBorderValue.textContent = w;
-      SV.setHighCoverageBorderWidth(w);
-    });
-
-    // Reaction size slider
-    var rxnSlider = document.getElementById('rxn-size-slider');
-    var rxnValue = document.getElementById('rxn-size-value');
-    rxnSlider.addEventListener('input', function() {
-      var scale = parseInt(rxnSlider.value, 10);
-      rxnValue.textContent = scale;
-      SV.setReactionSize(scale);
-    });
-
-    // Edge width slider
-    var edgeSlider = document.getElementById('edge-width-slider');
-    var edgeValue = document.getElementById('edge-width-value');
-    edgeSlider.addEventListener('input', function() {
-      var w = parseFloat(edgeSlider.value);
-      edgeValue.textContent = w;
-      SV.setEdgeWidth(w);
-    });
-
-    // Molecule labels toggle
-    document.getElementById('mol-labels-toggle').addEventListener('change', function() {
-      SV.setMoleculeLabelsVisible(this.checked);
-    });
-
-    // Label drag toggle
-    document.getElementById('label-drag-toggle').addEventListener('change', function() {
-      SV.setLabelDragging(this.checked);
-    });
-
-    // Snap align toggle
-    document.getElementById('snap-align-toggle').addEventListener('change', function() {
-      SV._snapAlign = this.checked;
-    });
-
-    // Canvas size limit (width x height)
-    var canvasWidthInput = document.getElementById('canvas-width-mm');
-    var canvasHeightInput = document.getElementById('canvas-height-mm');
-    function onCanvasSizeChange() {
-      var w = canvasWidthInput.value ? parseFloat(canvasWidthInput.value) : null;
-      var h = canvasHeightInput.value ? parseFloat(canvasHeightInput.value) : null;
-      SV.setCanvasLimit(w, h);
-    }
-    canvasWidthInput.addEventListener('change', onCanvasSizeChange);
-    canvasHeightInput.addEventListener('change', onCanvasSizeChange);
-
-    // Save / Load canvas state
-    document.getElementById('btn-save-state').addEventListener('click', saveCanvasState);
-    document.getElementById('btn-load-state').addEventListener('click', function() {
-      document.getElementById('state-file-input').click();
-    });
-    document.getElementById('state-file-input').addEventListener('change', function(e) {
-      var file = e.target.files && e.target.files[0];
-      if (file) loadCanvasState(file);
-      e.target.value = '';
-    });
-
-    // Image toggle
-    document.querySelectorAll('input[name="image-mode"]').forEach(function(radio) {
-      radio.addEventListener('change', function() {
-        radio.closest('.mode-toggle-group').querySelectorAll('.mode-toggle').forEach(function(label) {
-          label.classList.toggle('active', label.querySelector('input').checked);
-        });
-        var mode = document.querySelector('input[name="image-mode"]:checked').value;
-        SV.toggleImages(mode);
-      });
-    });
-
     // Pathway filter
     document.getElementById('pathway-select').addEventListener('change', onPathwayFilter);
-
-    // Mode toggle (Highlight / Isolate) — scoped to its own toggle group
-    document.querySelectorAll('input[name="pw-mode"]').forEach(function(radio) {
-      radio.addEventListener('change', function() {
-        radio.closest('.mode-toggle-group').querySelectorAll('.mode-toggle').forEach(function(label) {
-          label.classList.toggle('active', label.querySelector('input').checked);
-        });
-        // Re-apply current pathway filter with new mode
-        onPathwayFilter({ target: document.getElementById('pathway-select') });
-      });
-    });
-
-    // Layout direction toggle (Vertical / Horizontal)
-    document.querySelectorAll('input[name="layout-dir"]').forEach(function(radio) {
-      radio.addEventListener('change', function() {
-        radio.closest('.mode-toggle-group').querySelectorAll('.mode-toggle').forEach(function(label) {
-          label.classList.toggle('active', label.querySelector('input').checked);
-        });
-        SV.layoutDirection = document.querySelector('input[name="layout-dir"]:checked').value;
-        if (currentGraph) {
-          renderAll(currentGraph, true);
-        }
-      });
-    });
 
     // Evaluation panel minimize/maximize toggle
     document.getElementById('eval-panel-toggle').addEventListener('click', function() {
@@ -759,168 +360,38 @@
       btn.title = panel.classList.contains('minimized') ? 'Expand' : 'Minimize';
     });
 
-    // Reports dropdown
-    document.getElementById('btn-reports').addEventListener('click', function(e) {
-      e.stopPropagation();
-      document.getElementById('view-dropdown').classList.remove('open');
-      document.getElementById('reports-dropdown').classList.toggle('open');
+    // Legend collapse toggle (attached once; renderLegend runs on every render)
+    var legendToggle = document.getElementById('legend-toggle');
+    legendToggle.addEventListener('click', function() {
+      var legend = document.getElementById('legend');
+      legend.classList.toggle('collapsed');
+      var collapsed = legend.classList.contains('collapsed');
+      legendToggle.innerHTML = collapsed ? '&#x002B;' : '&#x2212;';
+      legendToggle.title = collapsed ? 'Expand' : 'Collapse';
     });
 
-    // View dropdown (ChemOrigins / Fit / Reset)
-    document.getElementById('btn-view').addEventListener('click', function(e) {
-      e.stopPropagation();
-      document.getElementById('reports-dropdown').classList.remove('open');
-      document.getElementById('view-dropdown').classList.toggle('open');
+    // Guide button
+    document.getElementById('btn-guide').addEventListener('click', function() {
+      if (SV.openGuide) SV.openGuide();
     });
 
-    document.addEventListener('click', function() {
-      document.getElementById('reports-dropdown').classList.remove('open');
-      document.getElementById('view-dropdown').classList.remove('open');
-    });
-
-    document.getElementById('reports-dropdown').addEventListener('click', function(e) {
-      var btn = e.target.closest('[data-report]');
-      if (!btn) return;
-      var molecule = document.getElementById('select-molecule').value;
-      if (!molecule) return;
-      var report = btn.getAttribute('data-report');
-      var title, url;
-      if (report === 'deep-research-claude') {
-        title = 'Deep Research (Claude Opus 5.5) — ' + molecule.replace(/_/g, ' ');
-        url = 'reports/deep_research_ClaudeOpus5.5/' + molecule.replace(/_/g, '-') + '-Run1.txt';
-      } else if (report === 'deep-research-gpt') {
-        title = 'Deep Research (GPT 6) — ' + molecule.replace(/_/g, ' ');
-        url = 'reports/deep_research_GPT6/' + molecule.replace(/_/g, '-') + '-Run1.txt';
-      } else if (report === 'perfect-rag') {
-        title = 'Perfect RAG — ' + molecule.replace(/_/g, ' ');
-        url = 'reports/perfect_rag/' + molecule + '.md';
-      }
-      if (title && url) loadMarkdownReport(title, url, 'raw');
-      document.getElementById('reports-dropdown').classList.remove('open');
-    });
-
-    // Meta Evaluation modal
-    var META_EVAL_MODELS = [
-      { dir: 'claude_opus4.6', label: 'Claude Opus 4.6' },
-      { dir: 'gpt41', label: 'GPT 4.1' },
-      { dir: 'gpt5.4', label: 'GPT 5.4' }
-    ];
-
-    var SYNTH_TO_META_MODEL = {
-      'claude_opus4.6': 'claude_opus4.6',
-      'gpt4.1': 'gpt41'
-    };
-
-    function openMetaEval() {
-      var molecule = document.getElementById('select-molecule').value;
-      if (!molecule) return;
-      var synthModel = document.getElementById('select-model').value;
-      var metaModel = SYNTH_TO_META_MODEL[synthModel] || META_EVAL_MODELS[0].dir;
-
-      // Populate model dropdown
-      var modelSelect = document.getElementById('meta-eval-model');
-      modelSelect.innerHTML = '';
-      META_EVAL_MODELS.forEach(function(m) {
-        var opt = document.createElement('option');
-        opt.value = m.dir;
-        opt.textContent = m.label;
-        if (m.dir === metaModel) opt.selected = true;
-        modelSelect.appendChild(opt);
-      });
-
-      // Populate run buttons
-      var runsContainer = document.getElementById('meta-eval-runs');
-      runsContainer.innerHTML = '';
-      for (var i = 1; i <= 5; i++) {
-        var btn = document.createElement('button');
-        btn.className = 'run-btn' + (i === 1 ? ' active' : '');
-        btn.setAttribute('data-run', i);
-        btn.textContent = 'Run ' + i;
-        runsContainer.appendChild(btn);
-      }
-
-      // Update title
-      document.getElementById('meta-eval-title').textContent =
-        'Meta Evaluation — ' + molecule.replace(/_/g, ' ');
-
-      document.getElementById('meta-eval-backdrop').classList.add('open');
-      loadMetaEvalContent(metaModel, molecule, 1);
+    // Keep Cytoscape's size in sync when the toolbar wraps onto more rows
+    if (window.ResizeObserver) {
+      new ResizeObserver(function() {
+        if (SV.cy) SV.cy.resize();
+      }).observe(document.getElementById('toolbar'));
     }
 
-    function loadMetaEvalContent(modelDir, molecule, run) {
-      var molName = molecule.replace(/_/g, '-');
-      var mdUrl = 'meta_evaluations/' + modelDir + '/' + molName + '-Run' + run + '.md';
-      var radarUrl = 'meta_evaluations/' + modelDir + '/' + modelDir + '_criterion_radar.png';
-
-      // Update radar image
-      document.getElementById('meta-eval-radar-img').src = radarUrl;
-
-      // Load and render markdown
-      var contentEl = document.getElementById('meta-eval-content');
-      contentEl.innerHTML = '<div class="md-modal-empty">Loading...</div>';
-      fetch(mdUrl).then(function(resp) {
-        if (!resp.ok) throw new Error('not found');
-        return resp.text();
-      }).then(function(text) {
-        contentEl.innerHTML = marked.parse(text);
-      }).catch(function() {
-        contentEl.innerHTML = '<div class="md-modal-empty">No evaluation found for this combination.</div>';
-      });
-    }
-
-    function closeMetaEval() {
-      document.getElementById('meta-eval-backdrop').classList.remove('open');
-    }
-
-    document.getElementById('btn-meta-eval').addEventListener('click', openMetaEval);
-
-    document.getElementById('meta-eval-close').addEventListener('click', closeMetaEval);
-    document.getElementById('meta-eval-backdrop').addEventListener('click', function(e) {
-      if (e.target === this) closeMetaEval();
-    });
-
-    document.getElementById('meta-eval-model').addEventListener('change', function() {
-      var molecule = document.getElementById('select-molecule').value;
-      if (!molecule) return;
-      var activeRun = document.querySelector('#meta-eval-runs .run-btn.active');
-      var run = activeRun ? parseInt(activeRun.getAttribute('data-run')) : 1;
-      loadMetaEvalContent(this.value, molecule, run);
-    });
-
-    document.getElementById('meta-eval-runs').addEventListener('click', function(e) {
-      var btn = e.target.closest('.run-btn');
-      if (!btn) return;
-      this.querySelectorAll('.run-btn').forEach(function(b) { b.classList.remove('active'); });
-      btn.classList.add('active');
-      var molecule = document.getElementById('select-molecule').value;
-      if (!molecule) return;
-      var modelDir = document.getElementById('meta-eval-model').value;
-      loadMetaEvalContent(modelDir, molecule, parseInt(btn.getAttribute('data-run')));
-    });
-
-    // Modal close handlers
-    document.getElementById('md-modal-close').addEventListener('click', closeMarkdownModal);
-    document.getElementById('md-modal-backdrop').addEventListener('click', function(e) {
-      if (e.target === this) closeMarkdownModal();
-    });
     document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape') {
-        if (document.getElementById('meta-eval-backdrop').classList.contains('open')) {
-          closeMetaEval();
-        } else if (document.getElementById('md-modal-backdrop').classList.contains('open')) {
-          closeMarkdownModal();
-        }
-      }
-      // Ctrl/Cmd+A: Horizontal align center (same X)
-      if ((e.ctrlKey || e.metaKey) && e.key === 'a') {
-        e.preventDefault();
-        SV.alignSelectedHorizontal();
-      }
-      // Ctrl/Cmd+S: Vertical align center (same Y)
-      if ((e.ctrlKey || e.metaKey) && e.key === 's') {
-        e.preventDefault();
-        SV.alignSelectedVertical();
-      }
+      if (!(e.ctrlKey || e.metaKey) || (e.key !== 'a' && e.key !== 's')) return;
+      // Leave browser shortcuts alone unless 2+ nodes are selected on the canvas
+      if (SV.guideOpen) return;
+      if (e.target && e.target.closest && e.target.closest('input, select, textarea, [contenteditable]')) return;
+      if (!SV.cy || SV.cy.$('node:selected').length < 2) return;
+      e.preventDefault();
+      // Ctrl/Cmd+A: Horizontal align center (same X); Ctrl/Cmd+S: Vertical align center (same Y)
+      if (e.key === 'a') SV.alignSelectedHorizontal();
+      else SV.alignSelectedVertical();
     });
 
     // ChemOrigins side panel
@@ -967,18 +438,39 @@
 
   function populatePathwayFilter(graph) {
     var select = document.getElementById('pathway-select');
-    select.innerHTML = '<option value="__all__">Whole Network</option>';
-    (graph.pathways || []).forEach(function(pw) {
-      var opt = document.createElement('option');
-      opt.value = pw.id;
-      opt.textContent = pw.id + ': ' + SV.truncate(pw.name, 35);
-      select.appendChild(opt);
+    select.innerHTML = '<option value="__all__">All pathways (whole network)</option>';
+    var evalMap = graph.pathwayEvalMap || new Map();
+    function confidence(pw) {
+      var pe = evalMap.get(pw.id);
+      return pe && typeof pe.overall_confidence === 'number' ? pe.overall_confidence : null;
+    }
+    // Rank by critic confidence (highest first); unscored pathways go last, original order kept for ties.
+    var ranked = (graph.pathways || []).map(function(pw, i) {
+      return { pw: pw, conf: confidence(pw), idx: i };
+    }).sort(function(a, b) {
+      if (a.conf === b.conf) return a.idx - b.idx;
+      if (a.conf === null) return 1;
+      if (b.conf === null) return -1;
+      return b.conf - a.conf || a.idx - b.idx;
     });
+    if (!ranked.length) return;
+    var group = document.createElement('optgroup');
+    group.label = 'Ranked by critic confidence (highest first)';
+    ranked.forEach(function(item, rank) {
+      var opt = document.createElement('option');
+      opt.value = item.pw.id;
+      var confLabel = item.conf !== null
+        ? ' \u2014 ' + Math.round(item.conf * 100) + '% confidence'
+        : ' \u2014 not scored';
+      opt.textContent = '#' + (rank + 1) + ' \u00b7 ' + item.pw.id + ': ' + SV.truncate(item.pw.name, 35) + confLabel;
+      opt.title = item.pw.name;
+      group.appendChild(opt);
+    });
+    select.appendChild(group);
   }
 
   function getViewMode() {
-    var checked = document.querySelector('input[name="pw-mode"]:checked');
-    return checked ? checked.value : 'highlight';
+    return 'highlight';
   }
 
   function onPathwayFilter(e) {
@@ -1506,14 +998,13 @@
 
   // ===== Legend =====
 
-  function renderLegend() {
-    var body = document.getElementById('legend-body');
+  function legendHTML() {
     var html = '';
 
     // Role colors
-    html += '<div class="legend-row"><div class="legend-swatch" style="background:#34495e;border-radius:6px;"></div> Starting Molecule</div>';
-    html += '<div class="legend-row"><div class="legend-swatch" style="background:#3498db;border-radius:6px;"></div> Intermediate</div>';
-    html += '<div class="legend-row"><div class="legend-swatch" style="background:#e74c3c;border-radius:6px;"></div> Target Molecule</div>';
+    html += '<div class="legend-row"><div class="legend-swatch" style="background:#34495e;border-radius:50%;"></div> Starting Molecule</div>';
+    html += '<div class="legend-row"><div class="legend-swatch" style="background:#3498db;border-radius:50%;"></div> Intermediate</div>';
+    html += '<div class="legend-row"><div class="legend-swatch" style="background:#e74c3c;border-radius:50%;"></div> Target Molecule</div>';
 
     html += '<div class="legend-divider"></div>';
 
@@ -1533,16 +1024,12 @@
     // High coverage
     html += '<div class="legend-row"><div class="legend-swatch" style="background:transparent;border:2px solid #888;"></div> High coverage (&gt;75%)</div>';
 
-    body.innerHTML = html;
+    return html;
+  }
+  SV.legendHTML = legendHTML;
 
-    // Wire up collapse toggle
-    var legend = document.getElementById('legend');
-    var toggleBtn = document.getElementById('legend-toggle');
-    toggleBtn.addEventListener('click', function() {
-      legend.classList.toggle('collapsed');
-      toggleBtn.innerHTML = legend.classList.contains('collapsed') ? '&#x002B;' : '&#x2212;';
-      toggleBtn.title = legend.classList.contains('collapsed') ? 'Expand' : 'Collapse';
-    });
+  function renderLegend() {
+    document.getElementById('legend-body').innerHTML = legendHTML();
   }
 
   // ===== Helpers =====
@@ -1555,72 +1042,6 @@
   function escapeHtml(str) {
     if (!str) return '';
     return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  }
-
-  // ===== Markdown Modal =====
-
-  function loadMarkdownReport(title, url, mode) {
-    openMarkdownModal(title, '<div class="md-modal-empty">Loading...</div>');
-
-    fetch(url).then(function(resp) {
-      if (!resp.ok) {
-        // Try case-insensitive fallback: swap first letter case after last underscore
-        // Handles L_alanine.txt vs L_Alanine.txt
-        var parts = url.split('/');
-        var filename = parts[parts.length - 1];
-        var dotIdx = filename.lastIndexOf('.');
-        var ext = dotIdx >= 0 ? filename.substring(dotIdx) : '';
-        var base = dotIdx >= 0 ? filename.substring(0, dotIdx) : filename;
-        var lastUnderscore = base.lastIndexOf('_');
-        var altBase;
-        if (lastUnderscore >= 0) {
-          var after = base.substring(lastUnderscore + 1);
-          var firstChar = after.charAt(0);
-          var swapped = firstChar === firstChar.toLowerCase()
-            ? firstChar.toUpperCase() + after.substring(1)
-            : firstChar.toLowerCase() + after.substring(1);
-          altBase = base.substring(0, lastUnderscore + 1) + swapped;
-        } else {
-          var fc = base.charAt(0);
-          altBase = (fc === fc.toLowerCase() ? fc.toUpperCase() : fc.toLowerCase()) + base.substring(1);
-        }
-        var altUrl = parts.slice(0, -1).join('/') + '/' + altBase + ext;
-        return fetch(altUrl).then(function(resp2) {
-          if (!resp2.ok) throw new Error('not found');
-          return resp2.text();
-        });
-      }
-      return resp.text();
-    }).then(function(text) {
-      var markdown;
-      if (mode === 'json') {
-        try {
-          var data = JSON.parse(text);
-          markdown = data.raw_response || '';
-        } catch (e) {
-          markdown = text;
-        }
-      } else {
-        markdown = text;
-      }
-      if (!markdown || markdown.trim() === '') {
-        document.getElementById('md-modal-body').innerHTML = '<div class="md-modal-empty">Report is empty.</div>';
-        return;
-      }
-      document.getElementById('md-modal-body').innerHTML = marked.parse(markdown);
-    }).catch(function() {
-      document.getElementById('md-modal-body').innerHTML = '<div class="md-modal-empty">No report available for this molecule.</div>';
-    });
-  }
-
-  function openMarkdownModal(title, bodyHtml) {
-    document.getElementById('md-modal-title').textContent = title;
-    document.getElementById('md-modal-body').innerHTML = bodyHtml;
-    document.getElementById('md-modal-backdrop').classList.add('open');
-  }
-
-  function closeMarkdownModal() {
-    document.getElementById('md-modal-backdrop').classList.remove('open');
   }
 
   // Start

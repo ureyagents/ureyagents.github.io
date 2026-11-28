@@ -1,13 +1,21 @@
 /* layout.css — Page structure, environment bands, SVG canvas */
 
+body {
+  display: flex;
+  flex-direction: column;
+}
+
 #toolbar {
-  height: 50px;
+  flex-shrink: 0;
+  min-height: 56px;
+  flex-wrap: wrap;
+  row-gap: 6px;
   background: var(--bg-card);
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 0 16px;
+  gap: 12px;
+  padding: 6px 16px;
   position: relative;
   z-index: 10;
   box-shadow: 0 1px 3px rgba(0,0,0,0.06);
@@ -29,7 +37,8 @@
 
 #main-layout {
   display: flex;
-  height: calc(100vh - 50px);
+  flex: 1;
+  min-height: 0;
   position: relative;
 }
 
